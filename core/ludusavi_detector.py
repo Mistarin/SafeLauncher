@@ -410,6 +410,22 @@ class LudusaviDetector:
                         source="ludusavi_cli",
                     ))
                 continue
+            if key.startswith("__file__:"):
+                for p in members:
+                    count, size, mtime = _scan_folder_stats(p)
+                    locations.append(SaveLocation(
+                        display_name=os.path.basename(p) or p,
+                        path=p,
+                        is_directory=False,
+                        file_count=count,
+                        total_size_bytes=size,
+                        last_modified=mtime,
+                        relative_to_prefix=(
+                            os.path.relpath(p, rel_base) if rel_base and os.path.isabs(rel_base) else os.path.basename(p)
+                        ),
+                        source="ludusavi_cli",
+                    ))
+                continue
 
             root = key
             count, size, mtime = _scan_folder_stats(root)
@@ -687,21 +703,24 @@ class LudusaviDetector:
             if os.path.isdir(prefix_users):
                 def _filtered_stats(path: str) -> tuple[int, int, float]:
                     total_files, total_size, latest = 0, 0, 0.0
-                    stack = [(path, False)]
+                    stack = [path]
                     while stack:
-                        current, noisy = stack.pop()
+                        current = stack.pop()
                         try:
                             for child in os.listdir(current):
                                 child_path = os.path.join(current, child)
+                                if os.path.islink(child_path):
+                                    continue
                                 if os.path.isdir(child_path):
-                                    stack.append((child_path, noisy or any(
+                                    if any(
                                         t in child.lower() for t in (
                                             "temp", "cache", "crash", "logs",
                                             "openvr", "microsoft", "unrealengine",
                                             "nvidia", "amd", "dxvk", "vulkan",
-                                        ))))
-                                    continue
-                                if noisy:
+                                        )
+                                    ):
+                                        continue
+                                    stack.append(child_path)
                                     continue
                                 stt = os.stat(child_path)
                                 total_files += 1

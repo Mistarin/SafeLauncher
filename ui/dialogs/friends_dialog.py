@@ -214,8 +214,9 @@ class FriendsDialog(PopupDialog):
         self.btn_find.setEnabled(bool(automatic_network_allowed(self.settings)))
         for button in self._social_action_buttons:
             button.setEnabled(ready and not self._social_loading and not self._social_mutating)
+        self._service_ready = service_ready
         if not automatic_network_allowed(self.settings):
-            message = "Offline mode — friends are unavailable."
+            message = "Offline mode: friends are unavailable."
         elif not signed_in:
             message = "Sign in from My profile to manage friends."
         elif not published or not self._handle:
@@ -229,7 +230,8 @@ class FriendsDialog(PopupDialog):
 
     @staticmethod
     def _clear_layout(layout: QVBoxLayout) -> None:
-        while layout.count():
+        # Preserve the trailing stretch item so subsequent insertWidget(count - 1) keeps row order.
+        while layout.count() > 1:
             item = layout.takeAt(0)
             widget = item.widget()
             if widget is not None:
@@ -360,7 +362,8 @@ class FriendsDialog(PopupDialog):
 
     def refresh(self) -> None:
         self._load_identity()
-        if not self._update_gate():
+        self._update_gate()
+        if not getattr(self, "_service_ready", False):
             self._render()
             return
         if self._social_loading or self._social_mutating:

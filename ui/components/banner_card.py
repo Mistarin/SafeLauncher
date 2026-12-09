@@ -27,8 +27,8 @@ class UpdatePulsingDotWidget(QWidget):
         self._anim = QVariantAnimation(self)
         self._anim.setStartValue(0.0)
         self._anim.setEndValue(1.0)
-        self._anim.setDuration(1600)
-        self._anim.setLoopCount(-1)
+        self._anim.setDuration(1400)
+        self._anim.setLoopCount(2)
         self._anim.valueChanged.connect(self._on_pulse)
 
     def _on_pulse(self, val: float):
@@ -239,7 +239,7 @@ class GameBannerWidget(QFrame):
         self.name_label.setStyleSheet("color: #F4F4F5; background: transparent;")
         footer_layout.addWidget(self.name_label)
 
-        # Playtime label — small, muted, centered below the title
+        # Playtime label, muted and centered below the title
         self.playtime_label = QLabel(self._format_playtime(playtime_seconds))
         self.playtime_label.setFont(QFont("Arial", 9))
         self.playtime_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -299,11 +299,6 @@ class GameBannerWidget(QFrame):
         else:
             self.version_badge.setText("")
             self.version_badge.hide()
-
-    def _position_version_badge(self):
-        if hasattr(self, 'version_badge') and self.version:
-            self.version_badge.move(8, self.card_height - self.version_badge.height() - 8)
-            self.version_badge.raise_()
 
     def mousePressEvent(self, event):
         super().mousePressEvent(event)
@@ -473,8 +468,8 @@ class GameBannerWidget(QFrame):
     def _position_play_button(self):
         try:
             if hasattr(self, 'btn_card_play') and self.btn_card_play:
-                px = (self.card_width - 48) // 2
-                py = (self.card_height - 48) // 2
+                px = (self.card_width - 44) // 2
+                py = (self.card_height - 44) // 2
                 self.btn_card_play.move(px, py)
                 self.btn_card_play.raise_()
         except (RuntimeError, AttributeError):
@@ -482,7 +477,7 @@ class GameBannerWidget(QFrame):
 
     def _position_version_badge(self):
         try:
-            if hasattr(self, 'version_badge') and self.version_badge and self.version_badge.isVisible():
+            if hasattr(self, 'version_badge') and self.version_badge and self.version:
                 self.version_badge.move(8, self.card_height - self.version_badge.height() - 8)
                 self.version_badge.raise_()
         except (RuntimeError, AttributeError):
@@ -556,9 +551,10 @@ class GameBannerWidget(QFrame):
         target_w, target_h = self.card_width, self.card_height
         radius = 12.0
 
+        banner_key = str(self.banner_path or "")
         # Check idle cache if progress == 0.0 and not missing
         if progress == 0.0 and not self.is_missing:
-            cache_key = f"card_idle_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}"
+            cache_key = f"card_idle_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}_{banner_key}"
             cached = QPixmapCache.find(cache_key)
             if cached and not cached.isNull():
                 self.image_label.setPixmap(cached)
@@ -570,7 +566,7 @@ class GameBannerWidget(QFrame):
 
         # Check missing cache
         if self.is_missing:
-            cache_key = f"grey_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}"
+            cache_key = f"grey_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}_{banner_key}"
             cached_grey = QPixmapCache.find(cache_key)
             if cached_grey and not cached_grey.isNull():
                 self.image_label.setPixmap(cached_grey)
@@ -633,9 +629,9 @@ class GameBannerWidget(QFrame):
         p.end()
 
         if self.is_missing:
-            QPixmapCache.insert(f"grey_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}", out)
+            QPixmapCache.insert(f"grey_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}_{banner_key}", out)
         elif progress == 0.0:
-            QPixmapCache.insert(f"card_idle_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}", out)
+            QPixmapCache.insert(f"card_idle_{self.game_id}_{target_w}_{target_h}_{int(self.selected)}_{banner_key}", out)
 
         self.image_label.setPixmap(out)
         self.image_label.setText("")

@@ -402,7 +402,7 @@ class CloudUiPresentationTests(unittest.TestCase):
 
         with patch.object(AccountDialog, "reload", return_value=None), patch(
             "core.cloud_backend.get_site_url", return_value="https://cloud.example.test"
-        ):
+        ), patch("core.network_policy.automatic_network_allowed", return_value=True):
             dialog = AccountDialog(
                 request_manager=mock_rm,
                 cloud_account_service=mock_svc,
@@ -425,7 +425,7 @@ class CloudUiPresentationTests(unittest.TestCase):
 
         with patch.object(AccountDialog, "reload", return_value=None), patch(
             "core.cloud_backend.get_site_url", return_value="https://cloud.example.test"
-        ):
+        ), patch("core.network_policy.automatic_network_allowed", return_value=True):
             dialog = AccountDialog(cloud_account_service=mock_svc)
             try:
                 payload = dialog._load_worker()

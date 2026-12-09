@@ -179,38 +179,36 @@ class GameRepository:
 
     def toggle_favorite(self, game_id: int) -> bool:
         try:
-            cursor = self.conn.cursor()
-            cursor.execute("SELECT is_favorite FROM games WHERE id = ?", (game_id,))
-            row = cursor.fetchone()
-            current = row[0] if row and row[0] else 0
-            new_val = 0 if current else 1
             with self.conn:
-                self.conn.execute("UPDATE games SET is_favorite = ? WHERE id = ?", (new_val, game_id))
                 row = self.conn.execute(
-                    "SELECT name, steam_id FROM games WHERE id = ?", (game_id,)
+                    "SELECT is_favorite, name, steam_id FROM games WHERE id = ?", (game_id,)
                 ).fetchone()
-                if row:
-                    identity = self.profile_identity(row[0], row[1])
-                    self.conn.execute(
-                        """INSERT INTO profile_games
-                           (identity_key, app_id, display_name, favorite, favorite_changed_at, favorite_change_id, first_seen_at)
-                           VALUES (?, ?, ?, ?, ?, ?, ?)
-                           ON CONFLICT(identity_key) DO UPDATE SET
-                             app_id = excluded.app_id,
-                             display_name = CASE WHEN excluded.display_name != '' THEN excluded.display_name ELSE profile_games.display_name END,
-                             favorite = excluded.favorite,
-                             favorite_changed_at = excluded.favorite_changed_at,
-                             favorite_change_id = excluded.favorite_change_id""",
-                        (
-                            identity,
-                            str(row[1] or "").strip(),
-                            meaningful_game_name(row[0], row[1]),
-                            new_val,
-                            time.time(),
-                            str(uuid.uuid4()),
-                            time.time(),
-                        ),
-                    )
+                if not row:
+                    return False
+                current = row[0] if row[0] else 0
+                new_val = 0 if current else 1
+                self.conn.execute("UPDATE games SET is_favorite = ? WHERE id = ?", (new_val, game_id))
+                identity = self.profile_identity(row[1], row[2])
+                self.conn.execute(
+                    """INSERT INTO profile_games
+                       (identity_key, app_id, display_name, favorite, favorite_changed_at, favorite_change_id, first_seen_at)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(identity_key) DO UPDATE SET
+                         app_id = excluded.app_id,
+                         display_name = CASE WHEN excluded.display_name != '' THEN excluded.display_name ELSE profile_games.display_name END,
+                         favorite = excluded.favorite,
+                         favorite_changed_at = excluded.favorite_changed_at,
+                         favorite_change_id = excluded.favorite_change_id""",
+                    (
+                        identity,
+                        str(row[2] or "").strip(),
+                        meaningful_game_name(row[1], row[2]),
+                        new_val,
+                        time.time(),
+                        str(uuid.uuid4()),
+                        time.time(),
+                    ),
+                )
             return bool(new_val)
         except Exception as e:
             logger.error(f"Failed to toggle favorite for game {game_id}: {e}")
@@ -441,6 +439,7 @@ class GameRepository:
                 if cursor.rowcount != 1:
                     return False
                 self.conn.execute('DELETE FROM achievements WHERE game_id = ?', (game_id,))
+                self.conn.execute('DELETE FROM playtime_sessions WHERE game_id = ?', (game_id,))
                 logger.info(f"Removed game {game_id} and its achievements from database.")
                 return True
         except Exception as e:

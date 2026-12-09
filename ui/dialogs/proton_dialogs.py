@@ -199,6 +199,10 @@ class ProtonManagerDialog(PopupDialog):
         self._fetch_releases()
 
     def _fetch_releases(self):
+        from core.network_policy import automatic_network_allowed
+        if not automatic_network_allowed():
+            self.status_label.setText("Offline mode: online GE-Proton lookup is disabled.")
+            return
         if self.fetcher_thread and self.fetcher_thread.isRunning():
             self.status_label.setText("A release lookup is already running…")
             return
@@ -239,7 +243,8 @@ class ProtonManagerDialog(PopupDialog):
             w_layout = QHBoxLayout(widget)
             w_layout.setContentsMargins(10, 8, 10, 8)
 
-            info_lbl = QLabel(f"<b>{tag}</b> ({size_mb} MB) — Published: {published}")
+            import html
+            info_lbl = QLabel(f"<b>{html.escape(str(tag))}</b> ({size_mb} MB) · Published: {html.escape(str(published))}")
             info_lbl.setStyleSheet("font-size: 12px; color: #f4f4f5;")
             w_layout.addWidget(info_lbl)
 
@@ -247,7 +252,7 @@ class ProtonManagerDialog(PopupDialog):
 
             target_path = installed_builds.get(tag.lower(), os.path.join(get_default_install_dir(), tag))
             target_path_norm = os.path.realpath(os.path.expanduser(target_path)).lower()
-            is_installed = tag.lower() in installed_builds or any(tag.lower() in k for k in installed_builds.keys())
+            is_installed = tag.lower() in installed_builds
             is_active = is_installed and current_path_norm and (current_path_norm in target_path_norm or target_path_norm in current_path_norm)
 
             if is_active:
@@ -321,6 +326,8 @@ class ProtonManagerDialog(PopupDialog):
         self.status_label.setText("Download cancelled.")
 
     def _on_download_complete(self, tag: str, installed_path: str):
+        if getattr(self, "_close_requested", False):
+            return
         self.download_card.setVisible(False)
         self.status_label.setText(f"{tag} installed successfully to {installed_path}!")
         QMessageBox.information(self, "GE-Proton Installed", f"GE-Proton build '{tag}' was downloaded and extracted successfully!\n\nLocation:\n{installed_path}")
@@ -328,6 +335,8 @@ class ProtonManagerDialog(PopupDialog):
         self._fetch_releases()
 
     def _on_download_failed(self, error_msg: str):
+        if getattr(self, "_close_requested", False):
+            return
         self.download_card.setVisible(False)
         self.status_label.setText(f"Download failed: {error_msg}")
         if "cancelled" not in error_msg.lower():

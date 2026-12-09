@@ -50,14 +50,21 @@ class PrefixManager:
     def clear_shader_cache(self, game_path: str) -> int:
         root = Path(game_path) / "prefix"
         removed = 0
+        known_cache_dirs = {"dxcache", "glcache", "d3dscache", "shadercache", "shader_cache", "vkd3d-proton"}
         for path in (root / "drive_c/users", root / "drive_c/windows/temp"):
-            if not path.exists():
+            if not path.exists() or path.is_symlink():
                 continue
-            for item in path.rglob("*shader*"):
-                if item.is_dir():
+            for item in list(path.rglob("*")):
+                if item.is_symlink() or not item.exists():
+                    continue
+                name_lower = item.name.lower()
+                if item.is_dir() and name_lower in known_cache_dirs:
                     shutil.rmtree(item, ignore_errors=True)
                     removed += 1
-                elif item.is_file():
+                elif item.is_file() and (
+                    name_lower.endswith((".dxvk-cache", ".vkd3d-proton.cache"))
+                    or ("shader" in name_lower and "cache" in name_lower)
+                ):
                     item.unlink(missing_ok=True)
                     removed += 1
         return removed

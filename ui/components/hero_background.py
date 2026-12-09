@@ -118,9 +118,18 @@ class HeroBackgroundWidget(QWidget):
         painter.fillRect(self.rect(), QColor(18, 18, 20))
 
         try:
-            # Paint current background pixmap
+            # Paint current background pixmap (cached per size + source cacheKey)
             if self.current_pixmap and not self.current_pixmap.isNull():
-                scaled_curr = self.current_pixmap.scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                curr_key = (self.current_pixmap.cacheKey(), w, h)
+                scaled_curr = getattr(self, "_scaled_curr_cache", None)
+                if getattr(self, "_scaled_curr_key", None) != curr_key or scaled_curr is None:
+                    scaled_curr = self.current_pixmap.scaled(
+                        self.size(),
+                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                        Qt.TransformationMode.SmoothTransformation,
+                    )
+                    self._scaled_curr_key = curr_key
+                    self._scaled_curr_cache = scaled_curr
                 if not scaled_curr.isNull() and scaled_curr.width() >= w and scaled_curr.height() >= h:
                     crop_x = max(0, (scaled_curr.width() - w) // 2)
                     crop_y = max(0, (scaled_curr.height() - h) // 2)
@@ -130,9 +139,18 @@ class HeroBackgroundWidget(QWidget):
                         painter.setOpacity(self.opacity)
                     painter.drawPixmap(0, 0, scaled_curr, crop_x, crop_y, w, h)
 
-            # Paint target background pixmap fading in over current
+            # Paint target background pixmap fading in over current (cached per size + source cacheKey)
             if self.target_pixmap and not self.target_pixmap.isNull():
-                scaled_target = self.target_pixmap.scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                tgt_key = (self.target_pixmap.cacheKey(), w, h)
+                scaled_target = getattr(self, "_scaled_target_cache", None)
+                if getattr(self, "_scaled_target_key", None) != tgt_key or scaled_target is None:
+                    scaled_target = self.target_pixmap.scaled(
+                        self.size(),
+                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                        Qt.TransformationMode.SmoothTransformation,
+                    )
+                    self._scaled_target_key = tgt_key
+                    self._scaled_target_cache = scaled_target
                 if not scaled_target.isNull() and scaled_target.width() >= w and scaled_target.height() >= h:
                     crop_x = max(0, (scaled_target.width() - w) // 2)
                     crop_y = max(0, (scaled_target.height() - h) // 2)

@@ -26,6 +26,7 @@ class ShutdownController(QObject):
         self._timeout, self._clock = timeout_seconds, clock
         self._defer = defer if defer is not None else QTimer.singleShot
         self._epoch = 0
+        self._retry_scheduled = False
         self.state = ShutdownState.RUNNING
         self.deadline = 0.0
 
@@ -35,6 +36,7 @@ class ShutdownController(QObject):
         if self.state != ShutdownState.DRAINING:
             self.state = ShutdownState.DRAINING
             self._epoch += 1
+            self._retry_scheduled = False
             self.deadline = self._clock() + self._timeout
             self._begin()
         self._cancel()
@@ -43,16 +45,19 @@ class ShutdownController(QObject):
             self._show_waiting(waiting)
             if self._clock() >= self.deadline:
                 self.abort()
-            else:
+            elif not self._retry_scheduled:
                 epoch = self._epoch
+                self._retry_scheduled = True
                 self._defer(100, lambda: self._retry(epoch))
             return False
         self._finish()
+        self._retry_scheduled = False
         self.state = ShutdownState.CLOSED
         self.deadline = 0.0
         return True
 
     def _retry(self, epoch):
+        self._retry_scheduled = False
         if self.state == ShutdownState.DRAINING and self._epoch == epoch:
             self._request_close()
 
@@ -60,6 +65,7 @@ class ShutdownController(QObject):
         if self.state != ShutdownState.DRAINING:
             return
         self._epoch += 1
+        self._retry_scheduled = False
         self.state = ShutdownState.CANCELLED
         self.deadline = 0.0
         self._resume()

@@ -2,6 +2,54 @@
 
 All notable changes to SafeLauncher since `v0.8.0`.
 
+## [1.0.0] - 2026-12-09
+
+Full stability, security, UI/accessibility, and performance hardening release across every subsystem of SafeLauncher.
+
+### Highlights
+
+- Hardened game launch sandboxing, archive extraction, and executable path validation across Firejail, UMU, Wine, and native Linux modes.
+- Eliminated a Qt/PyQt6 worker-teardown segmentation fault by tightening `TaskSupervisor` and `WorkerSupervisor` signal disconnection and deletion guards.
+- Fixed multi-device cloud save conflict detection, `CLOUD_ONLY` restore planning on initialized Wine prefixes, and atomic Ludusavi binary installation.
+- Fixed critical UI regressions across the main window, profile view, media galleries, game properties, achievements, and settings dialogs.
+- Upgraded UI readability, keyboard focus affordances, and WCAG AA contrast ratios across dark surfaces, muted labels, and primary controls.
+- Removed dead unimported modules, unreachable inspector code, and unused imports while adding targeted regression coverage (`tests/test_audit_regressions.py`).
+
+### Fixed
+
+#### Core, launch, database, and runtime
+- Fixed shell quoting in `core/firejail_runner.py` diagnostic output (`printf '%s\n'` instead of nested single-quoted `echo`), added executable path-traversal validation, ASCII env-var name validation, `PROTONPATH` export in unsandboxed UMU runs, and in-place `prefix` pruning during executable discovery.
+- Fixed symlink escape risk and staging-directory cleanup leaks in `core/archive_extractor.py`, and replaced redundant multi-GB directory copies with `os.rename()` in `core/game_archive_updater.py`.
+- Fixed `TaskSupervisor` and `WorkerSupervisor` in `core/safe_thread.py` to disconnect signals on cancel/shutdown, check `sip.isdeleted()`, and avoid dangling `QTimer.singleShot` pruning callbacks; added `worker_supervisor.shutdown()` during application teardown.
+- Fixed `GameSessionManager.finish()` crashing when `process` is `None` and stopped the 200ms observer timer when no game sessions are active.
+- Fixed playtime checkpointing in `core/local_database/playtime.py` so pre-ledger and cloud baselines are preserved while remaining idempotent.
+- Fixed `toggle_favorite()` returning `True` for nonexistent games, cleaned up orphaned `playtime_sessions` on game deletion, made `.bak` database backups atomic with `-wal`/`-shm` sidecar migration, and merged achievement provenance by priority.
+- Fixed Flatpak duplicate command arguments, monitor detection, codec fallback, and `DISPLAY` handling in `core/plugins/gpu_screen_recorder.py`.
+- Fixed `UpdateDownloadWorker` shadowing `QThread.finished` (renamed to `download_finished`), sanitized restart environments, fixed `.desktop` `Path=` quoting, bounded PE icon reads, fixed `Ctrl++` hotkey parsing, and added natural numeric sorting for GE-Proton releases.
+
+#### Cloud saves, Ludusavi, and network reliability
+- Fixed `FileNotFoundError` in `core/ludusavi_installer.py` by extracting to a unique temp file before `os.replace()`.
+- Fixed `CLOUD_ONLY` save restores failing on initialized Wine prefixes via planned destination checks in `core/save_restore_service.py` and `core/zip_backup.py`, and enforced actual decompressed size and manifest byte caps.
+- Implemented multi-device `SyncStatus.CONFLICT` detection in `core/cloud_save_sync.py` when both local saves and remote cloud versions diverged since last sync.
+- Removed the blocking global lock around HTTP requests in `core/cloud_backend.py`, fixed inverted temp-file cleanup on download, unified Auth0 refresh locking in `core/central_auth.py`, and kept transient connection timeouts retryable instead of classifying them as offline.
+- Normalized implicit `RequestManager` generations after `invalidate()`, distinguished disk `OSError` degradation from serialization errors in `ResourceCache`, and removed O(G^2) and O(N^2) bottlenecks in cloud metadata sync and save snapshot verification.
+
+#### Steam metadata, achievements, artwork, and profiles
+- Broke an infinite schema-recheck loop for unmatched pending unlocks in `ui/achievement_sync_controller.py`, fixed tuple unpacking in `AchievementBatchQueueWorker`, fixed concurrent dict mutation in `core/achievement_schema.py`, and prevented locked JSON `progress`/`max_progress` counters from firing false achievement unlocks.
+- Kept stale-while-revalidate artwork requests alive by removing `ResourceStatus.STALE` from terminal cancellation states in `ui/artwork_controller.py`.
+- Fixed `ProfilePageWidget.hideEvent()` leaving profile actions permanently locked in-flight, stopped `ResourceBinding.__del__()` from cancelling requests on GC threads, and moved avatar cache fallback from `/tmp` to `$XDG_CACHE_HOME/safelauncher/profile_avatars`.
+
+#### Main window, components, dialogs, and accessibility
+- Fixed `AttributeError` when opening `GameDetailPage` (`achievement_projection.total_count` / `.unlocked_count`), removed ~186 lines of dead inspector code while preserving on-selection metadata refresh, and prevented a stray floating `" Details"` window when closing the profile view.
+- Fixed `BannerProxy.set_update_status()` `TypeError`, included banner paths in `QPixmapCache` keys, replaced the continuous 60fps pulsing dot loop with a 2-cycle attention pulse, cached scaled hero backgrounds, and fanned out game state updates across Grid, Virtual Grid, Compact, and Detail views.
+- Fixed blank `ScreenshotGalleryDialog` and `VideoGalleryDialog` layouts (`popup_layout()`), guarded deferred close during active screen capture, restored visibility of save version history in `GamePropertiesDialog` with running-game and missing-backup guards, and linked the FSR checkbox to the sharpness slider.
+- Fixed `CloudWizardDialog` backend detection (`detect_local_cloud_installation()`), fixed `_relative_time()` unit math in `AccountDialog`, stopped hidden achievement descriptions from leaking into hover tooltips, fixed low-contrast status text in Plugins settings, made `RuntimeInventoryDialog` read-only, and replaced a hardcoded username in `SafeLaunchDialog` log highlighting.
+- Raised `TEXT_MUTED` (`#94949E`), primary button text contrast (`#09131C` on `#3B9FE8`), keyboard `:focus` outlines, and `QComboBox` dropdown indicators across `ui/theme.py` and `ui/components/popup_shell.py`.
+
+### Removed
+
+- Removed 4 unused dead modules (`core/clerk_auth.py`, `ui/components/steam_game_page.py`, `ui/dialogs/achievement_profile_dialog.py`, `ui/main_window_profile.py`) and unused imports in `ui/dialogs/settings_dialog.py`.
+
 ## [0.9.0] - 2026-10-02
 
 This release is a broad cloud, profile, library, offline-mode, and UI overhaul. It includes 70 commits since `v0.8.0` and covers the full `v0.8.0..HEAD` range.

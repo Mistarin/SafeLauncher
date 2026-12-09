@@ -7,6 +7,7 @@ import hashlib
 import json
 import time
 import uuid
+import zipfile
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -212,23 +213,24 @@ def restore_archive_with_safety_backup(
 
     locations = list(current_locations or ())
     manager = ZipBackupManager()
+    if not manager.validate_archive(import_zip_path, destination_path, game_path=game_path):
+        return SaveOperationResult(
+            False,
+            operation,
+            game_name,
+            error="The selected save archive failed safety validation and was not restored.",
+            category="local_save_unreadable",
+            guidance="Choose another save version or verify the archive before retrying.",
+            retry_safe=False,
+        )
     if not locations:
-        # An empty detector result is not proof that the destination is empty.
-        # Refuse an unprotected overwrite when regular files are already
-        # present; callers must rescan and provide managed locations so the
-        # safety archive has an explicit scope.
+        # Check only the archive's planned target files instead of walking the entire Wine prefix,
+        # so CLOUD_ONLY restores succeed on initialized prefixes while still preventing unprotected overwrites.
         try:
-            existing_files = (
-                [destination_path]
-                if os.path.isfile(destination_path) and not os.path.islink(destination_path)
-                else (
-                    os.path.join(root, name)
-                    for root, dirs, files in os.walk(destination_path, followlinks=False)
-                    for name in files
-                    if not os.path.islink(os.path.join(root, name))
-                )
-            )
-            if any(True for _ in existing_files):
+            planned_targets = manager.plan_import_destinations(
+                import_zip_path, destination_path, game_path=game_path
+            ) or []
+            if any(os.path.isfile(target) and not os.path.islink(target) for target in planned_targets):
                 return SaveOperationResult(
                     False,
                     operation,
@@ -247,16 +249,6 @@ def restore_archive_with_safety_backup(
                 category="local_save_unreadable",
                 retry_safe=False,
             )
-    if not manager.validate_archive(import_zip_path, destination_path, game_path=game_path):
-        return SaveOperationResult(
-            False,
-            operation,
-            game_name,
-            error="The selected save archive failed safety validation and was not restored.",
-            category="local_save_unreadable",
-            guidance="Choose another save version or verify the archive before retrying.",
-            retry_safe=False,
-        )
     metadata = dict(source_metadata or {})
     if plan is None:
         plan = create_restore_plan(

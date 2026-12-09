@@ -53,7 +53,10 @@ class SteamClient:
                     f"Steam search returned HTTP {response.status_code}",
                     response.status_code,
                 )
-            payload = response.json()
+            try:
+                payload = response.json()
+            except ValueError as exc:
+                raise SteamClientError("Steam search returned invalid JSON", response.status_code) from exc
             items = payload.get("items", []) if isinstance(payload, dict) else []
             return [item for item in items if isinstance(item, dict) and item.get("id")]
         finally:
@@ -70,8 +73,13 @@ class SteamClient:
                     f"Steam app details returned HTTP {response.status_code}",
                     response.status_code,
                 )
-            payload = response.json()
+            try:
+                payload = response.json()
+            except ValueError as exc:
+                raise SteamClientError("Steam app details returned invalid JSON", response.status_code) from exc
             entry = payload.get(app_id, {}) if isinstance(payload, dict) else {}
+            if isinstance(entry, dict) and entry.get("success") is False:
+                raise SteamClientError(f"Steam app details unavailable for {app_id}", 404)
             data = entry.get("data", {}) if isinstance(entry, dict) else {}
             return data if isinstance(data, dict) else {}
         finally:

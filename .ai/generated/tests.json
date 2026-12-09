@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-04T11:20:02+00:00",
+  "generated_at": "2026-12-09T19:49:08+00:00",
   "tests": [
     {
       "file": "tests/test_achievement_formats.py",
@@ -98,15 +98,51 @@
       "name": "AchievementProviderTests"
     },
     {
+      "file": "tests/test_achievement_rendering_regressions.py",
+      "kind": "test",
+      "line": 19,
+      "name": "test_locked_card_never_uses_the_unlocked_icon_as_its_badge"
+    },
+    {
+      "file": "tests/test_achievement_rendering_regressions.py",
+      "kind": "test_class",
+      "line": 13,
+      "name": "AchievementRenderingRegressionTests"
+    },
+    {
       "file": "tests/test_achievement_schema_cache.py",
       "kind": "test",
-      "line": 18,
+      "line": 23,
+      "name": "test_stale_shared_schema_survives_online_refresh_failure"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "kind": "test",
+      "line": 42,
+      "name": "test_community_names_remain_unique_for_duplicate_titles"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "kind": "test",
+      "line": 49,
+      "name": "test_html_fallback_keeps_duplicate_titles_and_marks_single_icon"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "kind": "test",
+      "line": 71,
+      "name": "test_icon_cache_validation_rejects_empty_and_partial_maps"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "kind": "test",
+      "line": 83,
       "name": "test_stale_shared_schema_remains_usable_offline"
     },
     {
       "file": "tests/test_achievement_schema_cache.py",
       "kind": "test_class",
-      "line": 15,
+      "line": 20,
       "name": "AchievementSchemaCacheTests"
     },
     {
@@ -311,48 +347,54 @@
       "file": "tests/test_application_architecture.py",
       "kind": "test",
       "line": 48,
+      "name": "test_recommended_request_worker_count_is_bounded"
+    },
+    {
+      "file": "tests/test_application_architecture.py",
+      "kind": "test",
+      "line": 54,
       "name": "test_partial_runtime_construction_closes_created_clients"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 67,
+      "line": 73,
       "name": "test_task_completion_is_delivered_on_gui_thread"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 82,
+      "line": 88,
       "name": "test_disposed_task_cancels_and_suppresses_late_callback"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 95,
+      "line": 101,
       "name": "test_failed_task_submission_is_observable"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 115,
+      "line": 121,
       "name": "test_shutdown_drains_before_disposal_and_disposes_once"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 129,
+      "line": 135,
       "name": "test_shutdown_timeout_resumes_and_invalidates_queued_close"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 144,
+      "line": 150,
       "name": "test_user_abort_preserves_runtime"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "test",
-      "line": 155,
+      "line": 161,
       "name": "test_real_window_close_waits_for_loader_and_can_resume"
     },
     {
@@ -462,6 +504,84 @@
       "kind": "test_class",
       "line": 11,
       "name": "AssetCacheTests"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 29,
+      "name": "test_firejail_launch_quotes_metacharacters_and_blocks_exe_traversal"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 71,
+      "name": "test_archive_extractor_blocks_symlink_escape_and_cleans_staging"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 109,
+      "name": "test_playtime_checkpoint_preserves_baseline_and_stays_idempotent"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 129,
+      "name": "test_cloud_sync_detects_multidevice_conflict"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 146,
+      "name": "test_ludusavi_installer_extracts_and_replaces_binary_atomically"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 174,
+      "name": "test_achievement_watcher_ignores_locked_progress_counters"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 192,
+      "name": "test_game_session_finish_with_none_process_stops_idle_timer"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 203,
+      "name": "test_media_gallery_dialogs_populate_popup_layout"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 219,
+      "name": "test_account_dialog_relative_time_units"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 228,
+      "name": "test_virtual_grid_banner_proxy_set_update_status"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test",
+      "line": 236,
+      "name": "test_task_supervisor_cancel_all_suppresses_late_callback"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test_class",
+      "line": 26,
+      "name": "CoreAuditRegressionTests"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "test_class",
+      "line": 186,
+      "name": "UiAuditRegressionTests"
     },
     {
       "file": "tests/test_cache_policy.py",
@@ -598,43 +718,43 @@
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 114,
+      "line": 115,
       "name": "test_missing_health_version_falls_back_to_version_endpoint"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 131,
+      "line": 132,
       "name": "test_malformed_health_and_version_responses_use_safe_fallback"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 146,
+      "line": 147,
       "name": "test_legacy_backend_is_healthy_but_identified_as_legacy"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 157,
+      "line": 158,
       "name": "test_auth_and_server_failures_have_distinct_statuses"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 170,
+      "line": 171,
       "name": "test_empty_endpoint_is_unconfigured_without_transport_call"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 181,
+      "line": 182,
       "name": "test_transport_exception_is_reported_as_unreachable"
     },
     {
       "file": "tests/test_cloud_backend_health.py",
       "kind": "test",
-      "line": 201,
+      "line": 203,
       "name": "test_health_and_version_response_objects_are_always_closed"
     },
     {
@@ -1203,6 +1323,24 @@
     },
     {
       "file": "tests/test_cloud_ui.py",
+      "kind": "test",
+      "line": 328,
+      "name": "test_account_dialog_preselects_initial_game"
+    },
+    {
+      "file": "tests/test_cloud_ui.py",
+      "kind": "test",
+      "line": 375,
+      "name": "test_account_dialog_falls_back_to_direct_snapshot"
+    },
+    {
+      "file": "tests/test_cloud_ui.py",
+      "kind": "test",
+      "line": 417,
+      "name": "test_account_dialog_handles_offline_gracefully"
+    },
+    {
+      "file": "tests/test_cloud_ui.py",
       "kind": "test_class",
       "line": 83,
       "name": "CloudUiPresentationTests"
@@ -1538,6 +1676,30 @@
       "name": "GameArchiveUpdaterTests"
     },
     {
+      "file": "tests/test_game_controller_monitor.py",
+      "kind": "test",
+      "line": 20,
+      "name": "test_counts_joystick_handlers_and_event_only_gamepads"
+    },
+    {
+      "file": "tests/test_game_controller_monitor.py",
+      "kind": "test",
+      "line": 41,
+      "name": "test_does_not_treat_regular_input_devices_as_controllers"
+    },
+    {
+      "file": "tests/test_game_controller_monitor.py",
+      "kind": "test",
+      "line": 56,
+      "name": "test_monitor_emits_only_presence_changes"
+    },
+    {
+      "file": "tests/test_game_controller_monitor.py",
+      "kind": "test_class",
+      "line": 14,
+      "name": "GameControllerMonitorTests"
+    },
+    {
       "file": "tests/test_game_name_resolution.py",
       "kind": "test",
       "line": 34,
@@ -1595,12 +1757,24 @@
       "file": "tests/test_game_name_resolution.py",
       "kind": "test",
       "line": 194,
+      "name": "test_profile_merge_collapses_local_alias_with_matching_executable_and_installed_devices"
+    },
+    {
+      "file": "tests/test_game_name_resolution.py",
+      "kind": "test",
+      "line": 218,
+      "name": "test_ensure_cloud_game_matches_existing_installed_steam_game_without_duplicate_row"
+    },
+    {
+      "file": "tests/test_game_name_resolution.py",
+      "kind": "test",
+      "line": 244,
       "name": "test_profile_game_migration_recovers_steam_title"
     },
     {
       "file": "tests/test_game_name_resolution.py",
       "kind": "test",
-      "line": 234,
+      "line": 284,
       "name": "test_steam_app_details_are_cached_and_deduplicated"
     },
     {
@@ -1670,6 +1844,54 @@
       "name": "CloudConflictActionStateTests"
     },
     {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 36,
+      "name": "test_directional_navigation_moves_to_nearest_control"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 48,
+      "name": "test_gamepad_navigation_uses_native_keys_then_leaves_controls_at_edges"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 56,
+      "name": "test_south_button_activates_focused_control"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 66,
+      "name": "test_input_is_ignored_during_gameplay"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 76,
+      "name": "test_game_start_cancels_held_navigation_repeat"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 85,
+      "name": "test_east_button_rejects_the_active_dialog"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test",
+      "line": 99,
+      "name": "test_popup_list_remains_navigable_inside_its_parent_window"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "test_class",
+      "line": 9,
+      "name": "GamepadNavigationControllerTests"
+    },
+    {
       "file": "tests/test_global_hotkeys.py",
       "kind": "test",
       "line": 24,
@@ -1704,6 +1926,12 @@
       "kind": "test",
       "line": 22,
       "name": "test_generic_icon_pixmap_helper_uses_same_scaling_contract"
+    },
+    {
+      "file": "tests/test_icon_rendering.py",
+      "kind": "test",
+      "line": 29,
+      "name": "test_collection_folder_drawing_is_not_scaled_twice_on_hidpi"
     },
     {
       "file": "tests/test_icon_rendering.py",
@@ -1820,6 +2048,48 @@
       "name": "LibraryArtworkCoordinatorTests"
     },
     {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test",
+      "line": 16,
+      "name": "test_icon_spec_runs_while_offline_because_local_extraction_needs_no_network"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test",
+      "line": 42,
+      "name": "test_cached_banner_with_missing_icon_requests_only_the_icon"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test",
+      "line": 50,
+      "name": "test_missing_banner_uses_the_combined_auto_request_once"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test",
+      "line": 56,
+      "name": "test_offline_icon_request_still_runs_and_missing_banner_waits_for_network"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test",
+      "line": 66,
+      "name": "test_fully_cached_game_makes_no_request"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test_class",
+      "line": 13,
+      "name": "IconSpecTests"
+    },
+    {
+      "file": "tests/test_library_icon_requests.py",
+      "kind": "test_class",
+      "line": 20,
+      "name": "RendererArtworkRequestTests"
+    },
+    {
       "file": "tests/test_library_metadata_state.py",
       "kind": "test",
       "line": 15,
@@ -1846,49 +2116,67 @@
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 37,
+      "line": 39,
       "name": "test_grid_detail_back_restores_all_geometry"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 48,
+      "line": 50,
       "name": "test_profile_roundtrip_preserves_hidden_sidebar_and_view_mode"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 60,
+      "line": 62,
       "name": "test_repeated_profile_roundtrips_do_not_accumulate_layout_changes"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 68,
+      "line": 70,
       "name": "test_virtual_grid_remains_virtual_after_detail_back"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 86,
+      "line": 88,
       "name": "test_virtual_render_keeps_ids_without_constructing_cards"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 96,
+      "line": 98,
       "name": "test_card_signals_use_injected_actions"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
       "kind": "test",
-      "line": 105,
+      "line": 107,
+      "name": "test_active_game_card_uses_stop_action"
+    },
+    {
+      "file": "tests/test_library_presentation_architecture.py",
+      "kind": "test",
+      "line": 118,
+      "name": "test_running_ids_are_forwarded_to_virtual_renderer"
+    },
+    {
+      "file": "tests/test_library_presentation_architecture.py",
+      "kind": "test",
+      "line": 125,
       "name": "test_archived_games_never_schedule_artwork"
     },
     {
       "file": "tests/test_library_presentation_architecture.py",
+      "kind": "test",
+      "line": 136,
+      "name": "test_artwork_requests_follow_viewport_without_icon_hero_or_bulk_prefetch"
+    },
+    {
+      "file": "tests/test_library_presentation_architecture.py",
       "kind": "test_class",
-      "line": 11,
+      "line": 13,
       "name": "LibraryPresentationTests"
     },
     {
@@ -1901,30 +2189,42 @@
       "file": "tests/test_library_service.py",
       "kind": "test",
       "line": 30,
+      "name": "test_empty_collection_survives_after_its_last_game_is_removed"
+    },
+    {
+      "file": "tests/test_library_service.py",
+      "kind": "test",
+      "line": 50,
       "name": "test_archive_and_restore_preserve_the_same_database_identity"
     },
     {
       "file": "tests/test_library_service.py",
       "kind": "test",
-      "line": 44,
+      "line": 64,
       "name": "test_selection_api_is_owned_by_the_service"
     },
     {
       "file": "tests/test_library_service.py",
       "kind": "test",
-      "line": 56,
+      "line": 76,
       "name": "test_status_reconciliation_is_deterministic_before_rendering"
     },
     {
       "file": "tests/test_library_service.py",
       "kind": "test",
-      "line": 75,
+      "line": 95,
       "name": "test_launch_adjacent_mutations_stay_inside_library_service"
     },
     {
       "file": "tests/test_library_service.py",
       "kind": "test",
-      "line": 110,
+      "line": 131,
+      "name": "test_build_reference_source_is_persisted_atomically"
+    },
+    {
+      "file": "tests/test_library_service.py",
+      "kind": "test",
+      "line": 174,
       "name": "test_verified_metadata_name_update_stays_inside_library_service"
     },
     {
@@ -2018,33 +2318,45 @@
       "name": "ManualRestoreTests"
     },
     {
+      "file": "tests/test_network_dialog.py",
+      "kind": "test",
+      "line": 12,
+      "name": "test_offline_choice_remains_available_during_retry"
+    },
+    {
+      "file": "tests/test_network_dialog.py",
+      "kind": "test_class",
+      "line": 6,
+      "name": "NetworkUnavailableDialogTests"
+    },
+    {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "test",
-      "line": 43,
+      "line": 44,
       "name": "test_failed_probe_gates_optional_requests_and_reports_transition"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "test",
-      "line": 59,
+      "line": 61,
       "name": "test_recovery_clears_transient_gate_and_reports_previous_state"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "test",
-      "line": 84,
+      "line": 86,
       "name": "test_stop_invalidates_in_flight_completion"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "test",
-      "line": 109,
+      "line": 111,
       "name": "test_offline_test_mode_and_policy_prevent_requests"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "test_class",
-      "line": 25,
+      "line": 26,
       "name": "NetworkMonitorControllerTests"
     },
     {
@@ -2096,6 +2408,30 @@
       "name": "NetworkPolicyTests"
     },
     {
+      "file": "tests/test_notification_layout.py",
+      "kind": "test",
+      "line": 16,
+      "name": "test_launcher_toasts_reflow_and_stack_after_parent_resize"
+    },
+    {
+      "file": "tests/test_notification_layout.py",
+      "kind": "test",
+      "line": 41,
+      "name": "test_achievement_toasts_wrap_stack_and_follow_parent_resize"
+    },
+    {
+      "file": "tests/test_notification_layout.py",
+      "kind": "test",
+      "line": 70,
+      "name": "test_game_hud_wraps_and_stacks_within_available_screen"
+    },
+    {
+      "file": "tests/test_notification_layout.py",
+      "kind": "test_class",
+      "line": 10,
+      "name": "NotificationLayoutTests"
+    },
+    {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
       "line": 26,
@@ -2116,20 +2452,20 @@
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 82,
+      "line": 83,
       "name": "test_library_row_explains_that_an_update_is_cached"
     },
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 100,
-      "name": "test_footer_stays_visible_when_a_late_callback_reports_online"
+      "line": 101,
+      "name": "test_footer_stays_offline_when_a_late_callback_reports_online"
     },
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 117,
-      "name": "test_footer_stays_hidden_for_transient_loss_in_online_mode"
+      "line": 118,
+      "name": "test_footer_reports_transient_loss_in_online_mode"
     },
     {
       "file": "tests/test_offline_update_status.py",
@@ -2140,19 +2476,43 @@
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 179,
+      "line": 181,
+      "name": "test_first_successful_probe_resumes_deferred_startup_work"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "kind": "test",
+      "line": 210,
+      "name": "test_cloud_header_uses_light_probe_and_starts_idle_polling"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "kind": "test",
+      "line": 246,
+      "name": "test_cloud_header_probe_is_paused_while_a_game_session_is_active"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "kind": "test",
+      "line": 274,
+      "name": "test_cloud_probe_result_updates_header_without_opening_overview"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "kind": "test",
+      "line": 300,
       "name": "test_detail_cloud_panel_has_explicit_checking_state"
     },
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 195,
+      "line": 316,
       "name": "test_managed_cloud_error_resolves_detail_to_unavailable"
     },
     {
       "file": "tests/test_offline_update_status.py",
       "kind": "test",
-      "line": 226,
+      "line": 347,
       "name": "test_managed_cloud_status_fans_out_to_detail_and_library"
     },
     {
@@ -2182,7 +2542,7 @@
     {
       "file": "tests/test_performance_gates.py",
       "kind": "test",
-      "line": 33,
+      "line": 35,
       "name": "test_gate_report_lists_missing_and_exceeded_conditions"
     },
     {
@@ -2226,6 +2586,12 @@
       "kind": "test",
       "line": 63,
       "name": "test_shutdown_cancels_queued_large_batch"
+    },
+    {
+      "file": "tests/test_phase8_reliability.py",
+      "kind": "test",
+      "line": 89,
+      "name": "test_shutdown_drains_background_queue_beyond_running_limit"
     },
     {
       "file": "tests/test_phase8_reliability.py",
@@ -2506,241 +2872,271 @@
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 603,
+      "line": 609,
+      "name": "test_local_manifest_cannot_overwrite_explicit_current_build"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "test",
+      "line": 646,
+      "name": "test_late_steam_result_recalculates_against_marked_build"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "test",
+      "line": 706,
       "name": "test_projection_groups_account_achievements_by_steam_app"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 624,
+      "line": 727,
       "name": "test_remote_document_rejects_bad_handle_and_keeps_only_public_shape"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 656,
+      "line": 759,
       "name": "test_public_fetch_accepts_a_historical_alias_and_uses_canonical_username"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 681,
+      "line": 784,
       "name": "test_public_bio_and_artwork_are_bounded_and_legacy_artwork_is_replaced"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 702,
+      "line": 805,
       "name": "test_steam_hero_background_is_derived_from_app_id"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 713,
+      "line": 816,
       "name": "test_owner_token_rotation_sends_new_token_without_returning_it"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 726,
+      "line": 829,
       "name": "test_social_snapshot_accepts_only_bounded_public_summaries"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 748,
+      "line": 851,
       "name": "test_username_handles_are_ascii_and_suggested_from_oidc_claims"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 755,
+      "line": 858,
       "name": "test_social_client_uses_owner_authentication_and_routes"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 782,
+      "line": 885,
       "name": "test_handle_availability_is_public_and_validates_response_shape"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 799,
+      "line": 902,
       "name": "test_avatar_catalog_client_validates_catalog_and_uses_gateway_path"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 822,
+      "line": 925,
       "name": "test_avatar_catalog_maps_legacy_slug_to_numeric_asset"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 837,
+      "line": 940,
       "name": "test_avatar_download_rejects_non_images_and_oversized_responses"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 847,
+      "line": 950,
       "name": "test_avatar_batch_reuses_one_client_and_skips_missing_entries"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 863,
+      "line": 966,
       "name": "test_v2_client_uses_central_bearer_and_never_sends_legacy_token"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 893,
+      "line": 996,
       "name": "test_client_rejects_mixing_legacy_routes_with_central_auth"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 899,
+      "line": 1002,
       "name": "test_v2_client_refreshes_once_after_expired_access_token"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 916,
+      "line": 1019,
       "name": "test_device_login_persists_refresh_token_and_requests_expected_audience"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 947,
+      "line": 1050,
       "name": "test_forced_refresh_after_device_login_does_not_reuse_initial_token"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 973,
+      "line": 1076,
       "name": "test_userinfo_uses_access_token_and_returns_oidc_claims"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 993,
+      "line": 1096,
       "name": "test_resource_server_denial_has_actionable_auth0_guidance"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1022,
+      "line": 1125,
       "name": "test_archived_library_icons_are_neutral_and_do_not_read_artwork_cache"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1039,
+      "line": 1142,
       "name": "test_avatar_catalog_dialog_is_selectable_and_searchable"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1080,
+      "line": 1183,
       "name": "test_profile_username_dialog_uses_themed_shell_and_inline_validation"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1104,
+      "line": 1207,
+      "name": "test_profile_username_dialog_preserves_value_after_modal_exec"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "test",
+      "line": 1217,
+      "name": "test_popup_dialog_exec_defers_deletion_until_caller_finishes"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "test",
+      "line": 1232,
+      "name": "test_profile_adaptive_stack_sync_to_current_safe_during_destruction"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "test",
+      "line": 1240,
       "name": "test_avatar_decode_removes_only_bad_iccp_chunk"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1116,
+      "line": 1252,
       "name": "test_owner_and_public_views_share_one_persistent_page"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1140,
+      "line": 1276,
       "name": "test_profile_friend_list_has_confirmed_remove_action"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1191,
+      "line": 1327,
       "name": "test_friends_popup_uses_the_same_safe_remove_confirmation"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1238,
+      "line": 1374,
       "name": "test_profile_owner_actions_are_unified_and_public_view_is_read_only"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1294,
+      "line": 1430,
       "name": "test_profile_editor_bio_and_sixth_game_navigation"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1352,
+      "line": 1488,
       "name": "test_header_uses_one_combined_identity_control"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1393,
+      "line": 1544,
       "name": "test_profile_settings_keep_appearance_in_profile_editor_and_friends_popup_are_custom"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1425,
+      "line": 1576,
       "name": "test_edit_game_exposes_safe_lifecycle_action_without_form_save"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1452,
+      "line": 1603,
       "name": "test_profile_editor_shows_username_but_hides_service_details"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1483,
+      "line": 1634,
       "name": "test_publish_handle_conflict_is_actionable_and_marks_handle_unavailable"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1509,
+      "line": 1662,
       "name": "test_profile_editor_saves_steam_hero_background_from_appid"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1536,
+      "line": 1689,
       "name": "test_profile_editor_previews_backgrounds_without_mutating_saved_profile"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1567,
+      "line": 1720,
       "name": "test_profile_editor_previews_steam_hero_behind_panels"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1594,
+      "line": 1747,
       "name": "test_nested_profile_panels_apply_opaque_and_glass_surface_modes"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test",
-      "line": 1626,
+      "line": 1779,
       "name": "test_steam_hero_is_painted_as_background_independent_of_panel_theme"
     },
     {
@@ -2752,13 +3148,13 @@
     {
       "file": "tests/test_profile.py",
       "kind": "test_class",
-      "line": 1016,
+      "line": 1119,
       "name": "ProfilePageTests"
     },
     {
       "file": "tests/test_profile.py",
       "kind": "test_class",
-      "line": 1355,
+      "line": 1491,
       "name": "TestWindow"
     },
     {
@@ -2813,12 +3209,12 @@
       "file": "tests/test_profile_resource_service.py",
       "kind": "test",
       "line": 207,
-      "name": "test_publish_keeps_an_intentional_username_change"
+      "name": "test_publish_rejects_a_username_change_for_an_existing_profile"
     },
     {
       "file": "tests/test_profile_resource_service.py",
       "kind": "test",
-      "line": 215,
+      "line": 217,
       "name": "test_publish_retries_schema_four_once_for_an_older_gateway"
     },
     {
@@ -2945,174 +3341,186 @@
       "file": "tests/test_request_manager.py",
       "kind": "test",
       "line": 61,
+      "name": "test_background_work_is_bounded_and_foreground_keeps_capacity"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "test",
+      "line": 103,
+      "name": "test_per_service_limit_does_not_block_other_services"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "test",
+      "line": 144,
       "name": "test_retries_failures_with_backoff"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 88,
+      "line": 171,
       "name": "test_offline_requests_do_not_call_loader"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 98,
+      "line": 181,
       "name": "test_cancel_matching_only_cancels_requests_not_allowed_offline"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 122,
+      "line": 207,
       "name": "test_permanent_loader_errors_are_not_retried_by_default"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 138,
+      "line": 223,
       "name": "test_http_authentication_failure_has_explicit_resource_state"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 153,
+      "line": 238,
       "name": "test_stale_cache_survives_unavailable_refresh_with_category"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 176,
+      "line": 261,
       "name": "test_state_reports_loading_then_ready"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 188,
+      "line": 273,
       "name": "test_batch_progress_reports_each_result"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 212,
+      "line": 297,
       "name": "test_empty_batch_completes_without_submitting_work"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 225,
+      "line": 310,
       "name": "test_cached_batch_uses_cache_and_reports_progress"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 249,
+      "line": 334,
       "name": "test_forced_cached_request_bypasses_fresh_entry"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 269,
+      "line": 354,
       "name": "test_cached_request_codec_round_trips_disk_values_and_rejects_invalid_results"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 308,
+      "line": 393,
       "name": "test_key_batch_api_and_invalidate"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 324,
+      "line": 409,
       "name": "test_projection_maps_shared_source_and_deduplicates_consumers"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 358,
+      "line": 443,
       "name": "test_projection_mapper_failure_is_a_managed_error"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 373,
+      "line": 458,
       "name": "test_cancelling_projection_does_not_cancel_source"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 398,
+      "line": 483,
       "name": "test_manager_cancel_detaches_projection_for_resource_bindings"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 413,
+      "line": 510,
       "name": "test_invalidating_source_retires_all_projections"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 443,
+      "line": 540,
       "name": "test_manager_invalidate_evicts_shared_cache"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 455,
+      "line": 552,
       "name": "test_invalidate_allows_default_generation_refresh"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 483,
+      "line": 580,
       "name": "test_cache_metrics_distinguish_fresh_hit_and_miss"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 509,
+      "line": 606,
       "name": "test_metrics_capture_deduplication_and_completion"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 538,
+      "line": 635,
       "name": "test_cooperative_request_timeout_is_reported"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 561,
+      "line": 658,
       "name": "test_timeout_budget_starts_when_queued_request_begins"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 596,
+      "line": 693,
       "name": "test_queued_cancellation_still_prevents_loader_execution"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 626,
+      "line": 724,
       "name": "test_shutdown_cancels_active_cooperative_request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 639,
+      "line": 737,
       "name": "test_cancel_interrupts_retry_backoff"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 658,
+      "line": 756,
       "name": "test_cancellation_and_newer_generation_suppress_stale_listener"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "test",
-      "line": 682,
+      "line": 780,
       "name": "test_late_superseded_result_cannot_overwrite_newer_state"
     },
     {
@@ -3286,7 +3694,7 @@
     {
       "file": "tests/test_runtime_diagnostics.py",
       "kind": "test",
-      "line": 43,
+      "line": 53,
       "name": "test_export_is_atomic_json_and_user_only"
     },
     {
@@ -3592,193 +4000,313 @@
     {
       "file": "tests/test_steam_ids.py",
       "kind": "test",
-      "line": 14,
+      "line": 18,
       "name": "test_normalize_accepts_decimal_ids_and_rejects_placeholders"
     },
     {
       "file": "tests/test_steam_ids.py",
       "kind": "test",
-      "line": 19,
+      "line": 23,
       "name": "test_manifest_can_be_found_in_standard_steam_library_root"
     },
     {
       "file": "tests/test_steam_ids.py",
+      "kind": "test",
+      "line": 37,
+      "name": "test_user_confirmed_reference_survives_stale_manifest"
+    },
+    {
+      "file": "tests/test_steam_ids.py",
+      "kind": "test",
+      "line": 46,
+      "name": "test_matching_latest_manifest_returns_reference_to_automatic"
+    },
+    {
+      "file": "tests/test_steam_ids.py",
+      "kind": "test",
+      "line": 55,
+      "name": "test_update_comparison_uses_the_current_reference"
+    },
+    {
+      "file": "tests/test_steam_ids.py",
       "kind": "test_class",
-      "line": 11,
+      "line": 15,
       "name": "SteamIdTests"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 44,
+      "name": "test_well_formed_public_branch_is_read"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 48,
+      "name": "test_missing_app_data_means_no_build_not_an_exception"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 52,
+      "name": "test_unexpected_top_level_shape_is_a_reportable_error"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 56,
+      "name": "test_html_error_page_is_a_reportable_error"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 63,
+      "name": "test_news_is_plain_text_and_links_only_to_the_store_news_page"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 78,
+      "name": "test_malformed_news_is_reported"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 84,
+      "name": "test_no_news_is_an_empty_list"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 87,
+      "name": "test_description_markup_is_stripped_before_display"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 112,
+      "name": "test_offline_managed_check_reports_offline_not_a_failure"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 129,
+      "name": "test_updates_render_as_plain_text_and_only_store_links_are_offered"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test",
+      "line": 158,
+      "name": "test_store_facts_show_release_and_credits"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test_class",
+      "line": 39,
+      "name": "BuildPayloadTests"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test_class",
+      "line": 60,
+      "name": "NewsTests"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test_class",
+      "line": 106,
+      "name": "ManagedBuildOfflineTests"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "test_class",
+      "line": 122,
+      "name": "DetailPageUpdatesTests"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 57,
+      "line": 61,
       "name": "test_property_form_aligns_labels_and_expands_fields"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 72,
+      "line": 76,
       "name": "test_info_hint_is_muted_and_accessible"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 86,
+      "line": 90,
       "name": "test_settings_uses_shared_section_surfaces_and_contrasting_fields"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 117,
+      "line": 122,
       "name": "test_repeated_launch_activation_is_ignored_while_prelaunch_is_pending"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 129,
+      "line": 134,
       "name": "test_already_running_launch_continuation_never_stops_game"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 155,
+      "line": 160,
       "name": "test_cloud_settings_routes_account_work_to_cloud_center"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 171,
+      "line": 176,
       "name": "test_cloud_backend_selector_does_not_persist_until_save"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 186,
+      "line": 191,
       "name": "test_add_game_keeps_invalid_form_open"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 199,
+      "line": 204,
       "name": "test_add_game_button_checked_payload_is_not_treated_as_collection"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 228,
+      "line": 233,
       "name": "test_header_view_menu_exposes_only_library_navigation"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 244,
+      "line": 249,
       "name": "test_identity_menu_owns_profile_and_social_navigation"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 259,
+      "line": 264,
       "name": "test_cloud_badge_is_an_actionable_control"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 272,
+      "line": 277,
       "name": "test_virtual_grid_ignores_unmapped_ctrl_u_shortcut"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 296,
+      "line": 301,
       "name": "test_library_shortcuts_do_not_override_buttons_or_combos"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 310,
+      "line": 315,
       "name": "test_stop_action_delegates_to_game_session_controller"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 315,
+      "line": 320,
       "name": "test_grid_empty_state_emits_add_game_action"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 331,
+      "line": 336,
+      "name": "test_cloud_status_updates_every_library_renderer_and_compact_cache"
+    },
+    {
+      "file": "tests/test_ui_consistency.py",
+      "kind": "test",
+      "line": 377,
+      "name": "test_empty_library_keeps_persisted_collections_available"
+    },
+    {
+      "file": "tests/test_ui_consistency.py",
+      "kind": "test",
+      "line": 428,
       "name": "test_game_detail_shows_cloud_save_time_and_device"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 346,
+      "line": 443,
       "name": "test_background_cloud_restore_enters_syncing_and_targets_version"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 383,
+      "line": 480,
       "name": "test_background_cloud_restore_is_deferred_while_game_runs"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 404,
+      "line": 501,
       "name": "test_background_cloud_upload_enters_syncing_and_is_automatic"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 439,
+      "line": 536,
       "name": "test_background_cloud_upload_success_rechecks"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 458,
+      "line": 555,
       "name": "test_background_cloud_restore_failure_rechecks_without_retry_loop"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 484,
+      "line": 581,
       "name": "test_background_cloud_restore_success_rechecks_and_allows_convergence"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 512,
+      "line": 609,
       "name": "test_background_cloud_restore_caps_retries_for_unchanged_snapshot"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 547,
+      "line": 644,
       "name": "test_late_restore_completion_is_ignored_during_shutdown"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 563,
+      "line": 660,
       "name": "test_virtual_grid_exposes_cloud_tooltip_and_accessible_text"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 582,
+      "line": 679,
       "name": "test_cloud_action_is_deferred_until_menu_event_finishes"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test",
-      "line": 593,
+      "line": 690,
       "name": "test_launch_failure_actions_reflow_without_gaps"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "test_class",
-      "line": 25,
+      "line": 29,
       "name": "PopupPropertyConsistencyTests"
     }
   ]

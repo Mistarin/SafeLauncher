@@ -8,7 +8,7 @@ import os
 import time
 from typing import Any
 
-from PyQt6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QSize, Qt, pyqtSignal, QSettings, QSignalBlocker, QStandardPaths, QTimer
+from PyQt6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QSize, Qt, QThread, pyqtSignal, QSettings, QSignalBlocker, QStandardPaths, QTimer
 from PyQt6.QtGui import QColor, QImageReader, QPainter, QPixmap, QLinearGradient
 from PyQt6.QtWidgets import (
     QColorDialog, QComboBox, QFrame, QGridLayout, QHBoxLayout,
@@ -1172,7 +1172,7 @@ class ProfilePageWidget(QWidget):
         if self.isVisible() and automatic_network_allowed(self.settings):
             self._refresh_social()
         elif self.isVisible():
-            self.friends_status.setText("Offline mode — friends are not refreshed.")
+            self.friends_status.setText("Offline mode: friends are not refreshed.")
 
     def mark_local_data_changed(self) -> None:
         """Coalesce bursts of local game events into one UI/public refresh."""
@@ -1971,6 +1971,8 @@ class ProfilePageWidget(QWidget):
             visible += int(matches)
         if hasattr(self, "games_all_empty"):
             self.games_all_empty.setVisible(bool(getattr(self, "_game_rows", [])) and visible == 0)
+        if hasattr(self, "games_stack"):
+            self.games_stack.sync_to_current()
 
     def _queue_artwork_download(self, pending: dict[str, str]) -> None:
         if not pending or not automatic_network_allowed(self.settings):
@@ -2014,7 +2016,10 @@ class ProfilePageWidget(QWidget):
 
         def work():
             downloaded = {}
+            current = QThread.currentThread()
             for app_id, url in pending.items():
+                if current is not None and current.isInterruptionRequested():
+                    break
                 data = self.profile_resources.download_steam_artwork(app_id, timeout=(2, 5))
                 if data:
                     # Keep the canonical URL as the cache key even when a
@@ -2425,7 +2430,7 @@ class ProfilePageWidget(QWidget):
         if self._mode != "owner" or self._social_loading or self._social_mutating:
             return
         if not automatic_network_allowed(self.settings):
-            self.friends_status.setText("Offline mode — friends are not refreshed.")
+            self.friends_status.setText("Offline mode: friends are not refreshed.")
             return
         handle, _, service_url = self._local_owner_identity()
         local_settings = load_profile_settings(
@@ -2531,7 +2536,7 @@ class ProfilePageWidget(QWidget):
             return
         if not automatic_network_allowed(self.settings):
             self.friends_status.setStyleSheet(f"color:{SEMANTIC_ERROR};")
-            self.friends_status.setText("Offline mode — friend changes are unavailable.")
+            self.friends_status.setText("Offline mode: friend changes are unavailable.")
             return
         owner_handle, _, service_url = self._local_owner_identity()
         local_settings = load_profile_settings(
@@ -2676,10 +2681,30 @@ class ProfilePageWidget(QWidget):
             self._refresh_social()
 
     def hideEvent(self, event) -> None:
-        """Cancel profile-only remote work when navigation leaves this page."""
+        """Cancel profile-only remote work when navigation leaves this page and reset in-flight flags."""
+        had_inflight = any((
+            getattr(self, "_auth_in_flight", False),
+            getattr(self, "_publishing", False),
+            getattr(self, "_resyncing_private", False),
+            getattr(self, "_social_loading", False),
+            getattr(self, "_social_mutating", False),
+            getattr(self, "_avatar_catalog_loading", False),
+        ))
         self._close_resource_bindings()
         self._artwork_inflight.clear()
         self._profile_background_inflight.clear()
+        if had_inflight:
+            self._auth_in_flight = False
+            self._publishing = False
+            self._resyncing_private = False
+            self._social_loading = False
+            self._social_mutating = False
+            self._avatar_catalog_loading = False
+            if hasattr(self, "_emit_profile_action_state"):
+                try:
+                    self._emit_profile_action_state()
+                except Exception:
+                    pass
         super().hideEvent(event)
 
     @staticmethod
@@ -2808,13 +2833,38 @@ class ProfilePageWidget(QWidget):
         avatar_id = self._avatar_reference(value)
         pixmap = self._avatar_pixmaps.get(avatar_id) if avatar_id else None
         if pixmap is not None and not pixmap.isNull():
-            self.avatar.setPixmap(pixmap.scaled(128, 128, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation))
+            size = 128
+            scaled = pixmap.scaled(
+                size, size,
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+            crop_x = max(0, (scaled.width() - size) // 2)
+            crop_y = max(0, (scaled.height() - size) // 2)
+            circular = QPixmap(size, size)
+            circular.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(circular)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+            clip = QPainterPath()
+            clip.addEllipse(0.0, 0.0, float(size), float(size))
+            painter.setClipPath(clip)
+            painter.drawPixmap(0, 0, scaled, crop_x, crop_y, size, size)
+            painter.end()
+            self.avatar.setPixmap(circular)
             self.avatar.setStyleSheet("border-radius:64px; background:#202024;")
             self._cache_avatar_pixmap(avatar_id, pixmap)
             self._emit_owner_avatar(pixmap)
             return
         self.avatar.clear()
-        self.avatar.setText("SL")
+        raw_name = ""
+        if isinstance(value, dict):
+            raw_name = str(value.get("display_name") or value.get("handle") or "").strip()
+        if not raw_name and hasattr(self, "display_name"):
+            raw_name = self.display_name.text().strip()
+        words = [w for w in raw_name.split() if w]
+        initials = ("".join(w[0] for w in words[:2]) or raw_name[:2] or "SL").upper()
+        self.avatar.setText(initials)
         self.avatar.setStyleSheet(f"border-radius:64px; background:{SURFACE_ELEVATED}; color:{ACCENT_PRIMARY}; font-size:30px; font-weight:800;")
         self._emit_owner_avatar()
         if avatar_id:
@@ -3170,7 +3220,7 @@ class ProfilePageWidget(QWidget):
             self.handle_hint.setStyleSheet("")
             return
         if not automatic_network_allowed(self.settings):
-            self.handle_hint.setText("Offline mode — the username will be checked when you publish.")
+            self.handle_hint.setText("Offline mode: the username will be checked when you publish.")
             self.handle_hint.setStyleSheet(f"color:{TEXT_SECONDARY};")
             return
         self.handle_hint.setText("Checking username availability…")
@@ -3383,7 +3433,7 @@ class ProfilePageWidget(QWidget):
         if self._auth_in_flight:
             return
         if not automatic_network_allowed(self.settings):
-            self._set_profile_action_status("Offline mode — central sign-in is unavailable.", True)
+            self._set_profile_action_status("Offline mode: central sign-in is unavailable.", True)
             return
         self._auth_in_flight = True
         self._emit_profile_action_state()
@@ -3770,7 +3820,7 @@ class ProfilePageWidget(QWidget):
         if self._publishing:
             return
         if not automatic_network_allowed(self.settings):
-            self._set_profile_action_status("Offline mode — public profile publishing is paused.", True)
+            self._set_profile_action_status("Offline mode: public profile publishing is paused.", True)
             return
         service_url = get_profile_service_url()
         profile_settings = load_profile_settings(
@@ -3906,7 +3956,7 @@ class ProfilePageWidget(QWidget):
     def _unpublish(self) -> None:
         self._publish_timer.stop()
         if not automatic_network_allowed(self.settings):
-            self._set_profile_action_status("Offline mode — public profile changes are unavailable.", True)
+            self._set_profile_action_status("Offline mode: public profile changes are unavailable.", True)
             return
         service_url = get_profile_service_url()
         if not service_url.startswith(("http://", "https://")) or not self.central_auth.signed_in:
@@ -3965,7 +4015,7 @@ class ProfilePageWidget(QWidget):
 
     def _resync_private(self) -> None:
         if not automatic_network_allowed(self.settings):
-            self._set_profile_action_status("Offline mode — private profile resync is paused.", True)
+            self._set_profile_action_status("Offline mode: private profile resync is paused.", True)
             return
         if self._resyncing_private:
             return

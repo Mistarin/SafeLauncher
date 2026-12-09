@@ -71,7 +71,15 @@ def _parse_key_sequence(key_str: str) -> Tuple[str, int]:
     except ImportError:
         return key_str, 0
 
-    parts = [p.strip() for p in key_str.split("+") if p.strip()]
+    raw = key_str.strip()
+    if raw == "+":
+        return "plus", 0
+    trailing_plus = raw.endswith("++")
+    if trailing_plus:
+        raw = raw[:-1]
+    parts = [p.strip() for p in raw.split("+") if p.strip()]
+    if trailing_plus:
+        parts.append("plus")
     if not parts:
         return "", 0
 
@@ -211,9 +219,9 @@ class GlobalHotkeyListener(QObject):
                         key_name, req_mods = _parse_key_sequence(key_str)
                         sym, kc = _resolve_keysym(disp, key_name)
                         if kc != 0:
+                            active_grab_keycodes.add(kc)
                             for extra in extra_modifiers:
                                 root.grab_key(kc, (req_mods & relevant_modifiers) | extra, True, X.GrabModeAsync, X.GrabModeAsync)
-                            active_grab_keycodes.add(kc)
                             keycode_to_action[(kc, req_mods & relevant_modifiers)] = action
                             logger.info(f"Registered global hotkey '{key_str}' (keycode {kc}, mods {req_mods:#x}) for '{action}'")
                         else:
@@ -236,8 +244,12 @@ class GlobalHotkeyListener(QObject):
 
             while self._running and not self._stop_event.is_set():
                 # Check for dynamic binding updates from the UI thread
-                if self._dirty:
-                    self._dirty = False
+                should_rebind = False
+                with self._bindings_lock:
+                    if self._dirty:
+                        self._dirty = False
+                        should_rebind = True
+                if should_rebind:
                     _rebind_keys()
 
                 if disp.pending_events() > 0:

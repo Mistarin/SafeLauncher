@@ -826,7 +826,12 @@ class AchievementBatchQueueWorker(SafeQThread):
                 if target is None:
                     continue
                 gid = target.game_id
-                unlocked_cnt, total_cnt, pct, recent = result.value
+                if isinstance(result.value, tuple) and len(result.value) == 5:
+                    _resolution, unlocked_cnt, total_cnt, pct, recent = result.value
+                elif isinstance(result.value, tuple) and len(result.value) == 4:
+                    unlocked_cnt, total_cnt, pct, recent = result.value
+                else:
+                    continue
                 if total_cnt > 0:
                     total_games_with_achs += 1
                     total_unlocked_overall += unlocked_cnt

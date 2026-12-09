@@ -56,7 +56,7 @@ class SaveConflictDialog(PopupDialog):
             )
         else:
             info_msg = (
-                f"A newer save file was found in your Cloud storage for <b>{game_name}</b> — "
+                f"A newer save file was found in your Cloud storage for <b>{game_name}</b>: "
                 "uploaded from another device.<br>"
                 "Either choice is safe: the version you don't pick is preserved as a local safety "
                 "backup and can be restored from Game Properties → Cloud Save Synchronization."

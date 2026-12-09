@@ -250,11 +250,21 @@ class LibraryViewHost(QStackedWidget):
             self.detail_page.set_cloud_status(status, local_stats, cloud_stats)
 
     def update_update_available(self, game_id: int, available: bool) -> None:
+        for card in tuple(self.grid_container.widgets):
+            if getattr(card, "game_id", None) == game_id and hasattr(card, "set_update_available"):
+                card.set_update_available(available)
         self.virtual_grid.update_update_available(game_id, available)
         self.compact_container.update_update_available(game_id, available)
 
     def update_update_state(self, game_id: int, state) -> None:
         """Fan out availability and live/cached provenance together."""
+        for card in tuple(self.grid_container.widgets):
+            if getattr(card, "game_id", None) == game_id and hasattr(card, "set_update_status"):
+                card.set_update_status(
+                    bool(getattr(state, "update_available", False)),
+                    source=str(getattr(state, "update_source", "live") or "live"),
+                    checked_at=float(getattr(state, "update_checked_at", 0.0) or 0.0),
+                )
         self.virtual_grid.update_update_state(game_id, state)
         self.compact_container.update_update_state(game_id, state)
 
@@ -264,6 +274,9 @@ class LibraryViewHost(QStackedWidget):
 
     def update_favorite(self, game_id: int, is_favorite: bool) -> None:
         """Fan out one favorite change without rebuilding any presentation."""
+        for card in tuple(self.grid_container.widgets):
+            if getattr(card, "game_id", None) == game_id and hasattr(card, "set_favorite"):
+                card.set_favorite(is_favorite)
         self.virtual_grid.update_favorite(game_id, is_favorite)
         self.compact_container.update_favorite(game_id, is_favorite)
         if self.detail_page.current_game_id == game_id:
@@ -275,8 +288,12 @@ class LibraryViewHost(QStackedWidget):
         self.running_game_ids = {int(game_id) for game_id in (game_ids or ())}
         for game_id in previous_ids - self.running_game_ids:
             self.virtual_grid.update_running(game_id, False)
+            if self.detail_page.current_game_id == game_id:
+                self.detail_page.set_running(False)
         for game_id in self.running_game_ids:
             self.virtual_grid.update_running(game_id, True)
+            if self.detail_page.current_game_id == game_id:
+                self.detail_page.set_running(True)
 
     def update_game_running(self, game_id: int, is_running: bool) -> None:
         game_id = int(game_id)
@@ -285,11 +302,19 @@ class LibraryViewHost(QStackedWidget):
         else:
             self.running_game_ids.discard(game_id)
         self.virtual_grid.update_running(game_id, is_running)
+        if self.detail_page.current_game_id == game_id:
+            self.detail_page.set_running(is_running)
 
     def update_missing(self, game_id: int, missing: bool) -> None:
+        for card in tuple(self.grid_container.widgets):
+            if getattr(card, "game_id", None) == game_id and hasattr(card, "set_missing"):
+                card.set_missing(missing)
         self.virtual_grid.update_missing(game_id, missing)
 
     def set_selected_game_ids(self, game_ids: set[int]) -> None:
         self.selected_ids = set(game_ids)
+        for card in tuple(self.grid_container.widgets):
+            if hasattr(card, "set_selected"):
+                card.set_selected(getattr(card, "game_id", None) in self.selected_ids)
         self.virtual_grid.set_selected_game_ids(self.selected_ids)
         self.compact_container.set_selected_game_ids(self.selected_ids)

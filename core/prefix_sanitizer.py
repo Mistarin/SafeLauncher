@@ -57,7 +57,7 @@ def sanitize_wine_prefix(game_path: str) -> bool:
         user_entries = os.listdir(users_dir)
         for user_folder in user_entries:
             user_path = os.path.join(users_dir, user_folder)
-            if not os.path.isdir(user_path):
+            if os.path.islink(user_path) or not os.path.isdir(user_path):
                 continue
 
             for target_name in _SENSITIVE_FOLDERS:
@@ -156,7 +156,8 @@ def cleanup_prefix_health(game_path: str) -> int:
             except Exception:
                 logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
 
-        now = os.stat(prefix_dir).st_mtime
+        import time
+        now = time.time()
         for td in temp_dirs:
             if not os.path.isdir(td):
                 continue

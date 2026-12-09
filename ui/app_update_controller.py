@@ -110,7 +110,7 @@ class AppUpdateController(QObject):
 
         worker = UpdateDownloadWorker(str(asset["download_url"]), parent=self)
         worker.progress.connect(self._download_progress.emit)
-        worker.finished.connect(self._download_ready.emit)
+        worker.download_finished.connect(self._download_ready.emit)
         worker.failed.connect(self._download_failed.emit)
         self._download_worker = worker
         self.register_worker(worker)

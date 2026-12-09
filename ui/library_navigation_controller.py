@@ -83,5 +83,6 @@ class LibraryNavigationController:
                 self.show_inspector(True)
             else:
                 v.inspector.hide()
-                v.reveal.show()
+                if v.reveal.parentWidget() is not None:
+                    v.reveal.hide()
         self.update_detail()

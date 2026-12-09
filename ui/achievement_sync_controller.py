@@ -175,7 +175,7 @@ class AchievementSyncController(QObject):
                 logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
         self._active_toasts.clear()
 
-    def handle_unlock(self, game_id: int, app_id: str, data: dict) -> None:
+    def handle_unlock(self, game_id: int, app_id: str, data: dict, *, allow_recheck: bool = True) -> None:
         if self._suspended:
             return
         api_name = data.get("api_name", "")
@@ -186,7 +186,17 @@ class AchievementSyncController(QObject):
         schema = self._persistence_service.schema(game_id)
         schema_has_api = any(item.get("api_name") == api_name for item in schema)
         if not schema_has_api:
+            if not allow_recheck:
+                logger.debug(
+                    "Achievement %s for game %s still unmatched after schema refresh; leaving quarantined.",
+                    api_name,
+                    game_id,
+                )
+                return
             self._state_store.pending_for(game_id)[api_name] = unlock_time
+            if not hasattr(self, "_pending_unlock_meta"):
+                self._pending_unlock_meta = {}
+            self._pending_unlock_meta[(game_id, api_name)] = dict(data)
             logger.info(
                 "Queued achievement %s for game %s until its schema is available.", api_name, game_id
             )
@@ -229,7 +239,14 @@ class AchievementSyncController(QObject):
             toast = AchievementToast(display_name, description, icon_path=icon_path, parent=self.parent())
             toast.show_animated(parent_widget=self.parent())
             self._active_toasts.append(toast)
-            self._active_toasts = [item for item in self._active_toasts if item.isVisible()]
+            live_toasts = []
+            for item in self._active_toasts:
+                try:
+                    if item.isVisible():
+                        live_toasts.append(item)
+                except RuntimeError:
+                    pass
+            self._active_toasts = live_toasts
         if self._settings.value("achievement_desktop_notifications", True, type=bool):
             from ui.components.achievement_toast import send_desktop_notification
 
@@ -277,6 +294,16 @@ class AchievementSyncController(QObject):
         except Exception as error:
             logger.debug("Could not persist achievement state snapshot for game %s: %s", game_id, error)
 
+    def _replay_pending(self, game_id: int, app_id: str, pending: dict) -> None:
+        meta_store = getattr(self, "_pending_unlock_meta", None)
+        for api_name, unlock_time in pending.items():
+            self._persistence_service.arm_notification(game_id, api_name)
+            meta = meta_store.pop((game_id, api_name), None) if isinstance(meta_store, dict) else None
+            payload = dict(meta) if isinstance(meta, dict) else {}
+            payload["api_name"] = api_name
+            payload.setdefault("unlock_time", unlock_time)
+            self.handle_unlock(game_id, app_id, payload, allow_recheck=False)
+
     def handle_schema_fetched(self, game_id: int, app_id: str, achievements: list) -> None:
         if self._suspended:
             return
@@ -284,9 +311,7 @@ class AchievementSyncController(QObject):
             return
         self._persistence_service.save_schema(game_id, app_id, achievements)
         pending = self._state_store.pop_pending(game_id)
-        for api_name, unlock_time in pending.items():
-            self._persistence_service.arm_notification(game_id, api_name)
-            self.handle_unlock(game_id, app_id, {"api_name": api_name, "unlock_time": unlock_time})
+        self._replay_pending(game_id, app_id, pending)
 
     def handle_resolution_ready(self, game_id: int, app_id: str, resolution: Any) -> None:
         if self._suspended:
@@ -295,11 +320,7 @@ class AchievementSyncController(QObject):
         self._persistence_service.persist_resolution(game_id, app_id, resolution)
         if getattr(resolution, "schema", None) and game_id in self._state_store.pending_unlocks:
             pending = self._state_store.pop_pending(game_id)
-            for api_name, unlock_time in pending.items():
-                self._persistence_service.arm_notification(game_id, api_name)
-                self.handle_unlock(
-                    game_id, app_id, {"api_name": api_name, "unlock_time": unlock_time}
-                )
+            self._replay_pending(game_id, app_id, pending)
         self._refresh_if_selected(game_id)
 
     def handle_status_calculated(
@@ -378,22 +399,32 @@ class AchievementSyncController(QObject):
             if not achievement_targets:
                 self._coordinator.set_batch_in_flight(False)
                 return
-            self._resource_service.request_many(
-                achievement_targets,
-                db_path=self._db_path_provider(),
-                priority=(
-                    RequestPriority.CRITICAL
-                    if "running" in tag.lower() or "realtime" in tag.lower()
-                    else RequestPriority.NORMAL
-                ),
-                tag=tag,
-                on_complete=self._managed_batch_done.emit,
-            )
+            try:
+                self._resource_service.request_many(
+                    achievement_targets,
+                    db_path=self._db_path_provider(),
+                    priority=(
+                        RequestPriority.CRITICAL
+                        if "running" in tag.lower() or "realtime" in tag.lower()
+                        else RequestPriority.NORMAL
+                    ),
+                    tag=tag,
+                    on_complete=self._managed_batch_done.emit,
+                )
+            except Exception:
+                self._coordinator.set_batch_in_flight(False)
+                raise
             return
 
         workers = list(self._workers_provider())
+        def _worker_running(worker) -> bool:
+            try:
+                return bool(worker.isRunning())
+            except RuntimeError:
+                return False
+
         if any(
-            worker.isRunning()
+            _worker_running(worker)
             and worker.__class__.__name__ in {
                 "AchievementBatchQueueWorker",
                 "AchievementStatusFetcherThread",

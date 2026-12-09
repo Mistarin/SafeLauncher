@@ -507,7 +507,15 @@ class AddGameDialog(PopupDialog):
             "Executables (*.exe *.bat *.sh);;All Files (*)"
         )
         if path:
-            if game_path and path.startswith(game_path):
+            inside_game = False
+            if game_path:
+                try:
+                    game_real = os.path.realpath(game_path)
+                    exe_real = os.path.realpath(path)
+                    inside_game = os.path.commonpath([game_real, exe_real]) == game_real
+                except ValueError:
+                    inside_game = False
+            if inside_game:
                 rel = os.path.relpath(path, start=game_path)
                 self._exe_user_edited = True
                 self.exe_combo.setCurrentIndex(-1)
@@ -886,8 +894,10 @@ class EditGameDialog(AddGameDialog):
     mark_current_requested = pyqtSignal(int)
     LIFECYCLE_RESULT = 2
 
-    def __init__(self, game_data: tuple, parent=None, sgdb_client: SteamGridDBClient = None):
-        super().__init__(parent, sgdb_client)
+    def __init__(self, game_data: tuple, parent=None, sgdb_client: SteamGridDBClient = None, request_manager=None):
+        resolved_rm = request_manager if request_manager is not None else getattr(parent, "request_manager", None)
+        super().__init__(parent, sgdb_client, request_manager=resolved_rm)
+        self.setWindowTitle("Edit Game Settings")
         self.title_bar.title_label.setText("Edit Game Settings")
         
         game_id, name, path, exe, mode, banner_url, steam_id, *_ = (*game_data, 0)
@@ -1515,9 +1525,11 @@ class SafeLaunchDialog(PopupDialog):
         escaped = html.escape(text)
         lower = text.lower()
 
+        import getpass
+        current_user_prefix = f"{getpass.getuser()} "
         # If line is part of process tree / ps output, keep neutral unless explicit log tag
         is_process_line = any(text.strip().startswith(prefix) for prefix in (
-            "martin ", "root ", "\\_", "|", "systemd+", "dbus ", "avahi ", "rtkit ", "polkitd "
+            current_user_prefix, "root ", "\\_", "|", "systemd+", "dbus ", "avahi ", "rtkit ", "polkitd "
         )) or "/proc/self" in lower
 
         if is_process_line and not any(tag in lower for tag in ("[error]", "[warning]", "[security]", "[success]")):
@@ -1688,7 +1700,7 @@ class SafeLaunchDialog(PopupDialog):
         except Exception:
             logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
 
-        self.header_title.setText("Game running — launch log")
+        self.header_title.setText("Game running: launch log")
         self.header_sub.setText(f"'{self.game_name}' is running in the sandbox container")
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)

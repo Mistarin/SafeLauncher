@@ -792,6 +792,19 @@ class RequestManager:
             if not valid:
                 cache.invalidate(spec.key)
                 cached = None
+        with self._condition:
+            last_gen = self._last_generation.get(spec.key, -1)
+            if spec.generation == 0 and last_gen > 0:
+                spec = RequestSpec(
+                    key=spec.key,
+                    loader=spec.loader,
+                    priority=spec.priority,
+                    retry_policy=spec.retry_policy,
+                    generation=last_gen,
+                    metadata=dict(spec.metadata),
+                    timeout_seconds=spec.timeout_seconds,
+                )
+
         if cached is not None and cached.is_fresh(max_age_seconds):
             self._increment_metric("cache_hits")
             self._increment_metric(

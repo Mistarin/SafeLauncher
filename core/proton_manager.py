@@ -132,7 +132,14 @@ def list_installed_ge_proton() -> list[dict]:
         except Exception as e:
             logger.warning(f"Error scanning GE-Proton directory {base_dir}: {e}")
 
-    installed.sort(key=lambda x: x["name"], reverse=True)
+    def _natural_sort_key(entry: dict) -> list:
+        import re as _re
+        return [
+            (0, int(tok)) if tok.isdigit() else (1, tok.lower())
+            for tok in _re.split(r"(\d+)", entry["name"])
+        ]
+
+    installed.sort(key=_natural_sort_key, reverse=True)
     return installed
 
 
@@ -233,8 +240,12 @@ class GEProtonDownloader(SafeQThread):
         logger.info(f"Starting download of {self.tag_name} from {self.release_url}")
         self.status_text.emit(f"Connecting to GitHub ({self.tag_name})…")
 
+        from urllib.parse import urlparse
+        from core.host_process import host_process_env
+
         os.makedirs(self.dest_dir, mode=0o755, exist_ok=True)
-        tar_filename = os.path.basename(self.release_url)
+        parsed_name = os.path.basename(urlparse(self.release_url).path.rstrip("/"))
+        tar_filename = parsed_name or f"{self.tag_name}.tar.gz"
         tar_filepath = os.path.join(self.dest_dir, tar_filename)
 
         success = False
@@ -250,7 +261,10 @@ class GEProtonDownloader(SafeQThread):
             resp = session.get(self.release_url, stream=True, timeout=(15, 60))
             resp.raise_for_status()
 
-            total_bytes = int(resp.headers.get("content-length", 0))
+            try:
+                total_bytes = int(resp.headers.get("content-length") or 0)
+            except (TypeError, ValueError):
+                total_bytes = 0
             total_mb = round(total_bytes / (1024 * 1024), 1) if total_bytes > 0 else 0.0
             downloaded = 0
             chunk_size = 256 * 1024  # 256 KB
@@ -287,7 +301,9 @@ class GEProtonDownloader(SafeQThread):
                 try:
                     self.status_text.emit(f"Downloading {self.tag_name} via curl…")
                     cmd = ["curl", "-L", "--retry", "3", "-o", tar_filepath, self.release_url]
-                    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    proc = subprocess.Popen(
+                        cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=host_process_env()
+                    )
                     self._curl_process = proc
                     while proc.poll() is None:
                         if self.isInterruptionRequested():

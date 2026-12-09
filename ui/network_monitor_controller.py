@@ -73,15 +73,21 @@ class NetworkMonitorController(QObject):
         self.timer.timeout.connect(self.probe_now)
         self._probe_finished.connect(self._on_probe_finished)
         self.request_failed.connect(self.probe_now)
+        import threading
+        self._backoff_lock = threading.Lock()
 
     def notify_request_failed(self) -> None:
         """Schedule a jittered connectivity check after transient failures."""
-        now = time.monotonic()
-        if now < self._next_failure_probe_at:
-            return
-        self._next_failure_probe_at = now + self._failure_backoff_seconds * random.uniform(0.8, 1.2)
-        self._failure_backoff_seconds = min(300.0, self._failure_backoff_seconds * 2.0)
-        self.request_failed.emit()
+        with self._backoff_lock:
+            now = time.monotonic()
+            if now < self._next_failure_probe_at:
+                return
+            self._next_failure_probe_at = now + self._failure_backoff_seconds * random.uniform(0.8, 1.2)
+            self._failure_backoff_seconds = min(300.0, self._failure_backoff_seconds * 2.0)
+        try:
+            self.request_failed.emit()
+        except RuntimeError:
+            pass
 
     def _test_mode(self) -> bool:
         value = self.offline_test_mode
@@ -152,21 +158,31 @@ class NetworkMonitorController(QObject):
             return
         self._probe_in_flight = True
         generation = self._generation
-        handle = self.request_manager.request(
-            RequestKey("internet-connectivity", "public", "v1"),
-            lambda token: (
-                token.raise_if_cancelled(),
-                probe_internet(timeout=3.0),
-                token.raise_if_cancelled(),
-            )[1],
-            priority=RequestPriority.BACKGROUND,
-            metadata={"allow_offline": True, "connectivity_probe": True},
-            timeout_seconds=5,
-        )
+        try:
+            handle = self.request_manager.request(
+                RequestKey("internet-connectivity", "public", "v1"),
+                lambda token: (
+                    token.raise_if_cancelled(),
+                    probe_internet(timeout=3.0),
+                    token.raise_if_cancelled(),
+                )[1],
+                priority=RequestPriority.BACKGROUND,
+                metadata={"allow_offline": True, "connectivity_probe": True},
+                timeout_seconds=5,
+            )
+        except RuntimeError:
+            self._probe_in_flight = False
+            return
         self._probe_handle = handle
         handle.future.add_done_callback(
-            lambda future: self._probe_finished.emit(generation, future)
+            lambda future: self._emit_probe_finished(generation, future)
         )
+
+    def _emit_probe_finished(self, generation: int, future) -> None:
+        try:
+            self._probe_finished.emit(generation, future)
+        except RuntimeError:
+            pass
 
     def _on_probe_finished(self, generation: int, future) -> None:
         if generation != self._generation:
@@ -183,7 +199,7 @@ class NetworkMonitorController(QObject):
             result = future.result()
             if result.status == ResourceStatus.READY and isinstance(result.value, tuple):
                 reachable = bool(result.value[0])
-                reason = str(result.value[1] or reason)
+                reason = "" if reachable else str(result.value[1] or reason)
         except Exception:
             # Connectivity failures are intentionally reported as a safe,
             # user-facing state rather than leaking transport details.

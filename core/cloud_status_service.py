@@ -572,8 +572,9 @@ class CloudStatusService:
     ) -> RequestSpec[CloudStatusResult]:
         """Create one manager request without starting it."""
         context = self.current_context()
-        request_generation = context.generation if generation is None else int(generation)
         key = self.key_for(target.game_id, context=context)
+        base_gen = context.generation if generation is None else int(generation)
+        request_generation = max(base_gen, int(self.request_manager.state(key).generation))
 
         def load(token: CancellationToken) -> CloudStatusResult:
             token.raise_if_cancelled()
@@ -827,6 +828,9 @@ class CloudStatusService:
                     "cloud_exists": getattr(cloud_stats, "exists", False) if cloud_stats else False,
                     "cloud_mtime": getattr(cloud_stats, "last_modified", 0.0) if cloud_stats else 0.0,
                     "cloud_size": getattr(cloud_stats, "size_bytes", 0) if cloud_stats else 0,
+                    "cloud_version": getattr(cloud_stats, "cloud_version", None) if cloud_stats else None,
+                    "cloud_device_name": getattr(cloud_stats, "device_name", "") if cloud_stats else "",
+                    "local_device_name": getattr(local_stats, "device_name", "") if local_stats else "",
                     "checked_at": self.status_store.checked_at(game_id),
                 }
             if self.resource_cache is not None:

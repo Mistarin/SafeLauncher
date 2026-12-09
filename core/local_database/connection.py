@@ -25,13 +25,18 @@ def _migrate_legacy_db(new_path: str) -> None:
             continue
         try:
             shutil.move(legacy_path, new_path)
-            logger.info(f"Migrated legacy database {legacy_path} → {new_path}")
+            for suffix in ("-wal", "-shm"):
+                sidecar = f"{legacy_path}{suffix}"
+                if os.path.isfile(sidecar):
+                    shutil.move(sidecar, f"{new_path}{suffix}")
+            logger.info(f"Migrated legacy database {legacy_path} -> {new_path}")
             return
         except Exception as e:
             logger.error(f"Could not migrate legacy DB {legacy_path}: {e}")
 
 
 _BACKUP_CREATED: set = set()
+_BACKUP_LOCK = threading.Lock()
 
 
 class DatabaseRecoveryError(RuntimeError):
@@ -39,41 +44,56 @@ class DatabaseRecoveryError(RuntimeError):
 
 
 def _create_database_backup(db_path: str, source_connection=None, *, force: bool = False) -> None:
-    """Create auto-backup copy (library.db.bak) on startup.
+    """Create auto-backup copy (library.db.bak) atomically on startup.
 
     Only called after the database file has passed a consistency check, so a
     corrupted database can never overwrite the last known-good recovery copy.
-    Guarded to run at most once per process lifetime to avoid multi-thread I/O races.
     """
     if db_path == ":memory:" or not os.path.isfile(db_path):
         return
-    if not force and db_path in _BACKUP_CREATED:
-        return
-    bak_path = f"{db_path}.bak"
-    try:
-        # A file copy of a WAL-mode SQLite database can omit committed pages
-        # which have not been checkpointed into library.db yet. SQLite's backup
-        # API takes a consistent snapshot across the main database and WAL.
-        source = source_connection
-        owns_source = source is None
-        if source is None:
-            source = sqlite3.connect(db_path, timeout=10)
-        if source.in_transaction:
-            # SQLite backup can wait indefinitely on its own write transaction.
-            # Do not commit caller-owned work or mark this failed attempt done.
-            logger.warning("Database backup deferred: source transaction is still open.")
+    with _BACKUP_LOCK:
+        if not force and db_path in _BACKUP_CREATED:
             return
-        destination = sqlite3.connect(bak_path, timeout=10)
+        bak_path = f"{db_path}.bak"
+        tmp_path = None
         try:
-            source.backup(destination)
+            # SQLite backup API takes a consistent snapshot across the main DB and WAL.
+            source = source_connection
+            owns_source = source is None
+            if source is None:
+                source = sqlite3.connect(db_path, timeout=10)
+            if source.in_transaction:
+                logger.warning("Database backup deferred: source transaction is still open.")
+                return
+            fd, tmp_path = tempfile.mkstemp(
+                prefix=".library-backup-",
+                suffix=".bak",
+                dir=os.path.dirname(os.path.abspath(bak_path)) or ".",
+            )
+            os.close(fd)
+            try:
+                os.chmod(tmp_path, 0o600)
+            except OSError:
+                pass
+            destination = sqlite3.connect(tmp_path, timeout=10)
+            try:
+                source.backup(destination)
+            finally:
+                destination.close()
+                if owns_source:
+                    source.close()
+            os.replace(tmp_path, bak_path)
+            tmp_path = None
+            _BACKUP_CREATED.add(db_path)
+            logger.debug(f"Created database backup: {bak_path}")
+        except Exception as e:
+            logger.warning(f"Could not create database backup: {e}")
         finally:
-            destination.close()
-            if owns_source:
-                source.close()
-        _BACKUP_CREATED.add(db_path)
-        logger.debug(f"Created database backup: {bak_path}")
-    except Exception as e:
-        logger.warning(f"Could not create database backup: {e}")
+            if tmp_path and os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
 
 
 class DatabaseSession:

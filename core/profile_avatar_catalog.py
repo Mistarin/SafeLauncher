@@ -94,7 +94,11 @@ def normalize_avatar_catalog(value: Any) -> list[dict[str, Any]] | None:
 
 def avatar_cache_directory() -> Path:
     root = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.CacheLocation)
-    return Path(root or tempfile.gettempdir()) / "profile_avatars"
+    if root:
+        return Path(root) / "profile_avatars"
+    xdg_cache = os.environ.get("XDG_CACHE_HOME", "").strip()
+    base = Path(xdg_cache) if xdg_cache else (Path.home() / ".cache")
+    return base / "safelauncher" / "profile_avatars"
 
 
 def avatar_catalog_cache_path() -> Path:

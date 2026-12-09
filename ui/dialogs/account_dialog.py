@@ -52,14 +52,19 @@ except ImportError:  # pragma: no cover - standalone safety
 def _relative_time(ts: float) -> str:
     if ts <= 0:
         return "never"
-    delta = time.time() - ts
-    for label, span in (("min", 60), ("hr", 3600), ("day", 86400)):
-        if delta < span:
-            unit = 1 if label == "min" else (3600 if label == "hr" else 86400)
-            value = max(1, int(delta // unit))
-            plural = "" if value == 1 else "s"
-            return f"{value} {label}{plural} ago"
-    weeks = int(delta // 604800)
+    delta = max(0.0, time.time() - ts)
+    if delta < 60:
+        return "just now"
+    if delta < 3600:
+        mins = int(delta // 60)
+        return f"{mins} min{'s' if mins != 1 else ''} ago"
+    if delta < 86400:
+        hrs = int(delta // 3600)
+        return f"{hrs} hr{'s' if hrs != 1 else ''} ago"
+    if delta < 604800:
+        days = int(delta // 86400)
+        return f"{days} day{'s' if days != 1 else ''} ago"
+    weeks = max(1, int(delta // 604800))
     return f"{weeks} week{'s' if weeks != 1 else ''} ago"
 
 
@@ -147,7 +152,7 @@ class AccountDialog(PopupDialog):
         )
         self.btn_account_details.setAccessibleName("Show cloud account technical details")
         body_layout.addWidget(self.btn_account_details)
-        self.lbl_endpoint_details = QLabel("Endpoint: —")
+        self.lbl_endpoint_details = QLabel("Endpoint: --")
         self.lbl_endpoint_details.setStyleSheet("color: #71717A; font-size: 10px; font-family: monospace;")
         self.lbl_endpoint_details.setWordWrap(True)
         self.lbl_endpoint_details.setVisible(False)
@@ -913,6 +918,9 @@ class AccountDialog(PopupDialog):
         name_key = game_item.data(Qt.ItemDataRole.UserRole)
         display_name = game_item.text().split("\n")[0].strip()
         version = selected.raw.get("version")
+        if version is None:
+            QMessageBox.information(self, "Nothing selected", "Select a cloud save version to delete.")
+            return
         confirm = confirm_delete(
             self,
             game_name=display_name or "this game",
@@ -947,6 +955,8 @@ class AccountDialog(PopupDialog):
 
     def _apply_op(self, payload: dict):
         self._busy = False
+        if hasattr(self, "btn_revoke_device"):
+            self.btn_revoke_device.setEnabled(True)
         if "error" in payload:
             guidance = payload.get("guidance", "")
             QMessageBox.warning(self, "Operation Failed", f"{payload['error']}\n\n{guidance}".strip())
@@ -974,7 +984,7 @@ class AccountDialog(PopupDialog):
         self.lbl_quota_text.setText(f"Deleted an older cloud save version for '{game_name}'.")
 
     def _notify_ancestor_cloud_changed(self):
-        """Cloud config just changed here — make the main window drop every
+        """Cloud config just changed here; make the main window drop every
         cached badge/status right away instead of after settings closes."""
         parent = self.parent()
         while parent is not None:
@@ -992,6 +1002,9 @@ class AccountDialog(PopupDialog):
             parent = parent.parent()
 
     def _auth_action(self):
+        if self.btn_auth_toggle.text().strip().lower() == "retry":
+            self.reload()
+            return
         from core.cloud_backend import get_site_url
         if get_site_url():
             confirm = QMessageBox.question(
@@ -1019,6 +1032,8 @@ class AccountDialog(PopupDialog):
 
     def _on_backend_changed(self, index: int):
         self.cloud_account_service.set_mode(self.combo_backend.itemData(index) or "local")
+        self.reload()
+        self._notify_ancestor_cloud_changed()
 
     def _style_avatar(self, text: str, ok: bool):
         self.lbl_avatar.setText(text)

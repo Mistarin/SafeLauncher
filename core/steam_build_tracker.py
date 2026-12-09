@@ -174,30 +174,34 @@ def read_local_steam_build(game_path: str, steam_id: str) -> tuple[str, int]:
     if not game_path or not app_id:
         return "", 0
     manifest_name = f"appmanifest_{app_id}.acf"
-    candidates = [
+    local_candidates = [
         os.path.join(game_path, "_Manifests", manifest_name),
         os.path.join(game_path, "steamapps", manifest_name),
         os.path.join(game_path, manifest_name),
     ]
+    ancestor_candidates = []
 
     # For /library/steamapps/common/Game, include /library/steamapps/*.acf.
     current = os.path.abspath(os.path.expanduser(game_path))
     for _ in range(5):
-        candidates.append(os.path.join(current, "steamapps", manifest_name))
-        candidates.append(os.path.join(current, manifest_name))
+        ancestor_candidates.append(os.path.join(current, "steamapps", manifest_name))
+        ancestor_candidates.append(os.path.join(current, manifest_name))
         parent = os.path.dirname(current)
         if parent == current:
             break
         current = parent
 
     seen = set()
-    for manifest_path in candidates:
-        if manifest_path in seen:
+    for manifest_path, is_local in (
+        [(p, True) for p in local_candidates] + [(p, False) for p in ancestor_candidates]
+    ):
+        norm = os.path.abspath(manifest_path)
+        if norm in seen:
             continue
-        seen.add(manifest_path)
+        seen.add(norm)
         if os.path.isfile(manifest_path):
             build_id, build_date, install_dir = _read_steam_manifest(manifest_path)
-            if os.path.basename(manifest_path).casefold().startswith("appmanifest_"):
+            if not is_local and os.path.basename(manifest_path).casefold().startswith("appmanifest_"):
                 if not _manifest_matches_game_path(manifest_path, game_path, install_dir):
                     continue
             if build_id or build_date:

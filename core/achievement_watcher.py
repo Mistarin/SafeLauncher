@@ -357,8 +357,10 @@ def parse_achievements_state_detailed(file_path: Path) -> AchievementStateParseR
             key_text = str(key).strip()
             key_lower = key_text.lower()
             if isinstance(value, dict):
-                if is_unlocked(value.get("earned", value.get("unlocked", value.get("achieved", False)))):
-                    add(key_text, value.get("earned_time", value.get("unlock_time", value.get("unlocktime", value.get("timestamp", 0)))))
+                has_status_key = any(k in value for k in ("earned", "unlocked", "achieved"))
+                if has_status_key:
+                    if is_unlocked(value.get("earned", value.get("unlocked", value.get("achieved", False)))):
+                        add(key_text, value.get("earned_time", value.get("unlock_time", value.get("unlocktime", value.get("timestamp", 0)))))
                 elif key_lower in _ACHIEVEMENT_CONTAINERS or context:
                     collect_json(value, context=True, depth=depth + 1)
             elif context and key_lower not in _NON_ACHIEVEMENT_KEYS and is_unlocked(value):
@@ -393,7 +395,10 @@ def parse_achievements_state_detailed(file_path: Path) -> AchievementStateParseR
                     reason="JSON array does not contain recognized achievement state records",
                 )
             if isinstance(data, dict) and data and not (
-                isinstance(data.get("achievements"), (dict, list))
+                any(
+                    str(k).lower() in _ACHIEVEMENT_CONTAINERS and isinstance(v, (dict, list))
+                    for k, v in data.items()
+                )
                 or any(
                     isinstance(value, dict)
                     and any(key in value for key in ("earned", "unlocked", "achieved"))
@@ -524,11 +529,17 @@ class AchievementWatcher(QObject):
         # Polling fallback timer (every 10s) in case inotify misses cross-filesystem events
         self.poll_timer = QTimer(self)
         self.poll_timer.timeout.connect(self.check_updates)
+        self._debounce_timer = QTimer(self)
+        self._debounce_timer.setSingleShot(True)
+        self._debounce_timer.setInterval(250)
+        self._debounce_timer.timeout.connect(self.check_updates)
+        self._stopped = True
 
     def start(self):
         """Locate file, load initial state, and begin watching."""
-        if not self.app_id:
+        if not _valid_app_id(self.app_id):
             return
+        self._stopped = False
 
         target_file = ensure_achievement_watch_target(self.prefix_path, self.game_path, self.app_id)
         self.watch_file = target_file
@@ -585,31 +596,34 @@ class AchievementWatcher(QObject):
 
     def stop(self):
         """Stop watching and cleanup."""
+        self._stopped = True
         self.poll_timer.stop()
+        self._debounce_timer.stop()
         if self.watcher.files():
             self.watcher.removePaths(self.watcher.files())
         if self.watcher.directories():
             self.watcher.removePaths(self.watcher.directories())
+        self._watched_dirs.clear()
         logger.debug(f"Achievement watcher stopped for game {self.game_id} (AppID {self.app_id})")
 
     def _on_directory_changed(self, path: str):
         """Directory modification handler (file created)."""
+        if self._stopped:
+            return
         found = locate_achievements_file(self.prefix_path, self.game_path, self.app_id)
         if found:
             self.watch_file = found
             self._reattach_file()
             self.check_updates()
-            # Some emulators create then populate a file in separate writes.
-            # Re-read once after the filesystem event instead of permanently
-            # accepting an intermediate empty/partial parse.
-            QTimer.singleShot(250, self.check_updates)
+            self._debounce_timer.start()
 
     def _on_file_changed(self, path: str):
         """File modification handler (real-time inotify)."""
-        # Re-add path because some text editors/emulators replace inodes atomically on write
+        if self._stopped:
+            return
         self._reattach_file()
         self.check_updates()
-        QTimer.singleShot(250, self.check_updates)
+        self._debounce_timer.start()
 
     def _reattach_file(self) -> None:
         """Re-add a file watch after an atomic rename/replacement."""
@@ -623,6 +637,8 @@ class AchievementWatcher(QObject):
 
     def check_updates(self):
         """Compare current state file against known unlocked items."""
+        if self._stopped:
+            return
         # Re-resolve on every poll, not only when the old path disappears.
         # Games may switch from a bootstrap/empty file to a prefix or GSE file
         # and may replace files atomically without producing a useful Qt

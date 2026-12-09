@@ -134,7 +134,13 @@ def extract_exe_icon(exe_path: str, output_png: str) -> bool:
             if not group_icon_entry or not icon_entries:
                 return False
 
+            max_group_bytes = 64 * 1024
+            max_icon_bytes = 4 * 1024 * 1024
+            file_len = os.path.getsize(exe_path)
+
             g_off, g_sz = group_icon_entry
+            if g_sz <= 0 or g_sz > max_group_bytes or g_off + g_sz > file_len:
+                return False
             f.seek(g_off)
             grp_data = f.read(g_sz)
             if len(grp_data) < 6:
@@ -146,6 +152,8 @@ def extract_exe_icon(exe_path: str, output_png: str) -> bool:
             # Check if any icon resource entry is already a raw PNG (Vista+ high-res 256x256 PNG icon)
             best_png = None
             for _icon_id, (img_off, img_sz) in icon_entries.items():
+                if img_sz <= 8 or img_sz > max_icon_bytes or img_off + img_sz > file_len:
+                    continue
                 f.seek(img_off)
                 head = f.read(8)
                 if head.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -158,13 +166,9 @@ def extract_exe_icon(exe_path: str, output_png: str) -> bool:
                 img = QImage.fromData(best_png)
                 if not img.isNull():
                     os.makedirs(os.path.dirname(os.path.abspath(output_png)), exist_ok=True)
-                    img.save(output_png, "PNG")
-                    return True
+                    return bool(img.save(output_png, "PNG"))
 
-            ico_entries = []
-            current_offset = 6 + id_count * 16
-            ico_images = []
-
+            matched_entries = []
             for idx in range(id_count):
                 entry_off = 6 + idx * 14
                 if entry_off + 14 > len(grp_data):
@@ -174,27 +178,35 @@ def extract_exe_icon(exe_path: str, output_png: str) -> bool:
                 )
                 if icon_id in icon_entries:
                     img_off, img_sz = icon_entries[icon_id]
+                    if img_sz <= 0 or img_sz > max_icon_bytes or img_off + img_sz > file_len:
+                        continue
                     f.seek(img_off)
                     raw_img = f.read(img_sz)
-                    ico_entries.append(
-                        struct.pack(
-                            "<BBBBHHII",
-                            w, h, c_count, reserved, planes, bit_count, len(raw_img), current_offset
-                        )
-                    )
-                    current_offset += len(raw_img)
-                    ico_images.append(raw_img)
+                    if raw_img:
+                        matched_entries.append((w, h, c_count, reserved, planes, bit_count, raw_img))
 
-            if not ico_images:
+            if not matched_entries:
                 return False
+
+            ico_entries = []
+            ico_images = []
+            current_offset = 6 + len(matched_entries) * 16
+            for w, h, c_count, reserved, planes, bit_count, raw_img in matched_entries:
+                ico_entries.append(
+                    struct.pack(
+                        "<BBBBHHII",
+                        w, h, c_count, reserved, planes, bit_count, len(raw_img), current_offset
+                    )
+                )
+                current_offset += len(raw_img)
+                ico_images.append(raw_img)
 
             ico_data = struct.pack("<HHH", 0, 1, len(ico_images)) + b"".join(ico_entries) + b"".join(ico_images)
 
             img = QImage.fromData(ico_data)
             if not img.isNull():
                 os.makedirs(os.path.dirname(os.path.abspath(output_png)), exist_ok=True)
-                img.save(output_png, "PNG")
-                return True
+                return bool(img.save(output_png, "PNG"))
 
             return False
     except Exception:

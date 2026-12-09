@@ -367,39 +367,42 @@ def download_achievement_icons_batch(
                 timeout_seconds=max(1.0, timeout * 2),
             )
 
+        pending_handles: list[tuple[Any, dict]] = []
         if cache is None:
-            request_manager.request_many([_icon_spec(item) for item in icon_items])
-            return achievements
+            handles = request_manager.request_many([_icon_spec(item) for item in icon_items])
+            pending_handles = list(zip(handles, icon_items))
+        else:
+            for item in icon_items:
+                identity = str(item.get("api_name", "ACH")).strip() or "ACH"
+                key = RequestKey("achievement-icons", f"{app_id}:{identity}", "v1")
+                cached = cache.get(key)
+                if cached is None:
+                    legacy_paths = _dl_one(item, allow_download=False)
+                    if legacy_paths:
+                        cache.put(key, legacy_paths, content_type=policy.content_type)
+                        item.update(legacy_paths)
+                elif _valid_icon_path_map(cached.value, item):
+                    item.update(cached.value)
 
-        for item in icon_items:
-            identity = str(item.get("api_name", "ACH")).strip() or "ACH"
-            key = RequestKey("achievement-icons", f"{app_id}:{identity}", "v1")
-            cached = cache.get(key)
-            if cached is None:
-                legacy_paths = _dl_one(item, allow_download=False)
-                if legacy_paths:
-                    cache.put(key, legacy_paths, content_type=policy.content_type)
-                    item.update(legacy_paths)
-            elif _valid_icon_path_map(cached.value, item):
-                item.update(cached.value)
+                handle = request_manager.cached_request(
+                    _icon_spec(item),
+                    cache,
+                    max_age_seconds=policy.max_age_seconds,
+                    cache_validator=lambda value, item=item: _valid_icon_path_map(value, item),
+                    content_type=policy.content_type,
+                )
+                pending_handles.append((handle, item))
 
-            handle = request_manager.cached_request(
-                _icon_spec(item),
-                cache,
-                max_age_seconds=policy.max_age_seconds,
-                cache_validator=lambda value, item=item: _valid_icon_path_map(value, item),
-                content_type=policy.content_type,
-            )
-
-            def apply_result(future, item=item):
-                try:
-                    result = future.result()
-                    if result.status in {ResourceStatus.READY, ResourceStatus.STALE} and isinstance(result.value, dict):
-                        item.update(result.value)
-                except Exception:
-                    logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
-
-            handle.future.add_done_callback(apply_result)
+        # Wait on the calling thread so item dicts are never mutated concurrently during caching/serialization.
+        wait_deadline = time.monotonic() + max(2.0, timeout * 2)
+        for handle, item in pending_handles:
+            remaining = max(0.05, wait_deadline - time.monotonic())
+            try:
+                result = handle.future.result(timeout=remaining)
+                if result.status in {ResourceStatus.READY, ResourceStatus.STALE} and isinstance(result.value, dict):
+                    item.update(result.value)
+            except Exception:
+                logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
         return achievements
 
     # Synchronous compatibility callers already own the calling context. The
@@ -770,6 +773,7 @@ def fetch_steam_achievements_schema(
     # Try the public XML endpoint before scraping HTML: it supplies canonical
     # API names, and avoids an extra request whenever it succeeds.
     xml_achievements: List[Dict[str, Any]] = []
+    xml_rate_limited = False
     if not achievements and automatic_network_allowed():
         resp = None
         try:
@@ -778,6 +782,8 @@ def fetch_steam_achievements_schema(
                 headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
                 resp = session.get(xml_url, headers=headers, timeout=timeout)
                 if resp.status_code == 429:
+                    _COMMUNITY_RATE_LIMITER.penalize(10.0)
+                    xml_rate_limited = True
                     logger.warning(f"Steam Community XML rate limit reached (HTTP 429) for AppID {app_id}.")
                 elif resp.status_code == 200 and resp.content and b"<achievement" in resp.content:
                     root = ET.fromstring(resp.content)
@@ -790,7 +796,10 @@ def fetch_steam_achievements_schema(
                         icongray_url = (node.findtext("iconOpen") or "").strip()
                         if not icongray_url:
                             icongray_url = icon_url
-                        hidden = int(node.get("hidden", "0"))
+                        try:
+                            hidden = int(node.get("hidden") or "0")
+                        except (TypeError, ValueError):
+                            hidden = 0
 
                         xml_achievements.append({
                             "api_name": api_name,
@@ -815,7 +824,7 @@ def fetch_steam_achievements_schema(
 
     if xml_achievements:
         achievements = xml_achievements
-    elif not achievements:
+    elif not achievements and not xml_rate_limited:
         achievements = _fetch_steam_community_html(
             app_id,
             timeout=timeout,

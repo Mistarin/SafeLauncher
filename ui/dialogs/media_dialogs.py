@@ -54,7 +54,7 @@ class ScreenshotLightboxDialog(PopupDialog):
         btn_delete.clicked.connect(self._delete_current)
         h_layout.addWidget(btn_delete)
 
-        btn_close = QPushButton("✕ Close")
+        btn_close = QPushButton("Close")
         btn_close.setStyleSheet("QPushButton { background: #27272a; color: #ffffff; border: 1px solid #2A2A2E; border-radius: 4px; padding: 6px 12px; font-weight: 600; } QPushButton:hover { background: #2A2A2E; }")
         btn_close.clicked.connect(self.accept)
         h_layout.addWidget(btn_close)
@@ -98,7 +98,7 @@ class ScreenshotLightboxDialog(PopupDialog):
             self._prev_image()
         elif event.key() == Qt.Key.Key_Right:
             self._next_image()
-        elif event.key() in (Qt.Key.Key_Escape, Qt.Key.Key_Return):
+        elif event.key() == Qt.Key.Key_Escape:
             self.accept()
         else:
             super().keyPressEvent(event)
@@ -179,11 +179,8 @@ class ScreenshotGalleryDialog(PopupDialog):
         self.setSizeGripEnabled(True)
 
 
-        # Body container
-        body = QWidget()
-        body_layout = QVBoxLayout(body)
-        body_layout.setContentsMargins(18, 14, 18, 14)
-        body_layout.setSpacing(12)
+        # Body container attached to PopupDialog root
+        body_layout = self.popup_layout(margins=(18, 14, 18, 14), spacing=12)
 
         # Grid scroll area for screenshots
         scroll_area = QScrollArea()
@@ -359,11 +356,24 @@ class ScreenshotGalleryDialog(PopupDialog):
         self._capture_worker = None
         if worker is not None:
             worker.deleteLater()
+        pending_result = getattr(self, "_pending_done_result", None)
+        if pending_result is not None:
+            self._pending_done_result = None
+            super().done(pending_result)
+
+    def done(self, result: int):
+        worker = getattr(self, "_capture_worker", None)
+        if worker is not None and worker.isRunning():
+            self._pending_done_result = result
+            self.hide()
+            return
+        super().done(result)
 
     def closeEvent(self, event):
         worker = getattr(self, "_capture_worker", None)
         if worker is not None and worker.isRunning():
-            # Keep the owning QObject alive until its bounded capture process exits.
+            self._pending_done_result = QDialog.DialogCode.Rejected
+            self.hide()
             event.ignore()
             return
         super().closeEvent(event)
@@ -392,10 +402,7 @@ class VideoGalleryDialog(PopupDialog):
         self.setSizeGripEnabled(True)
 
 
-        body = QWidget()
-        body_layout = QVBoxLayout(body)
-        body_layout.setContentsMargins(18, 14, 18, 14)
-        body_layout.setSpacing(12)
+        body_layout = self.popup_layout(margins=(18, 14, 18, 14), spacing=12)
 
         self.list_widget = QWidget()
         self.list_widget.setObjectName("videoList")

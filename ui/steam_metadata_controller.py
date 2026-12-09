@@ -226,9 +226,13 @@ class SteamMetadataController(QObject):
         """Cancel this subscription generation without permanently closing the controller."""
         self._subscription_generation += 1
         self._description_generation += 1
+        self._news_generation += 1
         for binding in self.coordinator.close():
-            binding.close()
-            binding.deleteLater()
+            try:
+                binding.close()
+                binding.deleteLater()
+            except RuntimeError:
+                pass
         for binding in tuple(getattr(self, "name_bindings", {}).values()):
             try:
                 binding.close()
@@ -237,9 +241,19 @@ class SteamMetadataController(QObject):
                 pass
         getattr(self, "name_bindings", {}).clear()
         if self._description_binding is not None:
-            self._description_binding.close()
-            self._description_binding.deleteLater()
+            try:
+                self._description_binding.close()
+                self._description_binding.deleteLater()
+            except RuntimeError:
+                pass
             self._description_binding = None
+        if self._news_binding is not None:
+            try:
+                self._news_binding.close()
+                self._news_binding.deleteLater()
+            except RuntimeError:
+                pass
+            self._news_binding = None
 
 
     def resolve_missing_names(self, *, priority: RequestPriority = RequestPriority.BACKGROUND) -> None:
@@ -289,6 +303,14 @@ class SteamMetadataController(QObject):
                     changed = self.library_service.apply_metadata_name(game.id, name) or changed
                 if changed:
                     self.refresh_library()
+            if result.status == ResourceStatus.READY:
+                binding = self.name_bindings.pop(key, None)
+                if binding is not None:
+                    try:
+                        binding.close()
+                        binding.deleteLater()
+                    except RuntimeError:
+                        pass
             return
         if result.status in {
             ResourceStatus.ERROR,
@@ -309,13 +331,16 @@ class SteamMetadataController(QObject):
 
 
     def request_description(self, game_id, name, app_id):
-        if self._closed or not self.accepts_work():
+        if self.request_manager is None or self._closed or not self.accepts_work():
             return
         self._description_generation += 1
         generation = self._description_generation
         if self._description_binding is not None:
-            self._description_binding.close()
-            self._description_binding.deleteLater()
+            try:
+                self._description_binding.close()
+                self._description_binding.deleteLater()
+            except RuntimeError:
+                pass
             self._description_binding = None
         handle = self.service.request_description(name, app_id)
         self._description_binding = bind_request(
@@ -326,7 +351,7 @@ class SteamMetadataController(QObject):
 
     def request_updates(self, game_id, app_id, *, priority=RequestPriority.NORMAL):
         """Fetch recent Steam news/patch notes for a linked game."""
-        if self.on_updates is None or self._closed or not self.accepts_work():
+        if self.request_manager is None or self.on_updates is None or self._closed or not self.accepts_work():
             return
         normalized = normalize_steam_app_id(app_id)
         if not normalized:
@@ -334,8 +359,11 @@ class SteamMetadataController(QObject):
         self._news_generation += 1
         generation = self._news_generation
         if self._news_binding is not None:
-            self._news_binding.close()
-            self._news_binding.deleteLater()
+            try:
+                self._news_binding.close()
+                self._news_binding.deleteLater()
+            except RuntimeError:
+                pass
             self._news_binding = None
         handle = self.service.request_news(normalized, priority=priority, tag="game_updates")
         self._news_binding = bind_request(

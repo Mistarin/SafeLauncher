@@ -102,10 +102,17 @@ def _get_overlay_position(widget_w: int, widget_h: int, target_screen_name: str 
     return 100, margin
 
 
+def _is_overlay_visible(overlay) -> bool:
+    try:
+        return bool(overlay is not None and overlay.isVisible())
+    except RuntimeError:
+        return False
+
+
 def _relayout_active_overlays():
     """Stack visible HUD cards by monitor and keep them inside usable bounds."""
     global _ACTIVE_OVERLAYS
-    _ACTIVE_OVERLAYS = [overlay for overlay in _ACTIVE_OVERLAYS if overlay.isVisible()]
+    _ACTIVE_OVERLAYS = [overlay for overlay in _ACTIVE_OVERLAYS if _is_overlay_visible(overlay)]
     by_screen = {}
     for overlay in _ACTIVE_OVERLAYS:
         screen = overlay._target_screen or _resolve_target_screen(overlay.target_screen_name)
@@ -331,7 +338,7 @@ class GameOverlayNotificationWidget(QWidget):
         self._layout.setContentsMargins(4 if compact else 12, 2 if compact else 8,
                                        4 if compact else 14, 2 if compact else 8)
         self._layout.setSpacing(4 if compact else 10)
-        text_width = max(1, max_width - 12 - 14 - 28 - 10)
+        text_width = max(1, max_width - 8) if compact else max(1, max_width - 12 - 14 - 28 - 10)
         self.title_label.setMaximumWidth(text_width)
         if self.subtitle_label is not None:
             self.subtitle_label.setMaximumWidth(text_width)
@@ -356,7 +363,7 @@ class GameOverlayNotificationWidget(QWidget):
     def event(self, event):
         result = super().event(event)
         if _SCREEN_CHANGE_EVENT is not None and event.type() == _SCREEN_CHANGE_EVENT:
-            QTimer.singleShot(0, self._on_screen_geometry_changed)
+            QTimer.singleShot(0, self, self._on_screen_geometry_changed)
         return result
 
     def closeEvent(self, event):
@@ -401,7 +408,7 @@ def show_ingame_notification(title: str, subtitle: str = "", icon_type: str = "s
             play_notification_sound()
 
         overlay = GameOverlayNotificationWidget(title, subtitle, icon_type, target_screen=target_screen)
-        _ACTIVE_OVERLAYS = [item for item in _ACTIVE_OVERLAYS if item.isVisible()]
+        _ACTIVE_OVERLAYS = [item for item in _ACTIVE_OVERLAYS if _is_overlay_visible(item)]
         screen = _resolve_target_screen(target_screen)
         same_screen = [
             item for item in _ACTIVE_OVERLAYS

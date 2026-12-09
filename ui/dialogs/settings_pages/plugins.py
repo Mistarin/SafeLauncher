@@ -60,16 +60,16 @@ class PluginsSettingsPage(QScrollArea):
         # Status Banner
         backend = WlScreenrecService.get_backend_type()
         if backend == "gpu-screen-recorder":
-            bg_col = "#166534"
+            status_col = "#35C98A"
             status_text = f"Installed & Ready: GPU Screen Recorder ({WlScreenrecService.get_executable_path()})"
         elif backend == "wl-screenrec":
-            bg_col = "#166534"
+            status_col = "#35C98A"
             status_text = f"Installed & Ready: wl-screenrec ({WlScreenrecService.get_executable_path()})"
         elif backend == "ffmpeg":
-            bg_col = "#1e3a8a"
+            status_col = "#60A5FA"
             status_text = f"Active: Built-in Universal ffmpeg fallback ({WlScreenrecService.get_executable_path()})"
         else:
-            bg_col = "#9a3412"
+            status_col = "#F59E0B"
             status_text = "No recorder backend found. Install gpu-screen-recorder via paru, yay, or flatpak to enable hardware NVENC recording."
 
         status_hint = inputs.info_hint(
@@ -80,7 +80,7 @@ class PluginsSettingsPage(QScrollArea):
         if status_label is not None:
             status_label.setObjectName("settingsPluginStatus")
             status_label.setStyleSheet(
-                f"QLabel#settingsPluginStatus {{ background: transparent; color: {bg_col}; "
+                f"QLabel#settingsPluginStatus {{ background: transparent; color: {status_col}; "
                 "font-size: 11px; font-weight: 600; }"
             )
         layout.addWidget(status_hint)
@@ -210,10 +210,18 @@ class PluginsSettingsPage(QScrollArea):
         )
         capture_mode_hint = inputs.info_hint("")
         capture_mode_label = capture_mode_hint.findChild(QLabel, "propertyHintText")
-        if inputs.gpu_config.mode == "replay_buffer":
-            capture_mode_label.setText("Saves an instant replay clip of the last buffered minutes")
-        else:
-            capture_mode_label.setText("Starts / stops manual video recording")
+
+        def _update_capture_mode_hint(_idx: int = -1) -> None:
+            mode_val = self.combo_mode.currentData() or inputs.gpu_config.mode
+            if mode_val == "replay_buffer":
+                capture_mode_label.setText("Saves an instant replay clip of the last buffered minutes")
+            elif mode_val == "auto_game":
+                capture_mode_label.setText("Automatically records while playing; hotkey toggles recording")
+            else:
+                capture_mode_label.setText("Starts / stops manual video recording")
+
+        _update_capture_mode_hint()
+        self.combo_mode.currentIndexChanged.connect(_update_capture_mode_hint)
         capture_mode_label.setToolTip("Explains what the selected recording shortcut does.")
         capture_vbox = QVBoxLayout()
         capture_vbox.setSpacing(3)

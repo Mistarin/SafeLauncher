@@ -230,10 +230,10 @@ def _capture_desktop_screenshot(
         _discard_partial()
 
     # Named targets may not degrade to another display; current/all can use
-    # the desktop backend only when explicitly allowed by the caller.
+    # background spectacle on Wayland when grim is unavailable, since -b -n does not steal focus.
     if target_screen not in ("current", "all"):
         return None
-    if avoid_focus_stealing:
+    if avoid_focus_stealing and not (is_wayland and spectacle):
         return None
 
     # 2. Spectacle current active monitor or fullscreen

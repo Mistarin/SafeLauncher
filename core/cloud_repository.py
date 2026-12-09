@@ -101,7 +101,7 @@ class CloudSaveRepository:
                 listing = getattr(value, "listing", None)
                 if listing is None and isinstance(value, dict):
                     listing = value.get("listing")
-                if isinstance(listing, dict) and cached.is_fresh(ttl):
+                if isinstance(listing, dict) and cached.is_fresh(cache_policy("cloud-account-snapshot").max_age_seconds):
                     self.adopt_listing(listing)
                     return listing
             except Exception:
@@ -141,7 +141,14 @@ class CloudSaveRepository:
             self._epoch += 1
             self._listing = None
             self._stored_at = 0.0
+            prev_context = self._context or self._context_identity()
             self._context = ""
+            resource_cache = self._resource_cache
+        if resource_cache is not None and prev_context:
+            try:
+                resource_cache.invalidate(RequestKey("cloud-account-snapshot", f"{prev_context}:account", "v1"))
+            except Exception:
+                logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
         if _backend_singleton is not None:
             _backend_singleton.invalidate_key_cache()
 

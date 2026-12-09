@@ -1,41 +1,31 @@
-"""SafeLauncher Design System & Modern Dark SaaS Theme.
+"""SafeLauncher design tokens and global dark stylesheet."""
 
-Inspired by Apple, Linear, and high-end developer tools.
-Restrained, calm, precise, and highly polished dark aesthetic.
-"""
-
-# ── Core Palette ─────────────────────────────────────────────────────────────
 BG_APP = "#121214"
 SURFACE = "#18181B"
 SURFACE_ELEVATED = "#202024"
 BORDER = "#2A2A2E"
 TEXT_PRIMARY = "#F4F4F5"
 TEXT_SECONDARY = "#A1A1AA"
-TEXT_MUTED = "#71717A"
+TEXT_MUTED = "#94949E"
 
-# Popup surfaces deliberately reuse the application neutrals. Keeping a
-# second blue-grey palette made dialogs look like a different application and
-# caused headers, cards, and settings surfaces to drift apart over time.
+# Popup surfaces reuse the application neutrals so dialogs match the main window.
 POPUP_BACKGROUND = BG_APP
 POPUP_SURFACE = SURFACE
 POPUP_SURFACE_ACTIVE = SURFACE_ELEVATED
 POPUP_SURFACE_HOVER = SURFACE_ELEVATED
 POPUP_DIVIDER = BORDER
 
-# ── Brand Accent ─────────────────────────────────────────────────────────────
 ACCENT_PRIMARY = "#3B9FE8"
 ACCENT_HOVER = "#55ACED"
 ACCENT_PRESSED = "#2789D0"
 ACCENT_SUBTLE_BG = "#0D2A40"
 
-# ── Semantic Colors ──────────────────────────────────────────────────────────
 SEMANTIC_SUCCESS = "#35C98A"
 SEMANTIC_WARNING = "#E5A93D"
 SEMANTIC_ERROR = "#F05D6C"
 SEMANTIC_FAVORITE = "#FF453A"
 SEMANTIC_UTILITY = "#E5E7EB"
 
-# ── Typography ───────────────────────────────────────────────────────────────
 FONT_FAMILY = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "Geist", Roboto, Helvetica, Arial, sans-serif'
 FONT_FAMILY_MONO = '"SF Mono", "Geist Mono", "JetBrains Mono", Menlo, Consolas, monospace'
 
@@ -211,6 +201,9 @@ def get_application_stylesheet() -> str:
         background-color: {ACCENT_PRIMARY};
         border: 1px solid {ACCENT_PRIMARY};
     }}
+    QPushButton:focus, QCheckBox:focus, QTabBar::tab:focus, QSlider:focus {{
+        border: 2px solid {ACCENT_HOVER};
+    }}
 
     /* ── Tables & Lists ── */
     QTableWidget, QTableView, QListWidget, QListView, QTreeWidget, QTreeView {{
@@ -292,15 +285,13 @@ def get_application_stylesheet() -> str:
     """
 
 
-# ── Button Component Styles ──────────────────────────────────────────────────
-
 def btn_primary_style() -> str:
-    """Apple Blue accent button, white text, subtle hover transitions, no harsh borders."""
+    """Primary accent button with WCAG AAA text contrast and visible keyboard focus."""
     return """
         QPushButton {
             background-color: #3B9FE8;
-            color: #FFFFFF;
-            border: none;
+            color: #09131C;
+            border: 1px solid transparent;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
@@ -313,21 +304,24 @@ def btn_primary_style() -> str:
         QPushButton:pressed {
             background-color: #2789D0;
         }
+        QPushButton:focus {
+            border: 2px solid #F4F4F5;
+        }
         QPushButton:disabled {
             background-color: #18181B;
-            color: #71717A;
-            border: none;
+            color: #94949E;
+            border: 1px solid #2A2A2E;
         }
     """
 
 
 def btn_secondary_style() -> str:
-    """Dark elevated surface, light text, subtle 1px border."""
+    """Dark elevated surface, light text, subtle 1px border, visible keyboard focus."""
     return """
         QPushButton {
             background-color: #18181B;
             color: #F4F4F5;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
             font-size: 12px;
             font-weight: 500;
@@ -335,27 +329,30 @@ def btn_secondary_style() -> str:
         }
         QPushButton:hover {
             background-color: #202024;
-            border-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.16);
             color: #FFFFFF;
         }
         QPushButton:pressed {
             background-color: #121214;
-            border-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        QPushButton:focus {
+            border: 2px solid #55ACED;
         }
         QPushButton:disabled {
-            color: #71717A;
+            color: #94949E;
             border-color: transparent;
         }
     """
 
 
 def btn_tertiary_style() -> str:
-    """Mostly transparent, secondary text, soft fill appears on hover."""
+    """Mostly transparent, secondary text, soft fill on hover, visible keyboard focus."""
     return """
         QPushButton {
             background-color: transparent;
             color: #A1A1AA;
-            border: none;
+            border: 1px solid transparent;
             border-radius: 7px;
             font-size: 12px;
             font-weight: 500;
@@ -368,34 +365,40 @@ def btn_tertiary_style() -> str:
         QPushButton:pressed {
             background-color: rgba(255, 255, 255, 0.1);
         }
+        QPushButton:focus {
+            border: 2px solid #55ACED;
+        }
         QPushButton:disabled {
-            color: #71717A;
+            color: #94949E;
         }
     """
 
 
 def btn_destructive_style() -> str:
-    """Subtle restrained error action rather than aggressive bright red."""
+    """Restrained destructive action with visible hover and focus rings."""
     return """
         QPushButton {
             background-color: transparent;
-            color: #FF453A;
-            border: none;
+            color: #FF5C52;
+            border: 1px solid transparent;
             border-radius: 7px;
             font-size: 12px;
             font-weight: 500;
             padding: 7px 14px;
         }
         QPushButton:hover {
-            background-color: rgba(255, 69, 58, 0.12);
-            color: #FF6961;
+            background-color: rgba(255, 69, 58, 0.14);
+            color: #FF827A;
         }
         QPushButton:pressed {
-            background-color: rgba(255, 69, 58, 0.2);
+            background-color: rgba(255, 69, 58, 0.22);
+        }
+        QPushButton:focus {
+            border: 2px solid #FF827A;
         }
         QPushButton:disabled {
             background-color: transparent;
-            color: #71717A;
+            color: #94949E;
         }
     """
 

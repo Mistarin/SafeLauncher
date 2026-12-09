@@ -436,15 +436,17 @@ def build_public_projection(db, settings: dict[str, Any], *, now: int | None = N
         if identity in current_local_identities:
             continue
         sessions = value.get("playtime_sessions", []) if isinstance(value.get("playtime_sessions"), list) else []
-        total_playtime += max(0, int(value.get("playtime_baseline_seconds", 0) or 0))
-        total_playtime += sum(max(0, int(item.get("duration_seconds", 0) or 0)) for item in sessions if isinstance(item, dict))
+        baseline_playtime = max(0, int(value.get("playtime_baseline_seconds", 0) or 0))
+        sessions_playtime = sum(max(0, int(item.get("duration_seconds", 0) or 0)) for item in sessions if isinstance(item, dict))
+        card_playtime = baseline_playtime + sessions_playtime
+        total_playtime += card_playtime
         app_id = steam_app_id(value.get("app_id"))
         if app_id and app_id not in games_by_app:
             games_by_app[app_id] = {
                 "name": f"Steam App {app_id}",
                 "app_id": app_id,
                 "artwork_url": steam_hero_url(app_id),
-                "playtime_seconds": max(0, int(value.get("playtime_baseline_seconds", 0) or 0)),
+                "playtime_seconds": card_playtime,
                 "last_played": max(0, int(value.get("last_played", 0) or 0)),
                 "favorite": bool(value.get("favorite")),
             }
@@ -570,8 +572,9 @@ def normalize_public_document(value: Any) -> dict[str, Any] | None:
     raw_stats = value.get("stats") if isinstance(value.get("stats"), dict) else {}
     stats = {}
     for key in ("games_count", "favorite_count", "playtime_seconds", "achievements_unlocked", "achievements_known"):
+        cap = 3_200_000_000 if key == "playtime_seconds" else 10_000_000
         try:
-            stats[key] = max(0, min(10_000_000, int(raw_stats.get(key, 0) or 0)))
+            stats[key] = max(0, min(cap, int(raw_stats.get(key, 0) or 0)))
         except (TypeError, ValueError, OverflowError):
             stats[key] = 0
     stats["achievements_known"] = max(stats["achievements_known"], stats["achievements_unlocked"])

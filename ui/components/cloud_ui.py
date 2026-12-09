@@ -39,7 +39,7 @@ class CloudStatusPanel(QFrame):
         "ready": "✓",
         "stale": "↻",
         "offline": "•",
-        "empty": "—",
+        "empty": "--",
         "error": "!",
     }
     _STATE_COLORS = {

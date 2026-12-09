@@ -1,39 +1,54 @@
 {
-  "generated_at": "2026-10-04T11:20:02+00:00",
+  "generated_at": "2026-12-09T19:49:08+00:00",
   "routes": [
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 201,
+      "line": 207,
       "route": "/api/health"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 209,
+      "line": 216,
       "route": "/api/profile/v2/avatars"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 257,
+      "line": 264,
       "route": "/api/telemetry/ping"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 285,
+      "line": 295,
+      "route": "/api/profile/v2/me/presence"
+    },
+    {
+      "file": "services/profile_cloud/convex/http.ts",
+      "line": 296,
+      "route": "/api/profile/v2/me/friends/presence"
+    },
+    {
+      "file": "services/profile_cloud/convex/http.ts",
+      "line": 297,
+      "route": "/api/profile/v2/me/username"
+    },
+    {
+      "file": "services/profile_cloud/convex/http.ts",
+      "line": 298,
       "route": "/api/profile/v2/me"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 446,
+      "line": 492,
       "route": "/api/profile/v2/me/claim"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 464,
+      "line": 510,
       "route": "/api/profile/v1"
     },
     {
       "file": "services/profile_cloud/convex/http.ts",
-      "line": 728,
+      "line": 782,
       "route": "http.route"
     }
   ]

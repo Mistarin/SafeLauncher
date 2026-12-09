@@ -129,12 +129,6 @@ def _copy_tree_without_links(source: str, destination: str, source_root: Optiona
             raise ValueError(f"Unsupported protected file type: {src}")
 
 
-def _path_overlaps(first: str, second: str) -> bool:
-    first = os.path.normcase(os.path.abspath(first))
-    second = os.path.normcase(os.path.abspath(second))
-    return first == second or first.startswith(second + os.sep) or second.startswith(first + os.sep)
-
-
 def _safe_archive_member_name(name: str) -> bool:
     normalized = str(name or "").replace("\\", "/")
     if not normalized or normalized.startswith("/") or normalized.startswith("../"):
@@ -241,7 +235,8 @@ class GameArchiveUpdater:
             protected.append(config)
         for location in locations:
             path = os.path.abspath(os.path.expanduser(location.path))
-            if _is_within(game_path, path) and path not in protected:
+            if _is_within(game_path, path) and not any(_is_within(existing, path) for existing in protected):
+                protected = [existing for existing in protected if not _is_within(path, existing)]
                 protected.append(path)
 
         protected_size = sum(_tree_size(path) if os.path.isdir(path) else os.path.getsize(path) for path in protected if os.path.isfile(path) or os.path.isdir(path))
@@ -348,7 +343,7 @@ class GameArchiveUpdater:
 
             if _cancelled(cancel_check):
                 raise SaveOperationCancelled()
-            shutil.copytree(extracted, staged, symlinks=False)
+            os.rename(extracted, staged)
             for protected in plan.protected_paths:
                 relative = os.path.relpath(protected, plan.game_path)
                 _copy_tree_without_links(protected, os.path.join(staged, relative))

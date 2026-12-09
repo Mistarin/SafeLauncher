@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-04T11:20:02+00:00",
+  "generated_at": "2026-12-09T19:49:08+00:00",
   "schema": [
     {
       "columns": [
@@ -33,7 +33,7 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 53,
+      "line": 38,
       "table": "games"
     },
     {
@@ -44,7 +44,7 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 102,
+      "line": 91,
       "table": "collections"
     },
     {
@@ -95,7 +95,7 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 108,
+      "line": 97,
       "table": "achievements"
     },
     {
@@ -142,7 +142,7 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 140,
+      "line": 129,
       "table": "achievement_profile"
     },
     {
@@ -185,7 +185,7 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 198,
+      "line": 187,
       "table": "profile_games"
     },
     {
@@ -220,202 +220,209 @@
         }
       ],
       "file": "core/local_database/schema.py",
-      "line": 235,
+      "line": 224,
       "table": "playtime_sessions"
     },
     {
       "added_column": "banner_url",
       "file": "core/local_database/schema.py",
-      "line": 69,
+      "line": 54,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "steam_id",
       "file": "core/local_database/schema.py",
-      "line": 71,
+      "line": 56,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "playtime_seconds",
       "file": "core/local_database/schema.py",
-      "line": 73,
+      "line": 58,
       "table": "games",
       "type": "INTEGER"
     },
     {
       "added_column": "is_favorite",
       "file": "core/local_database/schema.py",
-      "line": 75,
+      "line": 60,
       "table": "games",
       "type": "INTEGER"
     },
     {
       "added_column": "last_played",
       "file": "core/local_database/schema.py",
-      "line": 77,
+      "line": 62,
       "table": "games",
       "type": "INTEGER"
     },
     {
       "added_column": "tags",
       "file": "core/local_database/schema.py",
-      "line": 79,
+      "line": 64,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "build_id",
       "file": "core/local_database/schema.py",
-      "line": 81,
+      "line": 66,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "proton_path",
       "file": "core/local_database/schema.py",
-      "line": 83,
+      "line": 68,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "collection",
       "file": "core/local_database/schema.py",
-      "line": 85,
+      "line": 70,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "install_date",
       "file": "core/local_database/schema.py",
-      "line": 87,
+      "line": 72,
       "table": "games",
       "type": "INTEGER"
     },
     {
       "added_column": "version_override",
       "file": "core/local_database/schema.py",
-      "line": 89,
+      "line": 74,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "patch_notes_url",
       "file": "core/local_database/schema.py",
-      "line": 91,
+      "line": 76,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "is_archived",
       "file": "core/local_database/schema.py",
-      "line": 93,
+      "line": 78,
       "table": "games",
       "type": "INTEGER"
     },
     {
       "added_column": "icon_url",
       "file": "core/local_database/schema.py",
-      "line": 95,
+      "line": 80,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "env_vars",
       "file": "core/local_database/schema.py",
-      "line": 97,
+      "line": 82,
       "table": "games",
       "type": "TEXT"
     },
     {
       "added_column": "build_date",
       "file": "core/local_database/schema.py",
-      "line": 99,
+      "line": 84,
       "table": "games",
       "type": "INTEGER"
     },
     {
+      "added_column": "build_reference_source",
+      "file": "core/local_database/schema.py",
+      "line": 87,
+      "table": "games",
+      "type": "TEXT"
+    },
+    {
       "added_column": "unlock_provenance",
       "file": "core/local_database/schema.py",
-      "line": 129,
+      "line": 118,
       "table": "achievements",
       "type": "TEXT"
     },
     {
       "added_column": "unlock_verified",
       "file": "core/local_database/schema.py",
-      "line": 131,
+      "line": 120,
       "table": "achievements",
       "type": "INTEGER"
     },
     {
       "added_column": "unlock_source_format",
       "file": "core/local_database/schema.py",
-      "line": 133,
+      "line": 122,
       "table": "achievements",
       "type": "TEXT"
     },
     {
       "added_column": "unlock_source_path",
       "file": "core/local_database/schema.py",
-      "line": 135,
+      "line": 124,
       "table": "achievements",
       "type": "TEXT"
     },
     {
       "added_column": "notification_sent",
       "file": "core/local_database/schema.py",
-      "line": 137,
+      "line": 126,
       "table": "achievements",
       "type": "INTEGER"
     },
     {
       "added_column": "last_seen_at",
       "file": "core/local_database/schema.py",
-      "line": 158,
+      "line": 147,
       "table": "achievement_profile",
       "type": "REAL"
     },
     {
       "added_column": "provenance",
       "file": "core/local_database/schema.py",
-      "line": 160,
+      "line": 149,
       "table": "achievement_profile",
       "type": "TEXT"
     },
     {
       "added_column": "verified",
       "file": "core/local_database/schema.py",
-      "line": 162,
+      "line": 151,
       "table": "achievement_profile",
       "type": "INTEGER"
     },
     {
       "added_column": "validation_state",
       "file": "core/local_database/schema.py",
-      "line": 164,
+      "line": 153,
       "table": "achievement_profile",
       "type": "TEXT"
     },
     {
       "added_column": "source_format",
       "file": "core/local_database/schema.py",
-      "line": 166,
+      "line": 155,
       "table": "achievement_profile",
       "type": "TEXT"
     },
     {
       "added_column": "source_path",
       "file": "core/local_database/schema.py",
-      "line": 168,
+      "line": 157,
       "table": "achievement_profile",
       "type": "TEXT"
     },
     {
       "added_column": "display_name",
       "file": "core/local_database/schema.py",
-      "line": 214,
+      "line": 203,
       "table": "profile_games",
       "type": "TEXT"
     }

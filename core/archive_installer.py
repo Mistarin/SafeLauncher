@@ -57,7 +57,13 @@ class ArchiveInstaller:
                 stem = stem[:-len(suffix)]
                 break
         duplicate = os.path.join(destination_root, stem) if os.path.exists(os.path.join(destination_root, stem)) else ""
-        free = shutil.disk_usage(destination_root if os.path.exists(destination_root) else os.path.dirname(destination_root)).free
+        usage_target = os.path.abspath(os.path.normpath(destination_root))
+        while usage_target and not os.path.exists(usage_target):
+            parent = os.path.dirname(usage_target)
+            if parent == usage_target:
+                break
+            usage_target = parent
+        free = shutil.disk_usage(usage_target or ".").free
         return ArchiveInspection(archive_path, os.path.getsize(archive_path), count, top, int(required * 1.10), free, duplicate)
 
     def candidates(self, directory: str) -> list[ExecutableCandidate]:

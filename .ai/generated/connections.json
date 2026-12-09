@@ -673,6 +673,24 @@
       "value": "CloudSaveSyncEngine"
     },
     {
+      "file": "CHANGELOG.md",
+      "kind": "architecture_symbol",
+      "line": 35,
+      "value": "RequestManager"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "kind": "architecture_symbol",
+      "line": 35,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "kind": "manager_call",
+      "line": 35,
+      "value": "invalidate"
+    },
+    {
       "file": "ci/architecture_audit.py",
       "kind": "architecture_symbol",
       "line": 9,
@@ -699,20 +717,14 @@
     {
       "file": "ci/performance_baseline.py",
       "kind": "architecture_symbol",
-      "line": 24,
+      "line": 25,
       "value": "RequestManager"
     },
     {
       "file": "ci/performance_baseline.py",
       "kind": "architecture_symbol",
-      "line": 87,
+      "line": 89,
       "value": "RequestManager"
-    },
-    {
-      "file": "ci/performance_baseline.py",
-      "kind": "manager_call",
-      "line": 91,
-      "value": "request_many"
     },
     {
       "file": "ci/worker_audit.py",
@@ -723,7 +735,7 @@
     {
       "file": "core/achievement_coordinator.py",
       "kind": "manager_call",
-      "line": 52,
+      "line": 53,
       "value": "invalidate"
     },
     {
@@ -765,67 +777,73 @@
     {
       "file": "core/achievement_schema.py",
       "kind": "manager_call",
-      "line": 337,
+      "line": 372,
       "value": "request_many"
     },
     {
       "file": "core/achievement_schema.py",
       "kind": "architecture_symbol",
-      "line": 372,
+      "line": 409,
       "value": "RequestManager"
     },
     {
       "file": "core/achievement_schema.py",
       "kind": "architecture_symbol",
-      "line": 581,
+      "line": 624,
       "value": "ResourceCache"
     },
     {
       "file": "core/achievement_schema.py",
       "kind": "signal_declaration",
-      "line": 798,
+      "line": 876,
       "value": "pyqtSignal"
     },
     {
       "file": "core/achievement_schema.py",
       "kind": "signal_declaration",
-      "line": 799,
+      "line": 877,
       "value": "pyqtSignal"
     },
     {
       "file": "core/achievement_schema.py",
       "kind": "signal_declaration",
-      "line": 800,
+      "line": 878,
       "value": "pyqtSignal"
     },
     {
       "file": "core/achievement_watcher.py",
       "kind": "signal_declaration",
-      "line": 505,
+      "line": 511,
       "value": "pyqtSignal"
     },
     {
       "file": "core/achievement_watcher.py",
       "kind": "signal_declaration",
-      "line": 506,
+      "line": 512,
       "value": "pyqtSignal"
     },
     {
       "file": "core/achievement_watcher.py",
       "kind": "qt_connection",
-      "line": 520,
+      "line": 526,
       "value": "connect"
     },
     {
       "file": "core/achievement_watcher.py",
       "kind": "qt_connection",
-      "line": 521,
+      "line": 527,
       "value": "connect"
     },
     {
       "file": "core/achievement_watcher.py",
       "kind": "qt_connection",
-      "line": 525,
+      "line": 531,
+      "value": "connect"
+    },
+    {
+      "file": "core/achievement_watcher.py",
+      "kind": "qt_connection",
+      "line": 535,
       "value": "connect"
     },
     {
@@ -897,7 +915,7 @@
     {
       "file": "core/bootstrap.py",
       "kind": "qt_connection",
-      "line": 166,
+      "line": 167,
       "value": "connect"
     },
     {
@@ -949,105 +967,117 @@
       "value": "request"
     },
     {
+      "file": "core/cloud_account_service.py",
+      "kind": "manager_call",
+      "line": 421,
+      "value": "request"
+    },
+    {
       "file": "core/cloud_backend.py",
       "kind": "manager_call",
-      "line": 296,
+      "line": 311,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 236,
+      "line": 239,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 256,
+      "line": 259,
       "value": "request_cached"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 266,
+      "line": 269,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 384,
+      "line": 387,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 390,
+      "line": 393,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 436,
-      "value": "invalidate"
-    },
-    {
-      "file": "core/cloud_center_service.py",
-      "kind": "manager_call",
-      "line": 442,
+      "line": 437,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 516,
+      "line": 444,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 522,
+      "line": 450,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 594,
+      "line": 524,
+      "value": "invalidate"
+    },
+    {
+      "file": "core/cloud_center_service.py",
+      "kind": "manager_call",
+      "line": 530,
       "value": "request"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 606,
+      "line": 602,
+      "value": "request"
+    },
+    {
+      "file": "core/cloud_center_service.py",
+      "kind": "manager_call",
+      "line": 614,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 626,
+      "line": 634,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 647,
+      "line": 655,
       "value": "cancel"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 685,
+      "line": 693,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 686,
+      "line": 694,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_center_service.py",
       "kind": "manager_call",
-      "line": 688,
+      "line": 696,
       "value": "invalidate"
     },
     {
@@ -1113,31 +1143,31 @@
     {
       "file": "core/cloud_metadata_sync.py",
       "kind": "architecture_symbol",
-      "line": 393,
+      "line": 405,
       "value": "CloudMetadataSync"
     },
     {
       "file": "core/cloud_metadata_sync.py",
       "kind": "architecture_symbol",
-      "line": 671,
+      "line": 682,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_metadata_sync.py",
       "kind": "architecture_symbol",
-      "line": 717,
+      "line": 729,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_metadata_sync.py",
       "kind": "architecture_symbol",
-      "line": 800,
+      "line": 813,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_metadata_sync.py",
       "kind": "architecture_symbol",
-      "line": 801,
+      "line": 814,
       "value": "CloudSaveSyncEngine"
     },
     {
@@ -1149,25 +1179,25 @@
     {
       "file": "core/cloud_operation_service.py",
       "kind": "manager_call",
-      "line": 227,
+      "line": 229,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_operation_service.py",
       "kind": "architecture_symbol",
-      "line": 236,
+      "line": 238,
       "value": "RequestManager"
     },
     {
       "file": "core/cloud_operation_service.py",
       "kind": "manager_call",
-      "line": 459,
+      "line": 461,
       "value": "cancel"
     },
     {
       "file": "core/cloud_operation_service.py",
       "kind": "manager_call",
-      "line": 464,
+      "line": 466,
       "value": "cancel"
     },
     {
@@ -1197,55 +1227,61 @@
     {
       "file": "core/cloud_operations.py",
       "kind": "architecture_symbol",
-      "line": 276,
+      "line": 281,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_operations.py",
       "kind": "architecture_symbol",
-      "line": 297,
+      "line": 302,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_operations.py",
       "kind": "architecture_symbol",
-      "line": 322,
+      "line": 327,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_operations.py",
       "kind": "architecture_symbol",
-      "line": 339,
+      "line": 344,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_repository.py",
       "kind": "manager_call",
-      "line": 133,
+      "line": 137,
+      "value": "invalidate"
+    },
+    {
+      "file": "core/cloud_repository.py",
+      "kind": "manager_call",
+      "line": 149,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_save_sync.py",
       "kind": "manager_call",
-      "line": 202,
+      "line": 221,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_save_sync.py",
       "kind": "manager_call",
-      "line": 212,
+      "line": 231,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_save_sync.py",
       "kind": "architecture_symbol",
-      "line": 431,
+      "line": 450,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/cloud_status_polling_service.py",
       "kind": "manager_call",
-      "line": 143,
+      "line": 147,
       "value": "cancel"
     },
     {
@@ -1299,62 +1335,80 @@
     {
       "file": "core/cloud_status_service.py",
       "kind": "architecture_symbol",
-      "line": 615,
+      "line": 616,
       "value": "RequestManager"
     },
     {
       "file": "core/cloud_status_service.py",
       "kind": "manager_call",
-      "line": 626,
+      "line": 627,
       "value": "request_many"
     },
     {
       "file": "core/cloud_status_service.py",
       "kind": "manager_call",
-      "line": 667,
+      "line": 668,
       "value": "cancel"
     },
     {
       "file": "core/cloud_status_service.py",
       "kind": "manager_call",
-      "line": 690,
+      "line": 691,
       "value": "invalidate"
     },
     {
       "file": "core/cloud_status_service.py",
       "kind": "manager_call",
-      "line": 701,
+      "line": 702,
       "value": "request_many"
     },
     {
       "file": "core/cloud_status_service.py",
       "kind": "manager_call",
-      "line": 703,
+      "line": 704,
       "value": "request_many_cached"
     },
     {
       "file": "core/discord_rpc.py",
       "kind": "qt_connection",
-      "line": 51,
+      "line": 54,
       "value": "connect"
     },
     {
       "file": "core/discord_rpc.py",
       "kind": "qt_connection",
-      "line": 74,
+      "line": 77,
       "value": "connect"
     },
     {
       "file": "core/disk_utils.py",
       "kind": "manager_call",
-      "line": 55,
+      "line": 59,
       "value": "invalidate"
     },
     {
       "file": "core/disk_utils.py",
       "kind": "manager_call",
-      "line": 101,
+      "line": 105,
       "value": "invalidate"
+    },
+    {
+      "file": "core/game_controller_monitor.py",
+      "kind": "signal_declaration",
+      "line": 60,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "core/game_controller_monitor.py",
+      "kind": "signal_declaration",
+      "line": 61,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "core/game_controller_monitor.py",
+      "kind": "qt_connection",
+      "line": 76,
+      "value": "connect"
     },
     {
       "file": "core/game_session.py",
@@ -1401,7 +1455,7 @@
     {
       "file": "core/global_hotkeys.py",
       "kind": "signal_declaration",
-      "line": 89,
+      "line": 96,
       "value": "pyqtSignal"
     },
     {
@@ -1431,31 +1485,31 @@
     {
       "file": "core/local_database/connection.py",
       "kind": "qt_connection",
-      "line": 74,
+      "line": 64,
       "value": "connect"
     },
     {
       "file": "core/local_database/connection.py",
       "kind": "qt_connection",
-      "line": 80,
+      "line": 78,
       "value": "connect"
     },
     {
       "file": "core/local_database/connection.py",
       "kind": "qt_connection",
-      "line": 112,
+      "line": 118,
       "value": "connect"
     },
     {
       "file": "core/local_database/connection.py",
       "kind": "qt_connection",
-      "line": 143,
+      "line": 149,
       "value": "connect"
     },
     {
       "file": "core/local_database/connection.py",
       "kind": "qt_connection",
-      "line": 163,
+      "line": 169,
       "value": "connect"
     },
     {
@@ -1515,13 +1569,13 @@
     {
       "file": "core/prefix_sanitizer.py",
       "kind": "architecture_symbol",
-      "line": 193,
+      "line": 194,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "core/prefix_sanitizer.py",
       "kind": "architecture_symbol",
-      "line": 194,
+      "line": 195,
       "value": "CloudSaveSyncEngine"
     },
     {
@@ -1551,344 +1605,344 @@
     {
       "file": "core/profile_service.py",
       "kind": "manager_call",
-      "line": 150,
+      "line": 188,
       "value": "request"
     },
     {
       "file": "core/proton_manager.py",
       "kind": "signal_declaration",
-      "line": 198,
+      "line": 203,
       "value": "pyqtSignal"
     },
     {
       "file": "core/proton_manager.py",
       "kind": "signal_declaration",
-      "line": 199,
+      "line": 204,
       "value": "pyqtSignal"
     },
     {
       "file": "core/proton_manager.py",
       "kind": "signal_declaration",
-      "line": 200,
+      "line": 205,
       "value": "pyqtSignal"
     },
     {
       "file": "core/proton_manager.py",
       "kind": "signal_declaration",
-      "line": 201,
+      "line": 206,
       "value": "pyqtSignal"
     },
     {
       "file": "core/proton_manager.py",
       "kind": "signal_declaration",
-      "line": 202,
+      "line": 207,
       "value": "pyqtSignal"
     },
     {
       "file": "core/request_contracts.py",
       "kind": "manager_call",
-      "line": 304,
+      "line": 347,
       "value": "cancel"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 33,
+      "line": 35,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 36,
+      "line": 39,
       "value": "RequestManager"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 49,
+      "line": 53,
       "value": "cancel"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 79,
+      "line": 86,
       "value": "RequestManager"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 87,
+      "line": 94,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 103,
+      "line": 128,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 148,
+      "line": 187,
       "value": "RequestManager"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 155,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 158,
+      "line": 197,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 194,
+      "line": 238,
       "value": "request"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 216,
+      "line": 260,
       "value": "request_cached"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 222,
+      "line": 266,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 242,
+      "line": 286,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 264,
+      "line": 308,
       "value": "request_many"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 302,
+      "line": 346,
       "value": "request_many_cached"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 308,
+      "line": 352,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 325,
+      "line": 369,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 471,
+      "line": 515,
       "value": "subscribe"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 601,
+      "line": 645,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 620,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 649,
+      "line": 693,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 651,
+      "line": 695,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 691,
+      "line": 741,
       "value": "ResourceCache"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 711,
+      "line": 761,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 727,
+      "line": 777,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 743,
+      "line": 793,
       "value": "invalidate"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 832,
+      "line": 895,
       "value": "RequestManager"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 869,
+      "line": 932,
       "value": "subscribe"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 897,
+      "line": 975,
       "value": "cancel"
     },
     {
       "file": "core/request_manager.py",
       "kind": "manager_call",
-      "line": 904,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 935,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 959,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 972,
-      "value": "cancel"
-    },
-    {
-      "file": "core/request_manager.py",
-      "kind": "manager_call",
-      "line": 999,
+      "line": 1085,
       "value": "cancel"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 1210,
+      "line": 1370,
       "value": "RequestManager"
     },
     {
       "file": "core/request_manager.py",
       "kind": "architecture_symbol",
-      "line": 1212,
+      "line": 1372,
       "value": "RequestManager"
     },
     {
       "file": "core/resource_cache.py",
       "kind": "architecture_symbol",
-      "line": 36,
+      "line": 21,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "core/resource_cache.py",
+      "kind": "architecture_symbol",
+      "line": 39,
       "value": "ResourceCache"
     },
     {
       "file": "core/resource_cache.py",
       "kind": "manager_call",
-      "line": 131,
+      "line": 134,
       "value": "invalidate"
     },
     {
       "file": "core/resource_cache.py",
       "kind": "architecture_symbol",
-      "line": 283,
+      "line": 286,
       "value": "ResourceCache"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 117,
+      "line": 128,
       "value": "connect"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 124,
+      "line": 135,
       "value": "connect"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 137,
+      "line": 148,
       "value": "connect"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "signal_declaration",
-      "line": 145,
+      "line": 156,
       "value": "pyqtSignal"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "signal_declaration",
-      "line": 146,
+      "line": 157,
       "value": "pyqtSignal"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "signal_declaration",
-      "line": 231,
+      "line": 245,
       "value": "pyqtSignal"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 273,
+      "line": 323,
       "value": "connect"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 274,
+      "line": 324,
       "value": "connect"
     },
     {
       "file": "core/safe_thread.py",
+      "kind": "qt_connection",
+      "line": 345,
+      "value": "disconnect"
+    },
+    {
+      "file": "core/safe_thread.py",
+      "kind": "qt_connection",
+      "line": 349,
+      "value": "disconnect"
+    },
+    {
+      "file": "core/safe_thread.py",
+      "kind": "qt_connection",
+      "line": 380,
+      "value": "disconnect"
+    },
+    {
+      "file": "core/safe_thread.py",
+      "kind": "qt_connection",
+      "line": 384,
+      "value": "disconnect"
+    },
+    {
+      "file": "core/safe_thread.py",
       "kind": "signal_declaration",
-      "line": 358,
+      "line": 433,
       "value": "pyqtSignal"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "signal_declaration",
-      "line": 359,
+      "line": 434,
       "value": "pyqtSignal"
     },
     {
       "file": "core/safe_thread.py",
       "kind": "qt_connection",
-      "line": 385,
+      "line": 464,
       "value": "connect"
+    },
+    {
+      "file": "core/screenshot_capture.py",
+      "kind": "signal_declaration",
+      "line": 24,
+      "value": "pyqtSignal"
     },
     {
       "file": "core/steam_build_tracker.py",
@@ -1899,43 +1953,43 @@
     {
       "file": "core/steam_build_tracker.py",
       "kind": "signal_declaration",
-      "line": 126,
+      "line": 214,
       "value": "pyqtSignal"
     },
     {
       "file": "core/steam_build_tracker.py",
       "kind": "signal_declaration",
-      "line": 127,
+      "line": 215,
       "value": "pyqtSignal"
     },
     {
       "file": "core/steam_build_tracker.py",
       "kind": "signal_declaration",
-      "line": 128,
+      "line": 216,
       "value": "pyqtSignal"
     },
     {
       "file": "core/steam_build_tracker.py",
       "kind": "architecture_symbol",
-      "line": 147,
+      "line": 243,
       "value": "SteamClient"
     },
     {
       "file": "core/steam_build_tracker.py",
       "kind": "architecture_symbol",
-      "line": 196,
+      "line": 300,
       "value": "SteamClient"
     },
     {
       "file": "core/steam_client.py",
       "kind": "architecture_symbol",
-      "line": 26,
+      "line": 29,
       "value": "SteamClient"
     },
     {
       "file": "core/steam_client.py",
       "kind": "architecture_symbol",
-      "line": 117,
+      "line": 187,
       "value": "SteamClient"
     },
     {
@@ -1953,25 +2007,25 @@
     {
       "file": "core/steam_resource_service.py",
       "kind": "architecture_symbol",
-      "line": 29,
+      "line": 30,
       "value": "SteamClient"
     },
     {
       "file": "core/steam_resource_service.py",
       "kind": "architecture_symbol",
-      "line": 31,
+      "line": 32,
       "value": "SteamClient"
     },
     {
       "file": "core/steam_resource_service.py",
       "kind": "manager_call",
-      "line": 199,
+      "line": 236,
       "value": "request_many"
     },
     {
       "file": "core/steam_resource_service.py",
       "kind": "manager_call",
-      "line": 200,
+      "line": 237,
       "value": "request_many_cached"
     },
     {
@@ -2001,25 +2055,25 @@
     {
       "file": "core/updater.py",
       "kind": "signal_declaration",
-      "line": 278,
+      "line": 285,
       "value": "pyqtSignal"
     },
     {
       "file": "core/updater.py",
       "kind": "signal_declaration",
-      "line": 293,
+      "line": 300,
       "value": "pyqtSignal"
     },
     {
       "file": "core/updater.py",
       "kind": "signal_declaration",
-      "line": 294,
+      "line": 301,
       "value": "pyqtSignal"
     },
     {
       "file": "core/updater.py",
       "kind": "signal_declaration",
-      "line": 295,
+      "line": 302,
       "value": "pyqtSignal"
     },
     {
@@ -2037,44 +2091,50 @@
     {
       "file": "docs/request_manager.md",
       "kind": "manager_call",
-      "line": 64,
+      "line": 73,
       "value": "request_cached"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "manager_call",
-      "line": 67,
+      "line": 76,
       "value": "invalidate"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "manager_call",
-      "line": 71,
+      "line": 80,
       "value": "request_many"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "manager_call",
-      "line": 71,
+      "line": 80,
       "value": "request_many_cached"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "architecture_symbol",
-      "line": 84,
+      "line": 93,
       "value": "ResourceCache"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "architecture_symbol",
-      "line": 104,
+      "line": 113,
       "value": "RequestManager"
     },
     {
       "file": "docs/request_manager.md",
       "kind": "architecture_symbol",
-      "line": 119,
+      "line": 130,
       "value": "CloudMetadataSync"
+    },
+    {
+      "file": "services/profile_gateway/src/index.ts",
+      "kind": "manager_call",
+      "line": 162,
+      "value": "cancel"
     },
     {
       "file": "test.py",
@@ -2097,121 +2157,121 @@
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 650,
+      "line": 649,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 652,
+      "line": 651,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 666,
+      "line": 665,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 668,
+      "line": 667,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 676,
+      "line": 675,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 678,
+      "line": 677,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 682,
+      "line": 681,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 684,
+      "line": 683,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 686,
+      "line": 685,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 695,
+      "line": 694,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 698,
+      "line": 697,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 701,
+      "line": 700,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 703,
+      "line": 702,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 707,
+      "line": 706,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 709,
+      "line": 708,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 712,
+      "line": 711,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "manager_call",
-      "line": 753,
+      "line": 751,
       "value": "invalidate"
     },
     {
       "file": "test.py",
-      "kind": "architecture_symbol",
-      "line": 912,
-      "value": "CloudMetadataSync"
-    },
-    {
-      "file": "test.py",
       "kind": "qt_connection",
-      "line": 1614,
+      "line": 1613,
       "value": "connect"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 1648,
+      "line": 1647,
+      "value": "connect"
+    },
+    {
+      "file": "test.py",
+      "kind": "qt_connection",
+      "line": 1661,
       "value": "connect"
     },
     {
@@ -2222,116 +2282,116 @@
     },
     {
       "file": "test.py",
-      "kind": "qt_connection",
-      "line": 1663,
-      "value": "connect"
-    },
-    {
-      "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1803,
+      "line": 1801,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1812,
+      "line": 1810,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1852,
+      "line": 1850,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1862,
+      "line": 1860,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1866,
+      "line": 1864,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1880,
+      "line": 1878,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1886,
+      "line": 1884,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1887,
+      "line": 1885,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1891,
+      "line": 1889,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1934,
+      "line": 1932,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "architecture_symbol",
-      "line": 1970,
+      "line": 1968,
       "value": "CloudSaveSyncEngine"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 2220,
+      "line": 2217,
       "value": "connect"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 2221,
+      "line": 2218,
       "value": "connect"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 2230,
+      "line": 2227,
       "value": "connect"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 2236,
+      "line": 2233,
       "value": "connect"
     },
     {
       "file": "test.py",
       "kind": "qt_connection",
-      "line": 2246,
+      "line": 2243,
       "value": "connect"
     },
     {
       "file": "tests/test_achievement_schema_cache.py",
       "kind": "architecture_symbol",
-      "line": 14,
+      "line": 19,
       "value": "ResourceCache"
     },
     {
       "file": "tests/test_achievement_schema_cache.py",
       "kind": "architecture_symbol",
-      "line": 20,
+      "line": 25,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "kind": "architecture_symbol",
+      "line": 86,
       "value": "ResourceCache"
     },
     {
@@ -2367,20 +2427,14 @@
     {
       "file": "tests/test_application_architecture.py",
       "kind": "architecture_symbol",
-      "line": 51,
+      "line": 57,
       "value": "ArtworkClient"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "architecture_symbol",
-      "line": 52,
+      "line": 58,
       "value": "SteamClient"
-    },
-    {
-      "file": "tests/test_application_architecture.py",
-      "kind": "manager_call",
-      "line": 119,
-      "value": "request"
     },
     {
       "file": "tests/test_application_architecture.py",
@@ -2391,31 +2445,37 @@
     {
       "file": "tests/test_application_architecture.py",
       "kind": "manager_call",
-      "line": 126,
+      "line": 131,
       "value": "request"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "manager_call",
-      "line": 133,
+      "line": 132,
       "value": "request"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "manager_call",
-      "line": 136,
+      "line": 139,
       "value": "request"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "manager_call",
-      "line": 141,
+      "line": 142,
       "value": "request"
     },
     {
       "file": "tests/test_application_architecture.py",
       "kind": "manager_call",
-      "line": 148,
+      "line": 147,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_application_architecture.py",
+      "kind": "manager_call",
+      "line": 154,
       "value": "request"
     },
     {
@@ -2423,6 +2483,30 @@
       "kind": "architecture_symbol",
       "line": 8,
       "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "architecture_symbol",
+      "line": 20,
+      "value": "CloudSaveSyncEngine"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "architecture_symbol",
+      "line": 136,
+      "value": "CloudSaveSyncEngine"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "architecture_symbol",
+      "line": 140,
+      "value": "CloudSaveSyncEngine"
+    },
+    {
+      "file": "tests/test_audit_regressions.py",
+      "kind": "architecture_symbol",
+      "line": 143,
+      "value": "CloudSaveSyncEngine"
     },
     {
       "file": "tests/test_cloud_account_service.py",
@@ -3097,6 +3181,12 @@
       "value": "invalidate"
     },
     {
+      "file": "tests/test_game_controller_monitor.py",
+      "kind": "qt_connection",
+      "line": 67,
+      "value": "connect"
+    },
+    {
       "file": "tests/test_game_name_resolution.py",
       "kind": "architecture_symbol",
       "line": 10,
@@ -3141,19 +3231,19 @@
     {
       "file": "tests/test_game_name_resolution.py",
       "kind": "qt_connection",
-      "line": 198,
+      "line": 248,
       "value": "connect"
     },
     {
       "file": "tests/test_game_name_resolution.py",
       "kind": "architecture_symbol",
-      "line": 236,
+      "line": 286,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_game_name_resolution.py",
       "kind": "architecture_symbol",
-      "line": 236,
+      "line": 286,
       "value": "ResourceCache"
     },
     {
@@ -3181,6 +3271,24 @@
       "value": "pyqtSignal"
     },
     {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 59,
+      "value": "connect"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 69,
+      "value": "connect"
+    },
+    {
+      "file": "tests/test_gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 93,
+      "value": "connect"
+    },
+    {
       "file": "tests/test_library_artwork_coordinator.py",
       "kind": "manager_call",
       "line": 69,
@@ -3201,19 +3309,19 @@
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "qt_connection",
-      "line": 41,
+      "line": 42,
       "value": "connect"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "qt_connection",
-      "line": 70,
+      "line": 72,
       "value": "connect"
     },
     {
       "file": "tests/test_network_monitor_controller.py",
       "kind": "qt_connection",
-      "line": 98,
+      "line": 100,
       "value": "connect"
     },
     {
@@ -3265,6 +3373,18 @@
       "value": "request"
     },
     {
+      "file": "tests/test_phase8_reliability.py",
+      "kind": "architecture_symbol",
+      "line": 91,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_phase8_reliability.py",
+      "kind": "manager_call",
+      "line": 106,
+      "value": "request"
+    },
+    {
       "file": "tests/test_phase8_stress.py",
       "kind": "architecture_symbol",
       "line": 14,
@@ -3311,6 +3431,12 @@
       "kind": "architecture_symbol",
       "line": 140,
       "value": "CloudMetadataSync"
+    },
+    {
+      "file": "tests/test_profile.py",
+      "kind": "qt_connection",
+      "line": 1535,
+      "value": "connect"
     },
     {
       "file": "tests/test_profile_resource_service.py",
@@ -3405,128 +3531,98 @@
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 64,
+      "line": 63,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 74,
+      "line": 76,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 88,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 90,
+      "line": 105,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 93,
+      "line": 125,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 127,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 128,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 100,
+      "line": 147,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 102,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 107,
+      "line": 157,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 124,
+      "line": 173,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 132,
+      "line": 176,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 143,
+      "line": 183,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 145,
+      "line": 185,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 158,
-      "value": "ResourceCache"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 159,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 163,
-      "value": "request_cached"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 178,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 182,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
       "line": 190,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 209,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 194,
-      "value": "request_many"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 214,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 218,
-      "value": "request_many"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 227,
-      "value": "ResourceCache"
+      "line": 217,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
@@ -3537,217 +3633,199 @@
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 233,
-      "value": "request_many_cached"
+      "line": 230,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 251,
+      "line": 243,
       "value": "ResourceCache"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 252,
+      "line": 244,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 257,
+      "line": 248,
       "value": "request_cached"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 271,
-      "value": "ResourceCache"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 272,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 310,
+      "line": 263,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 313,
+      "line": 267,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 275,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 279,
       "value": "request_many"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 299,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 303,
+      "value": "request_many"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 312,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 313,
+      "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
       "line": 318,
-      "value": "invalidate"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 321,
-      "value": "invalidate"
+      "value": "request_many_cached"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 326,
-      "value": "RequestManager"
+      "line": 336,
+      "value": "ResourceCache"
     },
     {
       "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
+      "kind": "architecture_symbol",
       "line": 337,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 360,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 362,
-      "value": "request"
+      "line": 342,
+      "value": "request_cached"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 375,
+      "line": 356,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 357,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 395,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 385,
-      "value": "request"
+      "line": 398,
+      "value": "request_many"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 392,
-      "value": "cancel"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 400,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 402,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 408,
-      "value": "cancel"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 415,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 425,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 437,
+      "line": 403,
       "value": "invalidate"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 406,
+      "value": "invalidate"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 411,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 422,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
       "line": 445,
-      "value": "ResourceCache"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 446,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 450,
-      "value": "request_cached"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 451,
-      "value": "invalidate"
+      "line": 447,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 457,
+      "line": 460,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 462,
+      "line": 470,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 472,
-      "value": "invalidate"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 474,
-      "value": "request"
+      "line": 477,
+      "value": "cancel"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
       "line": 485,
-      "value": "ResourceCache"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 486,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 492,
-      "value": "request_cached"
+      "line": 496,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 497,
-      "value": "request_cached"
+      "line": 503,
+      "value": "cancel"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 511,
+      "line": 512,
       "value": "RequestManager"
     },
     {
@@ -3759,92 +3837,110 @@
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 524,
-      "value": "request"
+      "line": 534,
+      "value": "invalidate"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 540,
+      "line": 542,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 543,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 549,
-      "value": "request"
+      "line": 547,
+      "value": "request_cached"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 548,
+      "value": "invalidate"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 563,
+      "line": 554,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 568,
+      "line": 559,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 578,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 598,
-      "value": "RequestManager"
+      "line": 569,
+      "value": "invalidate"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 603,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 613,
-      "value": "request"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 617,
-      "value": "cancel"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "architecture_symbol",
-      "line": 628,
-      "value": "RequestManager"
-    },
-    {
-      "file": "tests/test_request_manager.py",
-      "kind": "manager_call",
-      "line": 636,
+      "line": 571,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 641,
+      "line": 582,
+      "value": "ResourceCache"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 583,
       "value": "RequestManager"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 643,
+      "line": 589,
+      "value": "request_cached"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 594,
+      "value": "request_cached"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 608,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 619,
       "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
-      "line": 654,
-      "value": "cancel"
+      "line": 621,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 637,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 646,
+      "value": "request"
     },
     {
       "file": "tests/test_request_manager.py",
@@ -3856,12 +3952,84 @@
       "file": "tests/test_request_manager.py",
       "kind": "manager_call",
       "line": 665,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 675,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 695,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 700,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 710,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 714,
+      "value": "cancel"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 726,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 734,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 739,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 741,
+      "value": "request"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 752,
+      "value": "cancel"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "architecture_symbol",
+      "line": 758,
+      "value": "RequestManager"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "kind": "manager_call",
+      "line": 763,
       "value": "subscribe"
     },
     {
       "file": "tests/test_request_manager.py",
       "kind": "architecture_symbol",
-      "line": 684,
+      "line": 782,
       "value": "RequestManager"
     },
     {
@@ -4279,21 +4447,75 @@
       "value": "SteamClient"
     },
     {
-      "file": "tests/test_ui_consistency.py",
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 13,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 43,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 72,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 81,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 83,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 86,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "architecture_symbol",
+      "line": 115,
+      "value": "SteamClient"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
       "kind": "qt_connection",
-      "line": 263,
+      "line": 117,
+      "value": "connect"
+    },
+    {
+      "file": "tests/test_steam_news_and_build.py",
+      "kind": "qt_connection",
+      "line": 118,
       "value": "connect"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "qt_connection",
-      "line": 276,
+      "line": 268,
       "value": "connect"
     },
     {
       "file": "tests/test_ui_consistency.py",
       "kind": "qt_connection",
-      "line": 319,
+      "line": 281,
+      "value": "connect"
+    },
+    {
+      "file": "tests/test_ui_consistency.py",
+      "kind": "qt_connection",
+      "line": 324,
       "value": "connect"
     },
     {
@@ -4341,194 +4563,200 @@
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "manager_call",
-      "line": 381,
+      "line": 403,
       "value": "request_many"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "qt_connection",
-      "line": 413,
+      "line": 444,
       "value": "connect"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "qt_connection",
-      "line": 414,
+      "line": 445,
       "value": "connect"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "manager_call",
-      "line": 431,
+      "line": 462,
       "value": "invalidate"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "manager_call",
-      "line": 455,
+      "line": 486,
       "value": "invalidate"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "qt_connection",
-      "line": 466,
+      "line": 497,
       "value": "connect"
     },
     {
       "file": "ui/achievement_sync_controller.py",
       "kind": "qt_connection",
-      "line": 467,
+      "line": 498,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "signal_declaration",
-      "line": 13,
+      "line": 17,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "signal_declaration",
-      "line": 14,
+      "line": 18,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "signal_declaration",
-      "line": 15,
+      "line": 19,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "signal_declaration",
-      "line": 16,
+      "line": 20,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 45,
+      "line": 49,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 46,
+      "line": 50,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 47,
+      "line": 51,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 48,
+      "line": 52,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 60,
+      "line": 64,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 84,
+      "line": 88,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 91,
+      "line": 95,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 108,
+      "line": 112,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 109,
+      "line": 113,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 110,
+      "line": 114,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 133,
+      "line": 137,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 151,
+      "line": 155,
       "value": "connect"
     },
     {
       "file": "ui/app_update_controller.py",
       "kind": "qt_connection",
-      "line": 197,
+      "line": 201,
       "value": "disconnect"
     },
     {
       "file": "ui/application_runtime.py",
       "kind": "architecture_symbol",
-      "line": 16,
+      "line": 17,
       "value": "ArtworkClient"
-    },
-    {
-      "file": "ui/application_runtime.py",
-      "kind": "architecture_symbol",
-      "line": 39,
-      "value": "RequestManager"
     },
     {
       "file": "ui/application_runtime.py",
       "kind": "architecture_symbol",
       "line": 40,
+      "value": "RequestManager"
+    },
+    {
+      "file": "ui/application_runtime.py",
+      "kind": "architecture_symbol",
+      "line": 41,
       "value": "ResourceCache"
     },
     {
       "file": "ui/application_runtime.py",
       "kind": "architecture_symbol",
-      "line": 43,
-      "value": "SteamClient"
-    },
-    {
-      "file": "ui/application_runtime.py",
-      "kind": "architecture_symbol",
-      "line": 65,
-      "value": "ArtworkClient"
-    },
-    {
-      "file": "ui/application_runtime.py",
-      "kind": "architecture_symbol",
-      "line": 67,
+      "line": 44,
       "value": "SteamClient"
     },
     {
       "file": "ui/application_runtime.py",
       "kind": "architecture_symbol",
       "line": 72,
+      "value": "ArtworkClient"
+    },
+    {
+      "file": "ui/application_runtime.py",
+      "kind": "architecture_symbol",
+      "line": 74,
+      "value": "SteamClient"
+    },
+    {
+      "file": "ui/application_runtime.py",
+      "kind": "architecture_symbol",
+      "line": 79,
       "value": "ResourceCache"
     },
     {
       "file": "ui/application_runtime.py",
       "kind": "architecture_symbol",
-      "line": 88,
+      "line": 95,
       "value": "RequestManager"
+    },
+    {
+      "file": "ui/artwork_controller.py",
+      "kind": "qt_connection",
+      "line": 89,
+      "value": "connect"
     },
     {
       "file": "ui/artwork_controller.py",
@@ -4538,20 +4766,14 @@
     },
     {
       "file": "ui/artwork_controller.py",
-      "kind": "qt_connection",
-      "line": 91,
-      "value": "connect"
-    },
-    {
-      "file": "ui/artwork_controller.py",
       "kind": "manager_call",
-      "line": 152,
+      "line": 151,
       "value": "request"
     },
     {
       "file": "ui/artwork_controller.py",
       "kind": "manager_call",
-      "line": 206,
+      "line": 205,
       "value": "request"
     },
     {
@@ -4621,6 +4843,36 @@
       "value": "connect"
     },
     {
+      "file": "ui/components/achievement_toast.py",
+      "kind": "qt_connection",
+      "line": 192,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/achievement_toast.py",
+      "kind": "qt_connection",
+      "line": 214,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/components/achievement_toast.py",
+      "kind": "qt_connection",
+      "line": 226,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/achievement_toast.py",
+      "kind": "qt_connection",
+      "line": 301,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/components/achievement_toast.py",
+      "kind": "qt_connection",
+      "line": 328,
+      "value": "connect"
+    },
+    {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
       "line": 54,
@@ -4671,37 +4923,37 @@
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
-      "line": 146,
+      "line": 147,
       "value": "disconnect"
     },
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
-      "line": 153,
+      "line": 155,
       "value": "disconnect"
     },
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "manager_call",
-      "line": 156,
+      "line": 158,
       "value": "cancel"
     },
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
-      "line": 156,
+      "line": 158,
       "value": "connect"
     },
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
-      "line": 161,
+      "line": 164,
       "value": "disconnect"
     },
     {
       "file": "ui/components/activity_drawer.py",
       "kind": "qt_connection",
-      "line": 164,
+      "line": 167,
       "value": "connect"
     },
     {
@@ -4749,25 +5001,25 @@
     {
       "file": "ui/components/banner_card.py",
       "kind": "qt_connection",
-      "line": 107,
+      "line": 108,
       "value": "connect"
     },
     {
       "file": "ui/components/banner_card.py",
       "kind": "qt_connection",
-      "line": 154,
+      "line": 155,
       "value": "connect"
     },
     {
       "file": "ui/components/banner_card.py",
       "kind": "qt_connection",
-      "line": 181,
+      "line": 182,
       "value": "connect"
     },
     {
       "file": "ui/components/banner_card.py",
       "kind": "qt_connection",
-      "line": 208,
+      "line": 209,
       "value": "connect"
     },
     {
@@ -4857,14 +5109,8 @@
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 497,
+      "line": 498,
       "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 683,
-      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
@@ -4904,63 +5150,63 @@
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 734,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 740,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 746,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 752,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 758,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 764,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 770,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 921,
+      "line": 690,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1034,
+      "line": 735,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 741,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 747,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 753,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 759,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 765,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 771,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 1118,
+      "line": 922,
       "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 1035,
+      "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
@@ -4982,99 +5228,33 @@
     },
     {
       "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 1122,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1267,
+      "line": 1268,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1325,
+      "line": 1326,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1427,
+      "line": 1428,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1460,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1461,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1462,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1463,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1464,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1465,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1466,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1467,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1468,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1469,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1470,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1471,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 1472,
-      "value": "pyqtSignal"
+      "kind": "qt_connection",
+      "line": 1456,
+      "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
@@ -5084,57 +5264,81 @@
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1541,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1474,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1542,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1475,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1543,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1476,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1544,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1477,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1545,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1478,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1546,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1479,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1547,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1480,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1552,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1481,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 1553,
-      "value": "connect"
+      "kind": "signal_declaration",
+      "line": 1482,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 1483,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 1484,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 1485,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 1486,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
@@ -5169,343 +5373,397 @@
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1670,
+      "line": 1559,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1675,
+      "line": 1560,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1676,
+      "line": 1565,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1677,
+      "line": 1566,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1678,
+      "line": 1567,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 1719,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2114,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2115,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2116,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2117,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2118,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
-      "line": 2181,
+      "line": 1568,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2191,
+      "line": 1569,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2201,
+      "line": 1570,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2211,
+      "line": 1571,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2239,
+      "line": 1683,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2286,
+      "line": 1688,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2341,
+      "line": 1689,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2342,
+      "line": 1690,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 1691,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 1732,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 2574,
+      "line": 2130,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 2575,
+      "line": 2131,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 2576,
+      "line": 2132,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 2577,
+      "line": 2133,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "signal_declaration",
-      "line": 2578,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2579,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2580,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2581,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2582,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2583,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2584,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2585,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2586,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2587,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2588,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2589,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2590,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2591,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/compact_game_page.py",
-      "kind": "signal_declaration",
-      "line": 2592,
+      "line": 2134,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
+      "line": 2197,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2207,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2217,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2227,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2255,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2302,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2357,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2358,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2614,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2615,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2616,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2617,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2618,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2619,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
       "line": 2620,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2621,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2622,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2623,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2624,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
+      "line": 2625,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2626,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2627,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
+      "line": 2628,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "signal_declaration",
       "line": 2629,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2630,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2631,
-      "value": "connect"
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/compact_game_page.py",
-      "kind": "qt_connection",
+      "kind": "signal_declaration",
       "line": 2632,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2660,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2633,
+      "line": 2661,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2634,
+      "line": 2662,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2635,
+      "line": 2663,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2636,
+      "line": 2664,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2637,
+      "line": 2669,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2638,
+      "line": 2670,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2639,
+      "line": 2671,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2640,
+      "line": 2672,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2641,
+      "line": 2673,
       "value": "connect"
     },
     {
       "file": "ui/components/compact_game_page.py",
       "kind": "qt_connection",
-      "line": 2642,
+      "line": 2674,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2675,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2676,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2677,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2678,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2679,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2680,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2681,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/compact_game_page.py",
+      "kind": "qt_connection",
+      "line": 2682,
       "value": "connect"
     },
     {
@@ -5619,31 +5877,37 @@
     {
       "file": "ui/components/game_detail_page.py",
       "kind": "qt_connection",
-      "line": 317,
+      "line": 319,
       "value": "connect"
     },
     {
       "file": "ui/components/game_detail_page.py",
       "kind": "qt_connection",
-      "line": 326,
+      "line": 328,
       "value": "connect"
     },
     {
       "file": "ui/components/game_detail_page.py",
       "kind": "qt_connection",
-      "line": 335,
+      "line": 337,
       "value": "connect"
     },
     {
       "file": "ui/components/game_detail_page.py",
       "kind": "qt_connection",
-      "line": 363,
+      "line": 365,
       "value": "connect"
     },
     {
       "file": "ui/components/game_detail_page.py",
       "kind": "qt_connection",
-      "line": 461,
+      "line": 483,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/game_detail_page.py",
+      "kind": "qt_connection",
+      "line": 751,
       "value": "connect"
     },
     {
@@ -5709,14 +5973,20 @@
     {
       "file": "ui/components/hero_background.py",
       "kind": "qt_connection",
-      "line": 24,
+      "line": 28,
       "value": "connect"
     },
     {
       "file": "ui/components/hero_background.py",
       "kind": "qt_connection",
-      "line": 25,
+      "line": 29,
       "value": "connect"
+    },
+    {
+      "file": "ui/components/library_view_host.py",
+      "kind": "signal_declaration",
+      "line": 31,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/components/library_view_host.py",
@@ -5842,12 +6112,6 @@
       "file": "ui/components/library_view_host.py",
       "kind": "signal_declaration",
       "line": 52,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/library_view_host.py",
-      "kind": "signal_declaration",
-      "line": 53,
       "value": "pyqtSignal"
     },
     {
@@ -6081,7 +6345,7 @@
     {
       "file": "ui/components/library_view_host.py",
       "kind": "qt_connection",
-      "line": 171,
+      "line": 173,
       "value": "connect"
     },
     {
@@ -6093,61 +6357,85 @@
     {
       "file": "ui/components/overlay_hud.py",
       "kind": "qt_connection",
-      "line": 240,
+      "line": 280,
       "value": "connect"
     },
     {
       "file": "ui/components/overlay_hud.py",
       "kind": "qt_connection",
-      "line": 261,
+      "line": 294,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/overlay_hud.py",
+      "kind": "qt_connection",
+      "line": 310,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/components/overlay_hud.py",
+      "kind": "qt_connection",
+      "line": 322,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/overlay_hud.py",
+      "kind": "qt_connection",
+      "line": 373,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/components/popup_shell.py",
+      "kind": "qt_connection",
+      "line": 807,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 776,
+      "line": 812,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 781,
+      "line": 880,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 849,
+      "line": 884,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 853,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/popup_shell.py",
-      "kind": "qt_connection",
-      "line": 879,
+      "line": 913,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "signal_declaration",
-      "line": 898,
+      "line": 932,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 924,
+      "line": 958,
       "value": "connect"
     },
     {
       "file": "ui/components/popup_shell.py",
       "kind": "qt_connection",
-      "line": 925,
+      "line": 959,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/popup_shell.py",
+      "kind": "qt_connection",
+      "line": 964,
       "value": "connect"
     },
     {
@@ -6183,42 +6471,6 @@
     {
       "file": "ui/components/profile_page.py",
       "kind": "signal_declaration",
-      "line": 369,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
-      "line": 370,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
-      "line": 371,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
-      "line": 372,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
-      "line": 373,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
-      "line": 374,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "signal_declaration",
       "line": 378,
       "value": "pyqtSignal"
     },
@@ -6230,27 +6482,45 @@
     },
     {
       "file": "ui/components/profile_page.py",
-      "kind": "architecture_symbol",
+      "kind": "signal_declaration",
+      "line": 380,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "signal_declaration",
       "line": 381,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "signal_declaration",
+      "line": 382,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "signal_declaration",
+      "line": 383,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "signal_declaration",
+      "line": 387,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "signal_declaration",
+      "line": 388,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "architecture_symbol",
+      "line": 390,
       "value": "ResourceCache"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 465,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 470,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 474,
-      "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
@@ -6261,49 +6531,61 @@
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 649,
+      "line": 480,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 734,
+      "line": 484,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 782,
+      "line": 485,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 798,
+      "line": 659,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 811,
+      "line": 744,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 815,
+      "line": 793,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 835,
+      "line": 809,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 839,
+      "line": 822,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 826,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 847,
       "value": "connect"
     },
     {
@@ -6315,241 +6597,259 @@
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 870,
+      "line": 863,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 871,
+      "line": 882,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 875,
+      "line": 883,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 892,
+      "line": 887,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 903,
+      "line": 904,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 907,
+      "line": 915,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 956,
+      "line": 919,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 967,
+      "line": 968,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 988,
+      "line": 979,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1067,
+      "line": 1000,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1071,
+      "line": 1079,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1075,
+      "line": 1083,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1080,
+      "line": 1087,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 1092,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "manager_call",
-      "line": 1375,
+      "line": 1389,
       "value": "invalidate"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "manager_call",
-      "line": 1526,
+      "line": 1543,
       "value": "request"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1548,
+      "line": 1565,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1848,
+      "line": 1865,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1874,
+      "line": 1891,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 1924,
+      "line": 1941,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "manager_call",
-      "line": 1984,
+      "line": 2003,
       "value": "request"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2014,
+      "line": 2037,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2224,
+      "line": 2247,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2298,
+      "line": 2321,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "architecture_symbol",
-      "line": 2330,
+      "line": 2353,
       "value": "RequestManager"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2451,
+      "line": 2474,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2555,
+      "line": 2578,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "manager_call",
-      "line": 2644,
+      "line": 2667,
       "value": "invalidate"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "architecture_symbol",
-      "line": 2812,
+      "line": 2894,
       "value": "ResourceCache"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 2891,
+      "line": 2973,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "architecture_symbol",
-      "line": 2937,
+      "line": 3019,
       "value": "RequestManager"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 3022,
+      "line": 3104,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 3025,
+      "line": 3107,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 3184,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 3319,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 3557,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 3693,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/profile_page.py",
-      "kind": "qt_connection",
-      "line": 3795,
+      "line": 3267,
       "value": "connect"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "architecture_symbol",
-      "line": 3830,
+      "line": 3378,
+      "value": "RequestManager"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 3428,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 3496,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 3744,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 3879,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "qt_connection",
+      "line": 3992,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/profile_page.py",
+      "kind": "architecture_symbol",
+      "line": 4027,
       "value": "CloudMetadataSync"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "architecture_symbol",
-      "line": 3833,
+      "line": 4030,
       "value": "CloudMetadataSync"
     },
     {
       "file": "ui/components/profile_page.py",
       "kind": "qt_connection",
-      "line": 3847,
+      "line": 4044,
       "value": "connect"
     },
     {
@@ -6561,7 +6861,7 @@
     {
       "file": "ui/components/responsive_grid.py",
       "kind": "qt_connection",
-      "line": 152,
+      "line": 153,
       "value": "connect"
     },
     {
@@ -6764,153 +7064,159 @@
     },
     {
       "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 571,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 573,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 575,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 577,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 592,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 595,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 601,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 604,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 609,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 615,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 622,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 625,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 630,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 643,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 645,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 668,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 680,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 698,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 750,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 760,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 770,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 958,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 969,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/sidebar.py",
-      "kind": "qt_connection",
-      "line": 980,
-      "value": "connect"
-    },
-    {
-      "file": "ui/components/virtual_grid.py",
       "kind": "signal_declaration",
-      "line": 301,
+      "line": 480,
       "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 572,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 574,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 576,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 578,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 593,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 596,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 602,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 605,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 610,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 616,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 623,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 626,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 631,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 644,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 646,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 669,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 681,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 699,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 711,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 765,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 775,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 785,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 1011,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 1022,
+      "value": "connect"
+    },
+    {
+      "file": "ui/components/sidebar.py",
+      "kind": "qt_connection",
+      "line": 1033,
+      "value": "connect"
     },
     {
       "file": "ui/components/virtual_grid.py",
@@ -6943,274 +7249,196 @@
       "value": "pyqtSignal"
     },
     {
-      "file": "ui/dialogs/account_dialog.py",
+      "file": "ui/components/virtual_grid.py",
       "kind": "signal_declaration",
-      "line": 71,
+      "line": 307,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/account_dialog.py",
       "kind": "signal_declaration",
-      "line": 72,
+      "line": 74,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 130,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 161,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 218,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 237,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 256,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 265,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 275,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 289,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 293,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 299,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 323,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 324,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 327,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "manager_call",
-      "line": 345,
-      "value": "request"
-    },
-    {
-      "file": "ui/dialogs/account_dialog.py",
-      "kind": "qt_connection",
-      "line": 382,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
       "kind": "signal_declaration",
-      "line": 11,
+      "line": 75,
       "value": "pyqtSignal"
     },
     {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "qt_connection",
-      "line": 23,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "qt_connection",
-      "line": 41,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "qt_connection",
-      "line": 44,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "qt_connection",
-      "line": 48,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "architecture_symbol",
-      "line": 116,
-      "value": "CloudMetadataSync"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "architecture_symbol",
-      "line": 119,
-      "value": "CloudMetadataSync"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
-      "kind": "qt_connection",
-      "line": 133,
-      "value": "disconnect"
-    },
-    {
-      "file": "ui/dialogs/achievement_profile_dialog.py",
+      "file": "ui/dialogs/account_dialog.py",
       "kind": "qt_connection",
       "line": 137,
       "value": "connect"
     },
     {
-      "file": "ui/dialogs/achievements_dialog.py",
+      "file": "ui/dialogs/account_dialog.py",
       "kind": "qt_connection",
-      "line": 286,
+      "line": 168,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 225,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 244,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 263,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 272,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 282,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 296,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 300,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 306,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 330,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 331,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 334,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/account_dialog.py",
+      "kind": "qt_connection",
+      "line": 359,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 525,
+      "line": 262,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/achievements_dialog.py",
+      "kind": "qt_connection",
+      "line": 542,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 529,
+      "line": 546,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 706,
+      "line": 724,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 784,
+      "line": 802,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 794,
+      "line": 815,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 801,
+      "line": 822,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 851,
+      "line": 872,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "manager_call",
-      "line": 899,
+      "line": 920,
       "value": "invalidate"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "manager_call",
-      "line": 909,
+      "line": 930,
       "value": "invalidate"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 975,
+      "line": 996,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 976,
+      "line": 997,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 978,
+      "line": 999,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/achievements_dialog.py",
       "kind": "qt_connection",
-      "line": 979,
+      "line": 1000,
       "value": "connect"
     },
     {
-      "file": "ui/dialogs/cloud_center_dialog.py",
-      "kind": "signal_declaration",
-      "line": 58,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/cloud_center_dialog.py",
-      "kind": "signal_declaration",
-      "line": 59,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/cloud_center_dialog.py",
-      "kind": "signal_declaration",
-      "line": 60,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/cloud_center_dialog.py",
-      "kind": "signal_declaration",
-      "line": 61,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/cloud_center_dialog.py",
-      "kind": "signal_declaration",
-      "line": 62,
-      "value": "pyqtSignal"
+      "file": "ui/dialogs/achievements_dialog.py",
+      "kind": "qt_connection",
+      "line": 1064,
+      "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
@@ -7226,128 +7454,176 @@
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 65,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 66,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 67,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 68,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 69,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "signal_declaration",
+      "line": 70,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 99,
+      "line": 91,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 148,
+      "line": 92,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 155,
+      "line": 110,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 198,
+      "line": 159,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 202,
+      "line": 166,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 206,
+      "line": 209,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 218,
+      "line": 213,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_center_dialog.py",
       "kind": "qt_connection",
-      "line": 223,
+      "line": 217,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "qt_connection",
+      "line": 229,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/cloud_center_dialog.py",
+      "kind": "qt_connection",
+      "line": 234,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "signal_declaration",
-      "line": 26,
+      "line": 30,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "signal_declaration",
-      "line": 27,
+      "line": 31,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 112,
+      "line": 116,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 117,
+      "line": 121,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 123,
+      "line": 127,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 129,
+      "line": 133,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 134,
+      "line": 138,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 354,
+      "line": 358,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 388,
+      "line": 392,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 404,
+      "line": 408,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 426,
+      "line": 430,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 470,
+      "line": 474,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/cloud_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 650,
+      "line": 653,
       "value": "connect"
     },
     {
@@ -7383,19 +7659,19 @@
     {
       "file": "ui/dialogs/deploy_key_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 157,
+      "line": 159,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/deploy_key_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 160,
+      "line": 162,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/deploy_key_wizard_dialog.py",
       "kind": "qt_connection",
-      "line": 193,
+      "line": 195,
       "value": "connect"
     },
     {
@@ -7413,7 +7689,7 @@
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 106,
+      "line": 58,
       "value": "connect"
     },
     {
@@ -7425,176 +7701,182 @@
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 133,
+      "line": 116,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 137,
+      "line": 138,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 141,
+      "line": 142,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 159,
+      "line": 146,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 163,
+      "line": 164,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 258,
+      "line": 168,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 390,
+      "line": 272,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "qt_connection",
-      "line": 560,
+      "line": 405,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/friends_dialog.py",
+      "kind": "qt_connection",
+      "line": 466,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/friends_dialog.py",
+      "kind": "qt_connection",
+      "line": 619,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/friends_dialog.py",
       "kind": "manager_call",
-      "line": 576,
+      "line": 635,
       "value": "invalidate"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 189,
+      "line": 191,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 205,
+      "line": 207,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 212,
+      "line": 214,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 275,
+      "line": 277,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 318,
+      "line": 320,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 324,
+      "line": 326,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 354,
+      "line": 356,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 361,
+      "line": 363,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 430,
+      "line": 432,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 434,
+      "line": 436,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 560,
+      "line": 570,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 561,
+      "line": 571,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 562,
+      "line": 572,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 564,
+      "line": 574,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 565,
+      "line": 575,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 672,
+      "line": 682,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 673,
+      "line": 683,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 674,
+      "line": 684,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 884,
+      "line": 894,
       "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/game_dialogs.py",
-      "kind": "qt_connection",
-      "line": 966,
-      "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
@@ -7605,278 +7887,338 @@
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1060,
+      "line": 990,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1068,
+      "line": 1010,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1077,
+      "line": 1011,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 1081,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 1089,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 1098,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1145,
+      "line": 1170,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1146,
+      "line": 1171,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1147,
+      "line": 1172,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1148,
+      "line": 1173,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1149,
+      "line": 1174,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1150,
+      "line": 1175,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "signal_declaration",
-      "line": 1151,
+      "line": 1176,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1203,
+      "line": 1228,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1323,
+      "line": 1348,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1329,
+      "line": 1354,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1350,
+      "line": 1375,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1357,
+      "line": 1382,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1364,
+      "line": 1389,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1371,
+      "line": 1396,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1378,
+      "line": 1403,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1385,
+      "line": 1410,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1392,
+      "line": 1417,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1460,
+      "line": 1485,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1464,
+      "line": 1489,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1465,
+      "line": 1490,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1470,
+      "line": 1495,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1471,
+      "line": 1496,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1476,
+      "line": 1501,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1483,
+      "line": 1508,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1493,
+      "line": 1518,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1494,
+      "line": 1519,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1911,
+      "line": 1938,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 1912,
+      "line": 1939,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2071,
+      "line": 2098,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2099,
+      "line": 2126,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2120,
+      "line": 2147,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2167,
+      "line": 2198,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2244,
+      "line": 2219,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2264,
+      "line": 2267,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 2273,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 2287,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 2294,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2279,
+      "line": 2382,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2386,
+      "line": 2402,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2418,
+      "line": 2417,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2420,
+      "line": 2525,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2426,
+      "line": 2557,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2431,
+      "line": 2559,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2484,
+      "line": 2565,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2506,
+      "line": 2570,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_dialogs.py",
       "kind": "qt_connection",
-      "line": 2524,
+      "line": 2635,
       "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 2657,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_dialogs.py",
+      "kind": "qt_connection",
+      "line": 2675,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/game_properties_dialog.py",
+      "kind": "signal_declaration",
+      "line": 63,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/dialogs/game_properties_dialog.py",
+      "kind": "signal_declaration",
+      "line": 64,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
@@ -7886,15 +8228,15 @@
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
-      "kind": "signal_declaration",
-      "line": 66,
-      "value": "pyqtSignal"
+      "kind": "qt_connection",
+      "line": 128,
+      "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
-      "kind": "signal_declaration",
-      "line": 67,
-      "value": "pyqtSignal"
+      "kind": "qt_connection",
+      "line": 129,
+      "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
@@ -7905,133 +8247,127 @@
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 131,
+      "line": 212,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 132,
+      "line": 289,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 214,
+      "line": 342,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 291,
+      "line": 348,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 344,
+      "line": 369,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 350,
+      "line": 375,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 371,
+      "line": 423,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 377,
+      "line": 426,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 422,
+      "line": 474,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 470,
+      "line": 510,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 506,
+      "line": 588,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 584,
+      "line": 593,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 589,
+      "line": 655,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 651,
+      "line": 709,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 705,
+      "line": 715,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 711,
+      "line": 739,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 735,
+      "line": 764,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 760,
+      "line": 803,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 799,
+      "line": 849,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 845,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/game_properties_dialog.py",
-      "kind": "qt_connection",
-      "line": 1101,
+      "line": 1131,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/game_properties_dialog.py",
       "kind": "qt_connection",
-      "line": 1105,
+      "line": 1135,
       "value": "connect"
     },
     {
@@ -8067,55 +8403,67 @@
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 209,
+      "line": 206,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 215,
+      "line": 212,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 223,
+      "line": 220,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 304,
+      "line": 301,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 385,
+      "line": 335,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 392,
+      "line": 336,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 451,
+      "line": 424,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 456,
+      "line": 431,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/media_dialogs.py",
       "kind": "qt_connection",
-      "line": 461,
+      "line": 490,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/media_dialogs.py",
+      "kind": "qt_connection",
+      "line": 495,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/media_dialogs.py",
+      "kind": "qt_connection",
+      "line": 500,
       "value": "connect"
     },
     {
@@ -8133,38 +8481,44 @@
     {
       "file": "ui/dialogs/network_dialog.py",
       "kind": "qt_connection",
-      "line": 59,
+      "line": 61,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/network_dialog.py",
       "kind": "qt_connection",
-      "line": 60,
+      "line": 62,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/plugin_install_dialog.py",
       "kind": "qt_connection",
-      "line": 56,
+      "line": 57,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/plugin_install_dialog.py",
       "kind": "qt_connection",
-      "line": 66,
+      "line": 68,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/plugin_install_dialog.py",
       "kind": "qt_connection",
-      "line": 70,
+      "line": 73,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/plugin_install_dialog.py",
       "kind": "qt_connection",
-      "line": 75,
+      "line": 78,
       "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/profile_avatar_dialog.py",
+      "kind": "signal_declaration",
+      "line": 28,
+      "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
@@ -8174,50 +8528,44 @@
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
-      "kind": "signal_declaration",
-      "line": 30,
-      "value": "pyqtSignal"
-    },
-    {
-      "file": "ui/dialogs/profile_avatar_dialog.py",
       "kind": "qt_connection",
-      "line": 88,
+      "line": 87,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
       "kind": "qt_connection",
-      "line": 102,
+      "line": 101,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
       "kind": "qt_connection",
-      "line": 110,
+      "line": 109,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
       "kind": "qt_connection",
-      "line": 116,
+      "line": 115,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_avatar_dialog.py",
       "kind": "qt_connection",
-      "line": 152,
+      "line": 151,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_username_dialog.py",
       "kind": "qt_connection",
-      "line": 44,
+      "line": 50,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/profile_username_dialog.py",
       "kind": "qt_connection",
-      "line": 45,
+      "line": 51,
       "value": "connect"
     },
     {
@@ -8283,31 +8631,25 @@
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 209,
+      "line": 213,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 210,
+      "line": 214,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 211,
+      "line": 215,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 212,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 261,
+      "line": 216,
       "value": "connect"
     },
     {
@@ -8319,37 +8661,13 @@
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 270,
+      "line": 271,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 298,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 299,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 300,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 301,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 302,
+      "line": 275,
       "value": "connect"
     },
     {
@@ -8361,145 +8679,181 @@
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 356,
-      "value": "disconnect"
-    },
-    {
-      "file": "ui/dialogs/proton_dialogs.py",
-      "kind": "qt_connection",
-      "line": 360,
+      "line": 304,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 381,
+      "line": 305,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 306,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 307,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 308,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 365,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 385,
+      "line": 369,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 390,
+      "value": "disconnect"
+    },
+    {
+      "file": "ui/dialogs/proton_dialogs.py",
+      "kind": "qt_connection",
+      "line": 394,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "signal_declaration",
-      "line": 410,
+      "line": 419,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 443,
+      "line": 452,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 456,
+      "line": 465,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 460,
+      "line": 469,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 507,
+      "line": 516,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 508,
+      "line": 517,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 509,
+      "line": 518,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 510,
+      "line": 519,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 533,
+      "line": 542,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 537,
+      "line": 546,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 554,
+      "line": 563,
       "value": "disconnect"
     },
     {
       "file": "ui/dialogs/proton_dialogs.py",
       "kind": "qt_connection",
-      "line": 558,
+      "line": 567,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_conflict_dialog.py",
       "kind": "qt_connection",
-      "line": 190,
+      "line": 187,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_conflict_dialog.py",
       "kind": "qt_connection",
-      "line": 199,
+      "line": 196,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_conflict_dialog.py",
       "kind": "qt_connection",
-      "line": 205,
+      "line": 202,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_conflict_dialog.py",
       "kind": "qt_connection",
-      "line": 214,
+      "line": 211,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "signal_declaration",
-      "line": 74,
+      "line": 71,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "signal_declaration",
-      "line": 75,
+      "line": 72,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 110,
+      "line": 107,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 111,
+      "line": 108,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/save_manager_dialog.py",
+      "kind": "qt_connection",
+      "line": 187,
       "value": "connect"
     },
     {
@@ -8529,163 +8883,163 @@
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 202,
+      "line": 253,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 256,
+      "line": 274,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 277,
+      "line": 320,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 323,
+      "line": 345,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 348,
+      "line": 385,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 388,
+      "line": 391,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 394,
+      "line": 400,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 403,
+      "line": 436,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 439,
+      "line": 446,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 449,
+      "line": 498,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/save_manager_dialog.py",
       "kind": "qt_connection",
-      "line": 501,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/save_manager_dialog.py",
-      "kind": "qt_connection",
-      "line": 768,
+      "line": 765,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 88,
+      "line": 74,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 89,
+      "line": 75,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 90,
+      "line": 76,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 91,
+      "line": 77,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 92,
+      "line": 78,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 93,
+      "line": 79,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 94,
+      "line": 80,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 95,
+      "line": 81,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 96,
+      "line": 82,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 97,
+      "line": 83,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 98,
+      "line": 84,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 99,
+      "line": 85,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 100,
+      "line": 86,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "signal_declaration",
-      "line": 101,
+      "line": 87,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "qt_connection",
-      "line": 343,
+      "line": 329,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/settings_dialog.py",
+      "kind": "qt_connection",
+      "line": 369,
       "value": "connect"
     },
     {
@@ -8697,7 +9051,7 @@
     {
       "file": "ui/dialogs/settings_dialog.py",
       "kind": "qt_connection",
-      "line": 397,
+      "line": 1388,
       "value": "connect"
     },
     {
@@ -8769,49 +9123,43 @@
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 262,
-      "value": "connect"
-    },
-    {
-      "file": "ui/dialogs/settings_pages/cloud.py",
-      "kind": "qt_connection",
       "line": 263,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 268,
+      "line": 264,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 307,
+      "line": 269,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 312,
+      "line": 308,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 340,
+      "line": 313,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 346,
+      "line": 341,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
-      "line": 358,
+      "line": 347,
       "value": "connect"
     },
     {
@@ -8848,6 +9196,12 @@
       "file": "ui/dialogs/settings_pages/cloud.py",
       "kind": "qt_connection",
       "line": 364,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/settings_pages/cloud.py",
+      "kind": "qt_connection",
+      "line": 365,
       "value": "connect"
     },
     {
@@ -8907,19 +9261,25 @@
     {
       "file": "ui/dialogs/settings_pages/plugins.py",
       "kind": "qt_connection",
-      "line": 241,
+      "line": 224,
+      "value": "connect"
+    },
+    {
+      "file": "ui/dialogs/settings_pages/plugins.py",
+      "kind": "qt_connection",
+      "line": 249,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/security.py",
       "kind": "qt_connection",
-      "line": 116,
+      "line": 120,
       "value": "connect"
     },
     {
       "file": "ui/dialogs/settings_pages/security.py",
       "kind": "qt_connection",
-      "line": 121,
+      "line": 125,
       "value": "connect"
     },
     {
@@ -9019,201 +9379,231 @@
       "value": "connect"
     },
     {
-      "file": "ui/library_card_renderer.py",
+      "file": "ui/gamepad_navigation_controller.py",
+      "kind": "signal_declaration",
+      "line": 56,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/gamepad_navigation_controller.py",
+      "kind": "signal_declaration",
+      "line": 57,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/gamepad_navigation_controller.py",
       "kind": "qt_connection",
-      "line": 65,
+      "line": 75,
+      "value": "connect"
+    },
+    {
+      "file": "ui/gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 80,
+      "value": "connect"
+    },
+    {
+      "file": "ui/gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 83,
+      "value": "connect"
+    },
+    {
+      "file": "ui/gamepad_navigation_controller.py",
+      "kind": "qt_connection",
+      "line": 121,
       "value": "connect"
     },
     {
       "file": "ui/library_card_renderer.py",
       "kind": "qt_connection",
-      "line": 66,
+      "line": 72,
       "value": "connect"
     },
     {
       "file": "ui/library_card_renderer.py",
       "kind": "qt_connection",
-      "line": 67,
+      "line": 73,
       "value": "connect"
     },
     {
       "file": "ui/library_card_renderer.py",
       "kind": "qt_connection",
-      "line": 68,
+      "line": 74,
       "value": "connect"
     },
     {
       "file": "ui/library_card_renderer.py",
       "kind": "qt_connection",
-      "line": 69,
+      "line": 75,
       "value": "connect"
     },
     {
       "file": "ui/library_card_renderer.py",
       "kind": "qt_connection",
-      "line": 70,
+      "line": 76,
+      "value": "connect"
+    },
+    {
+      "file": "ui/library_card_renderer.py",
+      "kind": "qt_connection",
+      "line": 77,
       "value": "connect"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 32,
+      "line": 36,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 33,
+      "line": 37,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "qt_connection",
-      "line": 221,
+      "line": 225,
       "value": "connect"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 390,
+      "line": 382,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 391,
+      "line": 383,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 392,
+      "line": 384,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "signal_declaration",
-      "line": 393,
+      "line": 385,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/library_list.py",
       "kind": "qt_connection",
-      "line": 426,
+      "line": 418,
       "value": "connect"
     },
     {
       "file": "ui/library_list.py",
       "kind": "qt_connection",
-      "line": 427,
+      "line": 419,
       "value": "connect"
     },
     {
       "file": "ui/library_list.py",
       "kind": "qt_connection",
-      "line": 496,
+      "line": 488,
       "value": "connect"
     },
     {
       "file": "ui/library_list.py",
       "kind": "qt_connection",
-      "line": 497,
+      "line": 489,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
-      "kind": "architecture_symbol",
-      "line": 26,
-      "value": "ArtworkClient"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "architecture_symbol",
-      "line": 146,
-      "value": "RequestManager"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "architecture_symbol",
-      "line": 147,
-      "value": "ResourceCache"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "architecture_symbol",
-      "line": 150,
-      "value": "SteamClient"
-    },
-    {
-      "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 201,
+      "line": 178,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 202,
+      "line": 179,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 203,
+      "line": 180,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 204,
+      "line": 181,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 205,
+      "line": 182,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 206,
+      "line": 183,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 207,
+      "line": 184,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 208,
+      "line": 185,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 209,
+      "line": 186,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "signal_declaration",
-      "line": 210,
+      "line": 187,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 405,
+      "line": 384,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 406,
+      "line": 386,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 387,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 441,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 448,
       "value": "connect"
     },
     {
@@ -9225,67 +9615,49 @@
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 467,
+      "line": 461,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 479,
+      "line": 462,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 480,
+      "line": 496,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 481,
+      "line": 548,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 514,
+      "line": 598,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 563,
+      "line": 601,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 606,
+      "line": 604,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
       "line": 607,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 608,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 609,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 610,
       "value": "connect"
     },
     {
@@ -9351,31 +9723,43 @@
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 674,
+      "line": 621,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 703,
+      "line": 622,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 706,
+      "line": 623,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 707,
+      "line": 624,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 708,
+      "line": 625,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 626,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 680,
       "value": "connect"
     },
     {
@@ -9387,103 +9771,91 @@
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 710,
+      "line": 712,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 711,
+      "line": 713,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 787,
+      "line": 714,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 788,
+      "line": 715,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 839,
+      "line": 716,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 882,
+      "line": 717,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 921,
+      "line": 793,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 962,
+      "line": 794,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 970,
+      "line": 845,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 978,
+      "line": 888,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1001,
+      "line": 927,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1040,
+      "line": 968,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1041,
+      "line": 976,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1042,
+      "line": 984,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1043,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1044,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1045,
+      "line": 1007,
       "value": "connect"
     },
     {
@@ -9585,37 +9957,73 @@
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1101,
+      "line": 1062,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1102,
+      "line": 1063,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1103,
+      "line": 1064,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1104,
+      "line": 1065,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1105,
+      "line": 1066,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1144,
+      "line": 1067,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1099,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1113,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1114,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1115,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1116,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1117,
       "value": "connect"
     },
     {
@@ -9627,481 +10035,529 @@
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1218,
+      "line": 1168,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1241,
+      "line": 1220,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1246,
+      "line": 1232,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1247,
+      "line": 1255,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1248,
+      "line": 1260,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1276,
+      "line": 1261,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1294,
+      "line": 1262,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1434,
+      "line": 1274,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1435,
+      "line": 1277,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1436,
+      "line": 1297,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 1561,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1755,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1756,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1757,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1758,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1759,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1760,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1761,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1910,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1911,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1912,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1913,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1914,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1915,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1916,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 1917,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2038,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2039,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2059,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2103,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2124,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2129,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2135,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2141,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2226,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2227,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2316,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2319,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2322,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2541,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 2952,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 3030,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 3109,
+      "line": 1315,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 3777,
+      "line": 1423,
+      "value": "request"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "manager_call",
+      "line": 1463,
+      "value": "request"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1605,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1622,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1623,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1624,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1794,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1988,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1989,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1990,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1991,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1992,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1993,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 1994,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2209,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2210,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2211,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2212,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2213,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2214,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2215,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2216,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2339,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2340,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2360,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2404,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2425,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2430,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2436,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2442,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2526,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2527,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2616,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2619,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2622,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 2837,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 3274,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 3352,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 3431,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 3958,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "qt_connection",
+      "line": 3962,
+      "value": "connect"
+    },
+    {
+      "file": "ui/main_window.py",
+      "kind": "manager_call",
+      "line": 4241,
       "value": "request_many_cached"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3809,
+      "line": 4269,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3810,
+      "line": 4275,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3811,
+      "line": 4279,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3812,
+      "line": 4283,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3817,
+      "line": 4288,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3856,
+      "line": 4327,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3857,
+      "line": 4333,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 3858,
+      "line": 4337,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 4240,
+      "line": 4901,
       "value": "invalidate"
     },
     {
       "file": "ui/main_window.py",
       "kind": "architecture_symbol",
-      "line": 4320,
+      "line": 5021,
       "value": "ArtworkClient"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 4545,
+      "line": 5246,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 4765,
+      "line": 5525,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 4909,
+      "line": 5531,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 4910,
+      "line": 5555,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 4957,
+      "line": 5826,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5269,
+      "line": 5829,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5272,
+      "line": 5834,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5277,
+      "line": 5837,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5280,
+      "line": 5838,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5281,
+      "line": 5841,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5284,
+      "line": 5842,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 5285,
-      "value": "connect"
-    },
-    {
-      "file": "ui/main_window.py",
-      "kind": "qt_connection",
-      "line": 5957,
+      "line": 6533,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 5999,
+      "line": 6576,
       "value": "cancel"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 6029,
+      "line": 6607,
       "value": "cancel"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 6038,
+      "line": 6616,
       "value": "request"
     },
     {
       "file": "ui/main_window.py",
       "kind": "manager_call",
-      "line": 6047,
+      "line": 6625,
       "value": "request"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 6170,
+      "line": 6749,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 6366,
+      "line": 7006,
       "value": "connect"
     },
     {
       "file": "ui/main_window.py",
       "kind": "qt_connection",
-      "line": 6373,
+      "line": 7013,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 30,
+      "line": 31,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 33,
+      "line": 34,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 36,
+      "line": 37,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 40,
+      "line": 41,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 128,
+      "line": 129,
       "value": "connect"
     },
     {
       "file": "ui/maintenance_dialogs.py",
       "kind": "qt_connection",
-      "line": 139,
+      "line": 140,
       "value": "connect"
     },
     {
@@ -10131,7 +10587,7 @@
     {
       "file": "ui/managed_task_controller.py",
       "kind": "manager_call",
-      "line": 108,
+      "line": 119,
       "value": "cancel"
     },
     {
@@ -10167,31 +10623,55 @@
     {
       "file": "ui/network_monitor_controller.py",
       "kind": "signal_declaration",
-      "line": 21,
+      "line": 28,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/network_monitor_controller.py",
       "kind": "signal_declaration",
-      "line": 22,
+      "line": 29,
+      "value": "pyqtSignal"
+    },
+    {
+      "file": "ui/network_monitor_controller.py",
+      "kind": "signal_declaration",
+      "line": 30,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/network_monitor_controller.py",
       "kind": "qt_connection",
-      "line": 47,
+      "line": 67,
       "value": "connect"
     },
     {
       "file": "ui/network_monitor_controller.py",
       "kind": "qt_connection",
-      "line": 48,
+      "line": 73,
+      "value": "connect"
+    },
+    {
+      "file": "ui/network_monitor_controller.py",
+      "kind": "qt_connection",
+      "line": 74,
+      "value": "connect"
+    },
+    {
+      "file": "ui/network_monitor_controller.py",
+      "kind": "qt_connection",
+      "line": 75,
       "value": "connect"
     },
     {
       "file": "ui/network_monitor_controller.py",
       "kind": "manager_call",
-      "line": 78,
+      "line": 148,
+      "value": "cancel"
+    },
+    {
+      "file": "ui/network_monitor_controller.py",
+      "kind": "manager_call",
+      "line": 162,
       "value": "request"
     },
     {
@@ -10227,31 +10707,31 @@
     {
       "file": "ui/prelaunch_controller.py",
       "kind": "manager_call",
-      "line": 144,
+      "line": 156,
       "value": "cancel"
     },
     {
       "file": "ui/prelaunch_controller.py",
       "kind": "manager_call",
-      "line": 161,
+      "line": 173,
       "value": "cancel"
     },
     {
       "file": "ui/prelaunch_controller.py",
       "kind": "qt_connection",
-      "line": 189,
+      "line": 201,
       "value": "connect"
     },
     {
       "file": "ui/prelaunch_controller.py",
       "kind": "manager_call",
-      "line": 190,
+      "line": 202,
       "value": "cancel"
     },
     {
       "file": "ui/prelaunch_controller.py",
       "kind": "qt_connection",
-      "line": 197,
+      "line": 209,
       "value": "connect"
     },
     {
@@ -10287,19 +10767,25 @@
     {
       "file": "ui/profile_controller.py",
       "kind": "manager_call",
-      "line": 101,
+      "line": 106,
       "value": "request_cached"
     },
     {
       "file": "ui/profile_controller.py",
       "kind": "manager_call",
-      "line": 104,
+      "line": 109,
       "value": "request"
     },
     {
       "file": "ui/profile_controller.py",
       "kind": "manager_call",
-      "line": 185,
+      "line": 147,
+      "value": "cancel"
+    },
+    {
+      "file": "ui/profile_controller.py",
+      "kind": "manager_call",
+      "line": 194,
       "value": "cancel"
     },
     {
@@ -10311,73 +10797,73 @@
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 19,
+      "line": 23,
       "value": "RequestManager"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 19,
+      "line": 23,
       "value": "ResourceCache"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 59,
+      "line": 63,
       "value": "RequestManager"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "signal_declaration",
-      "line": 66,
+      "line": 70,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "signal_declaration",
-      "line": 67,
+      "line": 71,
       "value": "pyqtSignal"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 71,
+      "line": 75,
       "value": "RequestManager"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "qt_connection",
-      "line": 86,
+      "line": 90,
       "value": "connect"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "manager_call",
-      "line": 90,
+      "line": 94,
       "value": "subscribe"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "manager_call",
-      "line": 145,
+      "line": 158,
       "value": "cancel"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 158,
+      "line": 172,
       "value": "RequestManager"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "qt_connection",
-      "line": 176,
+      "line": 213,
       "value": "connect"
     },
     {
       "file": "ui/resource_binding.py",
       "kind": "architecture_symbol",
-      "line": 181,
+      "line": 218,
       "value": "RequestManager"
     },
     {
@@ -10395,13 +10881,13 @@
     {
       "file": "ui/session_feature_controller.py",
       "kind": "manager_call",
-      "line": 98,
+      "line": 99,
       "value": "request"
     },
     {
       "file": "ui/shutdown_controller.py",
       "kind": "manager_call",
-      "line": 32,
+      "line": 33,
       "value": "request"
     },
     {
@@ -10605,9 +11091,9 @@
     {
       "file": "ui/threads.py",
       "kind": "manager_call",
-      "line": 837,
+      "line": 842,
       "value": "cancel"
     }
   ],
-  "generated_at": "2026-10-04T11:20:02+00:00"
+  "generated_at": "2026-12-09T19:49:08+00:00"
 }

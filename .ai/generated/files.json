@@ -19,7 +19,7 @@
       "suffix": ".md"
     },
     {
-      "bytes": 21420,
+      "bytes": 21229,
       "lines": 126,
       "path": ".ai/MODULES.md",
       "suffix": ".md"
@@ -397,7 +397,7 @@
       "suffix": ".md"
     },
     {
-      "bytes": 702,
+      "bytes": 654,
       "lines": 6,
       "path": ".ai/references/core/auth-and-security.md",
       "suffix": ".md"
@@ -553,7 +553,7 @@
       "suffix": ".md"
     },
     {
-      "bytes": 773,
+      "bytes": 692,
       "lines": 6,
       "path": ".ai/references/ui/library-components.md",
       "suffix": ".md"
@@ -691,8 +691,8 @@
       "suffix": ".md"
     },
     {
-      "bytes": 12735,
-      "lines": 166,
+      "bytes": 19239,
+      "lines": 214,
       "path": "CHANGELOG.md",
       "suffix": ".md"
     },
@@ -709,7 +709,7 @@
       "suffix": ".md"
     },
     {
-      "bytes": 9477,
+      "bytes": 9446,
       "lines": 175,
       "path": "README.md",
       "suffix": ".md"
@@ -733,8 +733,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 5937,
-      "lines": 176,
+      "bytes": 8405,
+      "lines": 225,
       "path": "ci/performance_baseline.py",
       "suffix": ".py"
     },
@@ -769,8 +769,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 2287,
-      "lines": 59,
+      "bytes": 2333,
+      "lines": 60,
       "path": "core/achievement_coordinator.py",
       "suffix": ".py"
     },
@@ -793,8 +793,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 13265,
-      "lines": 276,
+      "bytes": 13235,
+      "lines": 275,
       "path": "core/achievement_providers.py",
       "suffix": ".py"
     },
@@ -805,8 +805,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 36486,
-      "lines": 851,
+      "bytes": 40742,
+      "lines": 929,
       "path": "core/achievement_schema.py",
       "suffix": ".py"
     },
@@ -817,20 +817,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 29965,
-      "lines": 662,
+      "bytes": 30425,
+      "lines": 679,
       "path": "core/achievement_watcher.py",
       "suffix": ".py"
     },
     {
-      "bytes": 10900,
-      "lines": 275,
+      "bytes": 12824,
+      "lines": 313,
       "path": "core/archive_extractor.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2966,
-      "lines": 80,
+      "bytes": 3180,
+      "lines": 86,
       "path": "core/archive_installer.py",
       "suffix": ".py"
     },
@@ -841,8 +841,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 13013,
-      "lines": 336,
+      "bytes": 13173,
+      "lines": 340,
       "path": "core/artwork_resource_service.py",
       "suffix": ".py"
     },
@@ -853,27 +853,21 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6579,
-      "lines": 175,
+      "bytes": 6382,
+      "lines": 169,
       "path": "core/bootstrap.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3211,
-      "lines": 79,
+      "bytes": 3269,
+      "lines": 80,
       "path": "core/cache_policy.py",
       "suffix": ".py"
     },
     {
-      "bytes": 14849,
-      "lines": 352,
+      "bytes": 15693,
+      "lines": 363,
       "path": "core/central_auth.py",
-      "suffix": ".py"
-    },
-    {
-      "bytes": 456,
-      "lines": 23,
-      "path": "core/clerk_auth.py",
       "suffix": ".py"
     },
     {
@@ -883,26 +877,26 @@
       "suffix": ".py"
     },
     {
-      "bytes": 19866,
-      "lines": 537,
+      "bytes": 21093,
+      "lines": 570,
       "path": "core/cloud_account_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 35949,
-      "lines": 878,
+      "bytes": 37752,
+      "lines": 913,
       "path": "core/cloud_backend.py",
       "suffix": ".py"
     },
     {
-      "bytes": 27527,
-      "lines": 697,
+      "bytes": 27943,
+      "lines": 705,
       "path": "core/cloud_center_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 63857,
-      "lines": 1373,
+      "bytes": 64103,
+      "lines": 1375,
       "path": "core/cloud_cli_wizard.py",
       "suffix": ".py"
     },
@@ -919,8 +913,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7761,
-      "lines": 185,
+      "bytes": 8120,
+      "lines": 189,
       "path": "core/cloud_detector.py",
       "suffix": ".py"
     },
@@ -931,14 +925,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 12147,
-      "lines": 324,
+      "bytes": 12612,
+      "lines": 339,
       "path": "core/cloud_metadata_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 40725,
-      "lines": 827,
+      "bytes": 41648,
+      "lines": 839,
       "path": "core/cloud_metadata_sync.py",
       "suffix": ".py"
     },
@@ -955,38 +949,38 @@
       "suffix": ".py"
     },
     {
-      "bytes": 35410,
-      "lines": 900,
+      "bytes": 35756,
+      "lines": 902,
       "path": "core/cloud_operation_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 14411,
-      "lines": 349,
+      "bytes": 14713,
+      "lines": 354,
       "path": "core/cloud_operations.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8065,
-      "lines": 217,
+      "bytes": 8691,
+      "lines": 228,
       "path": "core/cloud_repository.py",
       "suffix": ".py"
     },
     {
-      "bytes": 60273,
-      "lines": 1291,
+      "bytes": 62299,
+      "lines": 1330,
       "path": "core/cloud_save_sync.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5634,
-      "lines": 163,
+      "bytes": 5865,
+      "lines": 167,
       "path": "core/cloud_status_polling_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 33871,
-      "lines": 864,
+      "bytes": 34547,
+      "lines": 868,
       "path": "core/cloud_status_service.py",
       "suffix": ".py"
     },
@@ -997,8 +991,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6126,
-      "lines": 167,
+      "bytes": 7456,
+      "lines": 200,
       "path": "core/cloud_sync_queue.py",
       "suffix": ".py"
     },
@@ -1021,38 +1015,44 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7596,
-      "lines": 197,
+      "bytes": 7691,
+      "lines": 203,
       "path": "core/desktop_integration.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4554,
-      "lines": 143,
+      "bytes": 4832,
+      "lines": 149,
       "path": "core/discord_rpc.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7787,
-      "lines": 229,
+      "bytes": 7929,
+      "lines": 233,
       "path": "core/disk_utils.py",
       "suffix": ".py"
     },
     {
-      "bytes": 19572,
-      "lines": 410,
+      "bytes": 20281,
+      "lines": 421,
       "path": "core/firejail_runner.py",
       "suffix": ".py"
     },
     {
-      "bytes": 22131,
-      "lines": 460,
+      "bytes": 22018,
+      "lines": 456,
       "path": "core/game_archive_updater.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8541,
-      "lines": 198,
+      "bytes": 3477,
+      "lines": 104,
+      "path": "core/game_controller_monitor.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 8868,
+      "lines": 203,
       "path": "core/game_lifecycle_service.py",
       "suffix": ".py"
     },
@@ -1063,8 +1063,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6847,
-      "lines": 178,
+      "bytes": 7350,
+      "lines": 192,
       "path": "core/game_session.py",
       "suffix": ".py"
     },
@@ -1075,20 +1075,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 10351,
-      "lines": 275,
+      "bytes": 11990,
+      "lines": 299,
       "path": "core/global_hotkeys.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2546,
-      "lines": 81,
+      "bytes": 2536,
+      "lines": 80,
       "path": "core/host_process.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8621,
-      "lines": 202,
+      "bytes": 9323,
+      "lines": 214,
       "path": "core/icon_extractor.py",
       "suffix": ".py"
     },
@@ -1111,7 +1111,7 @@
       "suffix": ".py"
     },
     {
-      "bytes": 3742,
+      "bytes": 3730,
       "lines": 112,
       "path": "core/launch_session_coordinator.py",
       "suffix": ".py"
@@ -1141,8 +1141,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 14468,
-      "lines": 367,
+      "bytes": 14628,
+      "lines": 380,
       "path": "core/library_service.py",
       "suffix": ".py"
     },
@@ -1153,8 +1153,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 3351,
-      "lines": 104,
+      "bytes": 3763,
+      "lines": 112,
       "path": "core/library_steam_metadata_coordinator.py",
       "suffix": ".py"
     },
@@ -1165,50 +1165,50 @@
       "suffix": ".py"
     },
     {
-      "bytes": 33153,
-      "lines": 623,
+      "bytes": 32759,
+      "lines": 612,
       "path": "core/local_database/achievements.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8493,
-      "lines": 202,
+      "bytes": 8875,
+      "lines": 208,
       "path": "core/local_database/connection.py",
       "suffix": ".py"
     },
     {
-      "bytes": 21340,
-      "lines": 461,
+      "bytes": 22599,
+      "lines": 490,
       "path": "core/local_database/games.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7967,
-      "lines": 159,
+      "bytes": 7904,
+      "lines": 160,
       "path": "core/local_database/playtime.py",
       "suffix": ".py"
     },
     {
-      "bytes": 6842,
-      "lines": 140,
+      "bytes": 6384,
+      "lines": 130,
       "path": "core/local_database/profiles.py",
       "suffix": ".py"
     },
     {
-      "bytes": 19822,
-      "lines": 360,
+      "bytes": 21141,
+      "lines": 385,
       "path": "core/local_database/reconciliation.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2561,
-      "lines": 76,
+      "bytes": 2235,
+      "lines": 72,
       "path": "core/local_database/records.py",
       "suffix": ".py"
     },
     {
-      "bytes": 14281,
-      "lines": 260,
+      "bytes": 13969,
+      "lines": 249,
       "path": "core/local_database/schema.py",
       "suffix": ".py"
     },
@@ -1219,26 +1219,26 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6361,
+      "bytes": 6364,
       "lines": 163,
       "path": "core/logger.py",
       "suffix": ".py"
     },
     {
-      "bytes": 31806,
-      "lines": 747,
+      "bytes": 32695,
+      "lines": 765,
       "path": "core/ludusavi_detector.py",
       "suffix": ".py"
     },
     {
-      "bytes": 6977,
-      "lines": 195,
+      "bytes": 7499,
+      "lines": 202,
       "path": "core/ludusavi_installer.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2962,
-      "lines": 78,
+      "bytes": 3666,
+      "lines": 96,
       "path": "core/network_policy.py",
       "suffix": ".py"
     },
@@ -1261,20 +1261,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 4149,
-      "lines": 115,
+      "bytes": 4705,
+      "lines": 128,
       "path": "core/performance_gates.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3736,
-      "lines": 103,
+      "bytes": 4737,
+      "lines": 126,
       "path": "core/performance_metrics.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5206,
-      "lines": 128,
+      "bytes": 5186,
+      "lines": 126,
       "path": "core/playtime_tracker.py",
       "suffix": ".py"
     },
@@ -1285,20 +1285,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 18460,
-      "lines": 452,
+      "bytes": 20335,
+      "lines": 489,
       "path": "core/plugins/gpu_screen_recorder.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5976,
-      "lines": 147,
+      "bytes": 6454,
+      "lines": 154,
       "path": "core/prefix_manager.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8454,
-      "lines": 225,
+      "bytes": 9054,
+      "lines": 226,
       "path": "core/prefix_sanitizer.py",
       "suffix": ".py"
     },
@@ -1309,56 +1309,56 @@
       "suffix": ".py"
     },
     {
-      "bytes": 8826,
-      "lines": 243,
+      "bytes": 9002,
+      "lines": 247,
       "path": "core/profile_avatar_catalog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 33373,
-      "lines": 768,
+      "bytes": 34110,
+      "lines": 782,
       "path": "core/profile_models.py",
       "suffix": ".py"
     },
     {
-      "bytes": 14763,
-      "lines": 363,
+      "bytes": 16294,
+      "lines": 393,
       "path": "core/profile_resource_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 20152,
-      "lines": 471,
+      "bytes": 24244,
+      "lines": 561,
       "path": "core/profile_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 17180,
-      "lines": 400,
+      "bytes": 18079,
+      "lines": 414,
       "path": "core/proton_manager.py",
       "suffix": ".py"
     },
     {
-      "bytes": 14435,
-      "lines": 387,
+      "bytes": 15825,
+      "lines": 430,
       "path": "core/request_contracts.py",
       "suffix": ".py"
     },
     {
-      "bytes": 48585,
-      "lines": 1213,
+      "bytes": 56561,
+      "lines": 1373,
       "path": "core/request_manager.py",
       "suffix": ".py"
     },
     {
-      "bytes": 10938,
-      "lines": 284,
+      "bytes": 11064,
+      "lines": 287,
       "path": "core/resource_cache.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4182,
-      "lines": 127,
+      "bytes": 4907,
+      "lines": 150,
       "path": "core/runtime_diagnostics.py",
       "suffix": ".py"
     },
@@ -1369,8 +1369,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 17062,
-      "lines": 434,
+      "bytes": 20342,
+      "lines": 521,
       "path": "core/safe_thread.py",
       "suffix": ".py"
     },
@@ -1387,19 +1387,19 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7811,
-      "lines": 219,
+      "bytes": 8089,
+      "lines": 226,
       "path": "core/save_models.py",
       "suffix": ".py"
     },
     {
-      "bytes": 16064,
-      "lines": 431,
+      "bytes": 15769,
+      "lines": 423,
       "path": "core/save_restore_service.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3242,
+      "bytes": 3225,
       "lines": 102,
       "path": "core/save_state.py",
       "suffix": ".py"
@@ -1411,20 +1411,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 5311,
-      "lines": 129,
+      "bytes": 10808,
+      "lines": 259,
       "path": "core/screenshot_capture.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8558,
-      "lines": 266,
+      "bytes": 9391,
+      "lines": 276,
       "path": "core/secret_store.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7172,
-      "lines": 202,
+      "bytes": 7255,
+      "lines": 201,
       "path": "core/security_diagnostics.py",
       "suffix": ".py"
     },
@@ -1435,14 +1435,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 10768,
-      "lines": 239,
+      "bytes": 15000,
+      "lines": 345,
       "path": "core/steam_build_tracker.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4893,
-      "lines": 118,
+      "bytes": 8075,
+      "lines": 188,
       "path": "core/steam_client.py",
       "suffix": ".py"
     },
@@ -1453,8 +1453,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7222,
-      "lines": 213,
+      "bytes": 8420,
+      "lines": 250,
       "path": "core/steam_resource_service.py",
       "suffix": ".py"
     },
@@ -1465,50 +1465,50 @@
       "suffix": ".py"
     },
     {
-      "bytes": 30175,
-      "lines": 657,
+      "bytes": 31668,
+      "lines": 661,
       "path": "core/steamgriddb_client.py",
       "suffix": ".py"
     },
     {
-      "bytes": 17592,
-      "lines": 428,
+      "bytes": 18078,
+      "lines": 432,
       "path": "core/system_inspector.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2268,
+      "bytes": 2339,
       "lines": 69,
       "path": "core/telemetry.py",
       "suffix": ".py"
     },
     {
-      "bytes": 10812,
-      "lines": 316,
+      "bytes": 11407,
+      "lines": 323,
       "path": "core/updater.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2965,
-      "lines": 88,
+      "bytes": 2950,
+      "lines": 87,
       "path": "core/version.py",
       "suffix": ".py"
     },
     {
-      "bytes": 31575,
-      "lines": 663,
+      "bytes": 33357,
+      "lines": 700,
       "path": "core/zip_backup.py",
       "suffix": ".py"
     },
     {
-      "bytes": 19149,
-      "lines": 365,
+      "bytes": 19404,
+      "lines": 371,
       "path": "database.py",
       "suffix": ".py"
     },
     {
-      "bytes": 6516,
-      "lines": 124,
+      "bytes": 7163,
+      "lines": 135,
       "path": "docs/request_manager.md",
       "suffix": ".md"
     },
@@ -1531,8 +1531,8 @@
       "suffix": ".sh"
     },
     {
-      "bytes": 481,
-      "lines": 22,
+      "bytes": 431,
+      "lines": 21,
       "path": "main.py",
       "suffix": ".py"
     },
@@ -1555,16 +1555,52 @@
       "suffix": ".desktop"
     },
     {
-      "bytes": 512,
+      "bytes": 25,
+      "lines": 3,
+      "path": "prefix/drive_c/users/steamuser/AppData/Local/Bellwright/Saved/Config/modloadorder.json",
+      "suffix": ".json"
+    },
+    {
+      "bytes": 550,
       "lines": 1,
-      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Dub Together/letzter_schritt.txt",
+      "path": "prefix/drive_c/users/steamuser/AppData/LocalLow/MoreButterGames/ShipCrafter/Unity/ShaderVariantAnalytics/ShaderRuntimeInfoEvent.json",
+      "suffix": ".json"
+    },
+    {
+      "bytes": 43,
+      "lines": 2,
+      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Anymaker/log.txt",
       "suffix": ".txt"
     },
     {
-      "bytes": 7606,
-      "lines": 53,
-      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Dub Together/mikro_log.txt",
+      "bytes": 4,
+      "lines": 1,
+      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings/account_name.txt",
       "suffix": ".txt"
+    },
+    {
+      "bytes": 7,
+      "lines": 1,
+      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings/language.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 5,
+      "lines": 1,
+      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings/listen_port.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 17,
+      "lines": 1,
+      "path": "prefix/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings/user_steam_id.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 2999,
+      "lines": 114,
+      "path": "prefix/drive_c/users/steamuser/Documents/My Games/Sprocket/Settings.json",
+      "suffix": ".json"
     },
     {
       "bytes": 152,
@@ -1579,8 +1615,8 @@
       "suffix": ".sh"
     },
     {
-      "bytes": 7226,
-      "lines": 143,
+      "bytes": 7573,
+      "lines": 149,
       "path": "services/profile_cloud/README.md",
       "suffix": ".md"
     },
@@ -1621,32 +1657,38 @@
       "suffix": ".ts"
     },
     {
-      "bytes": 12639,
-      "lines": 317,
+      "bytes": 14171,
+      "lines": 347,
       "path": "services/profile_cloud/convex/avatar_catalog.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 27741,
-      "lines": 736,
+      "bytes": 384,
+      "lines": 21,
+      "path": "services/profile_cloud/convex/crons.ts",
+      "suffix": ".ts"
+    },
+    {
+      "bytes": 30791,
+      "lines": 790,
       "path": "services/profile_cloud/convex/http.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 2072,
+      "bytes": 2082,
       "lines": 46,
       "path": "services/profile_cloud/convex/identifier_migration.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 21025,
-      "lines": 549,
+      "bytes": 21670,
+      "lines": 560,
       "path": "services/profile_cloud/convex/lib/api.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 38461,
-      "lines": 778,
+      "bytes": 45255,
+      "lines": 910,
       "path": "services/profile_cloud/convex/profiles.ts",
       "suffix": ".ts"
     },
@@ -1657,14 +1699,14 @@
       "suffix": ".ts"
     },
     {
-      "bytes": 3825,
-      "lines": 103,
+      "bytes": 4458,
+      "lines": 118,
       "path": "services/profile_cloud/convex/schema.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 1045,
-      "lines": 37,
+      "bytes": 1997,
+      "lines": 60,
       "path": "services/profile_cloud/convex/telemetry.ts",
       "suffix": ".ts"
     },
@@ -1735,19 +1777,19 @@
       "suffix": ".json"
     },
     {
-      "bytes": 8131,
-      "lines": 201,
+      "bytes": 9952,
+      "lines": 242,
       "path": "services/profile_gateway/src/index.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 4263,
+      "bytes": 4313,
       "lines": 96,
       "path": "services/profile_gateway/test/index.test.ts",
       "suffix": ".ts"
     },
     {
-      "bytes": 4282,
+      "bytes": 4332,
       "lines": 105,
       "path": "services/profile_gateway/test/vercel.test.ts",
       "suffix": ".ts"
@@ -1819,8 +1861,56 @@
       "suffix": ".py"
     },
     {
-      "bytes": 130046,
-      "lines": 2573,
+      "bytes": 48934,
+      "lines": 326,
+      "path": "steamcmd/2026-04-20-LICENSE.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 676,
+      "lines": 13,
+      "path": "steamcmd/LICENSES/0BSD.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 1097,
+      "lines": 19,
+      "path": "steamcmd/LICENSES/MIT.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 569,
+      "lines": 31,
+      "path": "steamcmd/REUSE.toml",
+      "suffix": ".toml"
+    },
+    {
+      "bytes": 1166,
+      "lines": 46,
+      "path": "steamcmd/pkg/steamcmd/usr/lib/steamcmd/steamcmd.sh",
+      "suffix": ".sh"
+    },
+    {
+      "bytes": 48934,
+      "lines": 326,
+      "path": "steamcmd/pkg/steamcmd/usr/share/licenses/steamcmd/2026-04-20-LICENSE.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 48934,
+      "lines": 326,
+      "path": "steamcmd/src/2026-04-20-LICENSE.txt",
+      "suffix": ".txt"
+    },
+    {
+      "bytes": 1166,
+      "lines": 46,
+      "path": "steamcmd/src/steamcmd.sh",
+      "suffix": ".sh"
+    },
+    {
+      "bytes": 129709,
+      "lines": 2569,
       "path": "test.py",
       "suffix": ".py"
     },
@@ -1855,8 +1945,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 1789,
-      "lines": 53,
+      "bytes": 1901,
+      "lines": 55,
+      "path": "tests/test_achievement_rendering_regressions.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 5442,
+      "lines": 119,
       "path": "tests/test_achievement_schema_cache.py",
       "suffix": ".py"
     },
@@ -1891,8 +1987,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 9032,
-      "lines": 194,
+      "bytes": 9368,
+      "lines": 200,
       "path": "tests/test_application_architecture.py",
       "suffix": ".py"
     },
@@ -1915,6 +2011,12 @@
       "suffix": ".py"
     },
     {
+      "bytes": 10931,
+      "lines": 256,
+      "path": "tests/test_audit_regressions.py",
+      "suffix": ".py"
+    },
+    {
       "bytes": 1558,
       "lines": 33,
       "path": "tests/test_cache_policy.py",
@@ -1927,8 +2029,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 8287,
-      "lines": 220,
+      "bytes": 8351,
+      "lines": 222,
       "path": "tests/test_cloud_backend_health.py",
       "suffix": ".py"
     },
@@ -1987,8 +2089,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 11936,
-      "lines": 332,
+      "bytes": 16909,
+      "lines": 445,
       "path": "tests/test_cloud_ui.py",
       "suffix": ".py"
     },
@@ -2023,7 +2125,7 @@
       "suffix": ".py"
     },
     {
-      "bytes": 10517,
+      "bytes": 10535,
       "lines": 207,
       "path": "tests/test_feature_ownership.py",
       "suffix": ".py"
@@ -2035,14 +2137,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 8713,
+      "bytes": 8714,
       "lines": 194,
       "path": "tests/test_game_archive_updater.py",
       "suffix": ".py"
     },
     {
-      "bytes": 10379,
-      "lines": 251,
+      "bytes": 2322,
+      "lines": 83,
+      "path": "tests/test_game_controller_monitor.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 12676,
+      "lines": 301,
       "path": "tests/test_game_name_resolution.py",
       "suffix": ".py"
     },
@@ -2059,14 +2167,20 @@
       "suffix": ".py"
     },
     {
+      "bytes": 3581,
+      "lines": 116,
+      "path": "tests/test_gamepad_navigation_controller.py",
+      "suffix": ".py"
+    },
+    {
       "bytes": 1446,
       "lines": 55,
       "path": "tests/test_global_hotkeys.py",
       "suffix": ".py"
     },
     {
-      "bytes": 1185,
-      "lines": 33,
+      "bytes": 1956,
+      "lines": 50,
       "path": "tests/test_icon_rendering.py",
       "suffix": ".py"
     },
@@ -2095,20 +2209,26 @@
       "suffix": ".py"
     },
     {
+      "bytes": 3389,
+      "lines": 75,
+      "path": "tests/test_library_icon_requests.py",
+      "suffix": ".py"
+    },
+    {
       "bytes": 3342,
       "lines": 83,
       "path": "tests/test_library_metadata_state.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5697,
-      "lines": 116,
+      "bytes": 7909,
+      "lines": 159,
       "path": "tests/test_library_presentation_architecture.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5592,
-      "lines": 125,
+      "bytes": 8304,
+      "lines": 189,
       "path": "tests/test_library_service.py",
       "suffix": ".py"
     },
@@ -2125,8 +2245,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 4394,
-      "lines": 127,
+      "bytes": 1147,
+      "lines": 36,
+      "path": "tests/test_network_dialog.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 4534,
+      "lines": 129,
       "path": "tests/test_network_monitor_controller.py",
       "suffix": ".py"
     },
@@ -2137,20 +2263,26 @@
       "suffix": ".py"
     },
     {
-      "bytes": 9678,
-      "lines": 262,
+      "bytes": 4092,
+      "lines": 105,
+      "path": "tests/test_notification_layout.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 14618,
+      "lines": 383,
       "path": "tests/test_offline_update_status.py",
       "suffix": ".py"
     },
     {
-      "bytes": 911,
-      "lines": 23,
+      "bytes": 1293,
+      "lines": 31,
       "path": "tests/test_performance_baseline.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2478,
-      "lines": 63,
+      "bytes": 2825,
+      "lines": 68,
       "path": "tests/test_performance_gates.py",
       "suffix": ".py"
     },
@@ -2161,8 +2293,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 3427,
-      "lines": 93,
+      "bytes": 4541,
+      "lines": 123,
       "path": "tests/test_phase8_reliability.py",
       "suffix": ".py"
     },
@@ -2179,7 +2311,7 @@
       "suffix": ".py"
     },
     {
-      "bytes": 14747,
+      "bytes": 14738,
       "lines": 392,
       "path": "tests/test_prelaunch_controller.py",
       "suffix": ".py"
@@ -2191,14 +2323,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 78448,
-      "lines": 1665,
+      "bytes": 85405,
+      "lines": 1818,
       "path": "tests/test_profile.py",
       "suffix": ".py"
     },
     {
-      "bytes": 9310,
-      "lines": 225,
+      "bytes": 9439,
+      "lines": 227,
       "path": "tests/test_profile_resource_service.py",
       "suffix": ".py"
     },
@@ -2215,8 +2347,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 28805,
-      "lines": 708,
+      "bytes": 32795,
+      "lines": 806,
       "path": "tests/test_request_manager.py",
       "suffix": ".py"
     },
@@ -2239,8 +2371,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 2231,
-      "lines": 59,
+      "bytes": 2836,
+      "lines": 69,
       "path": "tests/test_runtime_diagnostics.py",
       "suffix": ".py"
     },
@@ -2287,14 +2419,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 1385,
-      "lines": 37,
+      "bytes": 2357,
+      "lines": 67,
       "path": "tests/test_steam_ids.py",
       "suffix": ".py"
     },
     {
-      "bytes": 26978,
-      "lines": 624,
+      "bytes": 6986,
+      "lines": 175,
+      "path": "tests/test_steam_news_and_build.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 31524,
+      "lines": 721,
       "path": "tests/test_ui_consistency.py",
       "suffix": ".py"
     },
@@ -2305,14 +2443,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 21991,
-      "lines": 535,
+      "bytes": 23328,
+      "lines": 566,
       "path": "ui/achievement_sync_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7436,
-      "lines": 203,
+      "bytes": 7598,
+      "lines": 207,
       "path": "ui/app_update_controller.py",
       "suffix": ".py"
     },
@@ -2323,14 +2461,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7682,
-      "lines": 148,
+      "bytes": 8229,
+      "lines": 162,
       "path": "ui/application_runtime.py",
       "suffix": ".py"
     },
     {
-      "bytes": 9482,
-      "lines": 268,
+      "bytes": 9515,
+      "lines": 267,
       "path": "ui/artwork_controller.py",
       "suffix": ".py"
     },
@@ -2341,7 +2479,7 @@
       "suffix": ".py"
     },
     {
-      "bytes": 14922,
+      "bytes": 14900,
       "lines": 370,
       "path": "ui/cloud_workflow_controller.py",
       "suffix": ".py"
@@ -2353,20 +2491,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7234,
-      "lines": 189,
+      "bytes": 12932,
+      "lines": 333,
       "path": "ui/components/achievement_toast.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7961,
-      "lines": 191,
+      "bytes": 8162,
+      "lines": 195,
       "path": "ui/components/activity_drawer.py",
       "suffix": ".py"
     },
     {
-      "bytes": 26965,
-      "lines": 635,
+      "bytes": 27308,
+      "lines": 641,
       "path": "ui/components/banner_card.py",
       "suffix": ".py"
     },
@@ -2377,14 +2515,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 12199,
+      "bytes": 12212,
       "lines": 317,
       "path": "ui/components/cloud_ui.py",
       "suffix": ".py"
     },
     {
-      "bytes": 119018,
-      "lines": 2746,
+      "bytes": 121000,
+      "lines": 2789,
       "path": "ui/components/compact_game_page.py",
       "suffix": ".py"
     },
@@ -2395,8 +2533,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 34123,
-      "lines": 801,
+      "bytes": 39761,
+      "lines": 902,
       "path": "ui/components/game_detail_page.py",
       "suffix": ".py"
     },
@@ -2407,14 +2545,14 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6070,
-      "lines": 141,
+      "bytes": 7185,
+      "lines": 163,
       "path": "ui/components/hero_background.py",
       "suffix": ".py"
     },
     {
-      "bytes": 11572,
-      "lines": 229,
+      "bytes": 16282,
+      "lines": 321,
       "path": "ui/components/library_view_host.py",
       "suffix": ".py"
     },
@@ -2425,38 +2563,38 @@
       "suffix": ".py"
     },
     {
-      "bytes": 11539,
-      "lines": 306,
+      "bytes": 17090,
+      "lines": 425,
       "path": "ui/components/overlay_hud.py",
       "suffix": ".py"
     },
     {
-      "bytes": 33930,
-      "lines": 945,
+      "bytes": 35655,
+      "lines": 989,
       "path": "ui/components/popup_shell.py",
       "suffix": ".py"
     },
     {
-      "bytes": 187770,
-      "lines": 3883,
+      "bytes": 196648,
+      "lines": 4080,
       "path": "ui/components/profile_page.py",
       "suffix": ".py"
     },
     {
-      "bytes": 7424,
-      "lines": 175,
+      "bytes": 7506,
+      "lines": 176,
       "path": "ui/components/responsive_grid.py",
       "suffix": ".py"
     },
     {
-      "bytes": 12235,
+      "bytes": 12228,
       "lines": 310,
       "path": "ui/components/save_history_timeline.py",
       "suffix": ".py"
     },
     {
-      "bytes": 44614,
-      "lines": 1019,
+      "bytes": 47548,
+      "lines": 1072,
       "path": "ui/components/sidebar.py",
       "suffix": ".py"
     },
@@ -2467,14 +2605,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 189,
-      "lines": 6,
-      "path": "ui/components/steam_game_page.py",
-      "suffix": ".py"
-    },
-    {
-      "bytes": 29437,
-      "lines": 701,
+      "bytes": 30836,
+      "lines": 726,
       "path": "ui/components/virtual_grid.py",
       "suffix": ".py"
     },
@@ -2485,110 +2617,104 @@
       "suffix": ".py"
     },
     {
-      "bytes": 41188,
-      "lines": 953,
+      "bytes": 45478,
+      "lines": 1045,
       "path": "ui/dialogs/account_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8325,
-      "lines": 172,
-      "path": "ui/dialogs/achievement_profile_dialog.py",
-      "suffix": ".py"
-    },
-    {
-      "bytes": 51385,
-      "lines": 1168,
+      "bytes": 54847,
+      "lines": 1242,
       "path": "ui/dialogs/achievements_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 23310,
-      "lines": 522,
+      "bytes": 25745,
+      "lines": 590,
       "path": "ui/dialogs/cloud_center_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 35915,
-      "lines": 826,
+      "bytes": 36092,
+      "lines": 830,
       "path": "ui/dialogs/cloud_wizard_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 18714,
-      "lines": 385,
+      "bytes": 18789,
+      "lines": 387,
       "path": "ui/dialogs/deploy_key_wizard_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 29051,
-      "lines": 641,
+      "bytes": 31867,
+      "lines": 702,
       "path": "ui/dialogs/friends_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 108449,
-      "lines": 2556,
+      "bytes": 114768,
+      "lines": 2707,
       "path": "ui/dialogs/game_dialogs.py",
       "suffix": ".py"
     },
     {
-      "bytes": 73041,
-      "lines": 1603,
+      "bytes": 75437,
+      "lines": 1668,
       "path": "ui/dialogs/game_properties_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 20695,
-      "lines": 484,
+      "bytes": 22549,
+      "lines": 523,
       "path": "ui/dialogs/media_dialogs.py",
       "suffix": ".py"
     },
     {
-      "bytes": 2491,
-      "lines": 69,
+      "bytes": 3146,
+      "lines": 85,
       "path": "ui/dialogs/network_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3881,
-      "lines": 88,
+      "bytes": 4230,
+      "lines": 98,
       "path": "ui/dialogs/plugin_install_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 9169,
-      "lines": 218,
+      "bytes": 9422,
+      "lines": 226,
       "path": "ui/dialogs/profile_avatar_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4116,
-      "lines": 105,
+      "bytes": 4636,
+      "lines": 117,
       "path": "ui/dialogs/profile_username_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 26270,
-      "lines": 573,
+      "bytes": 26594,
+      "lines": 582,
       "path": "ui/dialogs/proton_dialogs.py",
       "suffix": ".py"
     },
     {
-      "bytes": 9671,
-      "lines": 236,
+      "bytes": 9543,
+      "lines": 233,
       "path": "ui/dialogs/save_conflict_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 57386,
-      "lines": 1343,
+      "bytes": 57240,
+      "lines": 1341,
       "path": "ui/dialogs/save_manager_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 83707,
-      "lines": 1783,
+      "bytes": 84177,
+      "lines": 1800,
       "path": "ui/dialogs/settings_dialog.py",
       "suffix": ".py"
     },
@@ -2599,98 +2725,98 @@
       "suffix": ".py"
     },
     {
-      "bytes": 18027,
-      "lines": 368,
+      "bytes": 18038,
+      "lines": 369,
       "path": "ui/dialogs/settings_pages/cloud.py",
       "suffix": ".py"
     },
     {
-      "bytes": 9712,
+      "bytes": 9701,
       "lines": 208,
       "path": "ui/dialogs/settings_pages/general.py",
       "suffix": ".py"
     },
     {
-      "bytes": 12311,
-      "lines": 251,
+      "bytes": 12731,
+      "lines": 259,
       "path": "ui/dialogs/settings_pages/plugins.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5604,
-      "lines": 135,
+      "bytes": 5767,
+      "lines": 139,
       "path": "ui/dialogs/settings_pages/security.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5736,
+      "bytes": 5733,
       "lines": 140,
       "path": "ui/dialogs/settings_pages/storage.py",
       "suffix": ".py"
     },
     {
-      "bytes": 10178,
+      "bytes": 10249,
       "lines": 245,
       "path": "ui/dialogs/storage_dialog.py",
       "suffix": ".py"
     },
     {
-      "bytes": 5788,
-      "lines": 169,
+      "bytes": 5854,
+      "lines": 173,
       "path": "ui/dialogs/welcome_wizard.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8301,
-      "lines": 212,
+      "bytes": 8302,
+      "lines": 213,
       "path": "ui/game_session_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8788,
-      "lines": 229,
+      "bytes": 17018,
+      "lines": 466,
+      "path": "ui/gamepad_navigation_controller.py",
+      "suffix": ".py"
+    },
+    {
+      "bytes": 8950,
+      "lines": 235,
       "path": "ui/icons.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4594,
-      "lines": 96,
+      "bytes": 7981,
+      "lines": 174,
       "path": "ui/library_card_renderer.py",
       "suffix": ".py"
     },
     {
-      "bytes": 23229,
-      "lines": 566,
+      "bytes": 22757,
+      "lines": 558,
       "path": "ui/library_list.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3177,
-      "lines": 88,
+      "bytes": 3237,
+      "lines": 89,
       "path": "ui/library_navigation_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 310534,
-      "lines": 6442,
+      "bytes": 338722,
+      "lines": 7080,
       "path": "ui/main_window.py",
       "suffix": ".py"
     },
     {
-      "bytes": 1037,
-      "lines": 29,
-      "path": "ui/main_window_profile.py",
-      "suffix": ".py"
-    },
-    {
-      "bytes": 8573,
-      "lines": 193,
+      "bytes": 9457,
+      "lines": 215,
       "path": "ui/maintenance_dialogs.py",
       "suffix": ".py"
     },
     {
-      "bytes": 4607,
-      "lines": 118,
+      "bytes": 4964,
+      "lines": 129,
       "path": "ui/managed_task_controller.py",
       "suffix": ".py"
     },
@@ -2701,20 +2827,20 @@
       "suffix": ".py"
     },
     {
-      "bytes": 4745,
-      "lines": 130,
+      "bytes": 8969,
+      "lines": 227,
       "path": "ui/network_monitor_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 22720,
-      "lines": 560,
+      "bytes": 23018,
+      "lines": 572,
       "path": "ui/prelaunch_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 8726,
-      "lines": 189,
+      "bytes": 9380,
+      "lines": 206,
       "path": "ui/profile_controller.py",
       "suffix": ".py"
     },
@@ -2725,8 +2851,8 @@
       "suffix": ".py"
     },
     {
-      "bytes": 7162,
-      "lines": 211,
+      "bytes": 8518,
+      "lines": 248,
       "path": "ui/resource_binding.py",
       "suffix": ".py"
     },
@@ -2737,13 +2863,13 @@
       "suffix": ".py"
     },
     {
-      "bytes": 6059,
-      "lines": 143,
+      "bytes": 6136,
+      "lines": 144,
       "path": "ui/session_feature_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 3323,
+      "bytes": 3320,
       "lines": 78,
       "path": "ui/settings_account_controller.py",
       "suffix": ".py"
@@ -2755,29 +2881,29 @@
       "suffix": ".py"
     },
     {
-      "bytes": 2174,
-      "lines": 66,
+      "bytes": 2439,
+      "lines": 72,
       "path": "ui/shutdown_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 13683,
-      "lines": 323,
+      "bytes": 17412,
+      "lines": 408,
       "path": "ui/steam_metadata_controller.py",
       "suffix": ".py"
     },
     {
-      "bytes": 12480,
-      "lines": 422,
+      "bytes": 11704,
+      "lines": 425,
       "path": "ui/theme.py",
       "suffix": ".py"
     },
     {
-      "bytes": 38066,
-      "lines": 915,
+      "bytes": 38508,
+      "lines": 920,
       "path": "ui/threads.py",
       "suffix": ".py"
     }
   ],
-  "generated_at": "2026-10-04T11:20:02+00:00"
+  "generated_at": "2026-12-09T19:49:08+00:00"
 }

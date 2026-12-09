@@ -24,6 +24,7 @@ class RuntimeInventoryDialog(PopupDialog):
         self.table = QTableWidget(0, 7)
         self.table.setHorizontalHeaderLabels(["Name", "Type", "Architecture", "Status", "Version", "Disk", "Path"])
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout.addWidget(self.table)
         buttons = QHBoxLayout()
         refresh = QPushButton("Refresh")
@@ -148,10 +149,19 @@ class PrefixMaintenanceDialog(PopupDialog):
         self.summary.setText(f"Prefix: {info.path}\nSize: {info.size_bytes / (1024 * 1024):.1f} MB\nHealth: {'healthy' if info.healthy else 'needs attention'}\nUsers: {info.user_count}\n\n{warnings}")
 
     def reset(self):
-        if QMessageBox.warning(self, "Reset prefix", "This removes the entire Wine prefix. Game files remain, but installed dependencies and settings are lost.", QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes) != QMessageBox.StandardButton.Yes:
+        if QMessageBox.warning(
+            self,
+            "Reset prefix",
+            "This removes the entire Wine prefix. Game files remain, but installed dependencies and settings are lost.",
+            QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
+            QMessageBox.StandardButton.Cancel,
+        ) != QMessageBox.StandardButton.Yes:
             return
-        self.manager.reset(self.game_path)
-        self.refresh()
+        try:
+            self.manager.reset(self.game_path)
+            self.refresh()
+        except Exception as error:
+            QMessageBox.critical(self, "Reset failed", str(error))
 
     def backup(self):
         target, _ = QFileDialog.getSaveFileName(self, "Save prefix backup", os.path.join(self.game_path, "prefix-backup.tar.gz"), "Tar gzip (*.tar.gz)")
@@ -165,6 +175,15 @@ class PrefixMaintenanceDialog(PopupDialog):
     def restore(self):
         source, _ = QFileDialog.getOpenFileName(self, "Restore prefix backup", "", "Tar archives (*.tar.gz *.tar)")
         if source:
+            confirm = QMessageBox.warning(
+                self,
+                "Restore prefix backup",
+                "This replaces the current Wine prefix with the selected backup archive. Continue?",
+                QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if confirm != QMessageBox.StandardButton.Yes:
+                return
             try:
                 self.manager.restore(self.game_path, source)
                 self.refresh()
@@ -172,9 +191,12 @@ class PrefixMaintenanceDialog(PopupDialog):
                 QMessageBox.critical(self, "Restore failed", str(error))
 
     def clear_cache(self):
-        removed = self.manager.clear_shader_cache(self.game_path)
-        QMessageBox.information(self, "Shader cache", f"Removed {removed} cached item(s).")
-        self.refresh()
+        try:
+            removed = self.manager.clear_shader_cache(self.game_path)
+            QMessageBox.information(self, "Shader cache", f"Removed {removed} cached item(s).")
+            self.refresh()
+        except Exception as error:
+            QMessageBox.critical(self, "Shader cache cleanup failed", str(error))
 
     def migrate(self):
         destination = QFileDialog.getExistingDirectory(self, "Select destination game directory", os.path.dirname(self.game_path))

@@ -82,7 +82,7 @@ class PrelaunchController(QObject):
             return False
         if not self.network_allowed():
             self.show_toast(
-                f"Offline mode — launching '{ctx['game_name']}' with local saves."
+                f"Offline mode: launching '{ctx['game_name']}' with local saves."
             )
             self.continue_launch(ctx)
             return True
@@ -124,7 +124,7 @@ class PrelaunchController(QObject):
                 self.show_toast("Launch cancelled.")
             else:
                 self.show_toast(
-                    f"Cloud check failed — launching '{ctx['game_name']}' with local saves.",
+                    f"Cloud check failed: launching '{ctx['game_name']}' with local saves.",
                     is_error=True,
                 )
                 self.continue_launch(ctx)
@@ -135,11 +135,23 @@ class PrelaunchController(QObject):
             self._cancel_operation(handle)
         self._refresh_progress(game_id, token)
         handle.future.add_done_callback(
-            lambda future, launch_ctx=ctx: self._preflight_result.emit(
+            lambda future, launch_ctx=ctx: self._emit_preflight_result(
                 self._build_preflight_payload(launch_ctx, future)
             )
         )
         return True
+
+    def _emit_preflight_result(self, payload: dict) -> None:
+        try:
+            self._preflight_result.emit(payload)
+        except RuntimeError:
+            pass
+
+    def _emit_operation_result(self, payload: dict) -> None:
+        try:
+            self._operation_result.emit(payload)
+        except RuntimeError:
+            pass
 
     def cancel(self, game_id: int, token: str) -> None:
         """Request cooperative cancellation without releasing the launch lock."""
@@ -281,7 +293,7 @@ class PrelaunchController(QObject):
             payload["error"] = str(exc)
         if value is None:
             payload["toast"] = (
-                f"Cloud check failed — launching '{ctx['game_name']}' with local saves."
+                f"Cloud check failed: launching '{ctx['game_name']}' with local saves."
             )
             return payload
 
@@ -296,19 +308,19 @@ class PrelaunchController(QObject):
                 "cloud_error": error,
                 "error": error.error,
                 "guidance": error.guidance,
-                "toast": f"Cloud check failed — launching '{ctx['game_name']}' with local saves.",
+                "toast": f"Cloud check failed: launching '{ctx['game_name']}' with local saves.",
             })
         elif status == SyncStatus.CLOUD_AUTH_REQUIRED:
-            payload["toast"] = f"Cloud setup required — launching '{ctx['game_name']}' with local saves."
+            payload["toast"] = f"Cloud setup required: launching '{ctx['game_name']}' with local saves."
         elif status in (SyncStatus.CLOUD_OFFLINE, SyncStatus.CLOUD_UNAVAILABLE):
-            payload["toast"] = f"Cloud not reachable — launching '{ctx['game_name']}' with local saves."
+            payload["toast"] = f"Cloud not reachable: launching '{ctx['game_name']}' with local saves."
         elif value.get("cloud_result") is not None:
             result = value["cloud_result"]
             payload["cloud_result"] = result
             payload["toast"] = (
                 f"Restored cloud save for '{ctx['game_name']}'."
                 if result.success
-                else f"Cloud restore failed — launching '{ctx['game_name']}' with local saves."
+                else f"Cloud restore failed: launching '{ctx['game_name']}' with local saves."
             )
             if not result.success:
                 payload.update({"error": result.error, "guidance": result.guidance})
@@ -397,7 +409,7 @@ class PrelaunchController(QObject):
         self._show_progress(ctx, label, handle)
         handle.future.add_done_callback(
             lambda future, launch_ctx=ctx, success=success_toast, failure=failure_toast:
-            self._operation_result.emit(
+            self._emit_operation_result(
                 self._build_operation_payload(launch_ctx, future, success, failure)
             )
         )
@@ -415,7 +427,7 @@ class PrelaunchController(QObject):
         if state.get("cancel_requested") or payload.get("cancelled"):
             self._finish(ctx)
             self.show_toast(
-                f"Launch cancelled — cloud sync for '{ctx.get('game_name', 'game')}' was stopped."
+                f"Launch cancelled: cloud sync for '{ctx.get('game_name', 'game')}' was stopped."
             )
             return
 
@@ -453,7 +465,7 @@ class PrelaunchController(QObject):
             else:
                 self._finish(ctx)
                 self.show_toast(
-                    f"Launch cancelled — cloud storage is insufficient for '{game_name}'."
+                    f"Launch cancelled: cloud storage is insufficient for '{game_name}'."
                 )
             return
 
@@ -468,7 +480,7 @@ class PrelaunchController(QObject):
                 return
             if not accepted:
                 self.show_toast(
-                    f"Launch cancelled — resolve the save conflict for '{game_name}' first."
+                    f"Launch cancelled: resolve the save conflict for '{game_name}' first."
                 )
                 self._finish(ctx)
                 return
@@ -483,8 +495,8 @@ class PrelaunchController(QObject):
                 self._queue_cloud_operation(
                     ctx,
                     "restore",
-                    f"Restored cloud save for '{game_name}' — your previous save was kept as a local backup.",
-                    f"Could not restore the cloud save for '{game_name}' — launched with local saves.",
+                    f"Restored cloud save for '{game_name}'. Your previous save was kept as a local backup.",
+                    f"Could not restore the cloud save for '{game_name}'. Launched with local saves.",
                     target_version=getattr(payload.get("cloud_stats"), "cloud_version", None),
                 )
                 return
@@ -492,7 +504,7 @@ class PrelaunchController(QObject):
                 ctx,
                 "upload",
                 "Overwrote cloud save with local version.",
-                "Could not upload the local save — launching with local state.",
+                "Could not upload the local save; launching with local state.",
             )
             return
 
@@ -543,7 +555,7 @@ class PrelaunchController(QObject):
         if state.get("cancel_requested") or result.get("cancelled"):
             self._finish(ctx)
             self.show_toast(
-                f"Launch cancelled — cloud sync for '{ctx.get('game_name', 'game')}' was stopped."
+                f"Launch cancelled: cloud sync for '{ctx.get('game_name', 'game')}' was stopped."
             )
             return
         toast = result.get("toast", "")

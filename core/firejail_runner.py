@@ -118,16 +118,22 @@ class FirejailSandboxRunner(ISandboxRunner):
         os.makedirs(umu_cache, exist_ok=True)
 
         # Resolve working directory and pure executable filename.
-        # This prevents Proton from seeing forward slashes in relative paths
-        # (e.g. 'Subdir/game.exe'), which triggers Proton's '/unix' path handler and causes exit.
+        # Prevents Proton from seeing forward slashes in relative paths, which triggers /unix handling.
+        game_real = os.path.realpath(game_path)
         full_exe_path = os.path.normpath(os.path.join(game_path, executable))
+        try:
+            exe_real = os.path.realpath(full_exe_path)
+            if os.path.commonpath([game_real, exe_real]) != game_real:
+                raise ValueError(f"Executable path escapes game directory: {executable}")
+        except ValueError as exc:
+            logger.error("Refusing unsafe executable path '%s': %s", executable, exc)
+            raise
         if not os.path.isfile(full_exe_path):
             # Case-insensitive & subfolder fallback search for matching .exe on disk
             target_name = os.path.basename(executable).lower()
             found_path = None
-            for root, _dirs, files in os.walk(game_path):
-                if "prefix" in root.split(os.sep):
-                    continue
+            for root, dirs, files in os.walk(game_path):
+                dirs[:] = [d for d in dirs if d != "prefix"]
                 for f in files:
                     if f.lower() == target_name:
                         found_path = os.path.join(root, f)
@@ -174,6 +180,7 @@ class FirejailSandboxRunner(ISandboxRunner):
         q_steam_compat = shlex.quote(steam_compat_dir)
         prefix_path = shlex.quote(os.path.join(game_path, 'prefix'))
         proton_env = f"--env=PROTONPATH={shlex.quote(active_proton)} " if active_proton else ""
+        proton_export = f"export PROTONPATH={shlex.quote(active_proton)} && " if active_proton else ""
         proton_whitelist = f"--whitelist={shlex.quote(active_proton)} " if active_proton else ""
         # Auto-detect Steam AppID from steam_appid.txt if not specified
         if not steam_id or str(steam_id).strip() in ("", "0", "None"):
@@ -233,11 +240,11 @@ class FirejailSandboxRunner(ISandboxRunner):
             f"export PROTON_LOG={proton_log_flag} VKD3D_DEBUG={shlex.quote(vkd3d_debug)} "
             f"WINEDEBUG={shlex.quote(wine_debug)} PROTON_LOG_DIR={proton_log_dir} && "
         )
-        # Opt-in: `env | sort` dumps every ambient token into a persistent file.
-        diagnostic_header = (
-            f"echo '--- runtime={shlex.quote(active_proton or 'system/default')} "
-            f"prefix={prefix_path} game={q_path} ---'; "
+        diag_msg = (
+            f"--- runtime={active_proton or 'system/default'} "
+            f"prefix={os.path.join(game_path, 'prefix')} game={game_path} ---"
         )
+        diagnostic_header = f"printf '%s\\n' {shlex.quote(diag_msg)}; "
         if enable_verbose:
             diagnostic_header = (
                 "echo '===== SAFELAUNCHER DIAGNOSTICS ====='; "
@@ -292,8 +299,11 @@ class FirejailSandboxRunner(ISandboxRunner):
         custom_env_exports = ""
         if launch_env:
             for k, v in launch_env.items():
-                clean_k = "".join(c for c in str(k) if c.isalnum() or c == "_")
-                if clean_k and v is not None and str(v).strip() != "":
+                clean_k = str(k).strip()
+                if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", clean_k):
+                    logger.warning("Skipping invalid environment variable name: %r", k)
+                    continue
+                if v is not None and str(v).strip() != "":
                     q_v = shlex.quote(str(v))
                     custom_env_flags += f"--env={clean_k}={q_v} "
                     custom_env_exports += f"export {clean_k}={q_v} && "
@@ -323,7 +333,7 @@ class FirejailSandboxRunner(ISandboxRunner):
                     f"{proton_whitelist}{proton_env}{game_id_env}{custom_env_flags}--env=WINEPREFIX={prefix_path} {runner_cmd}"
                 )
             else:
-                cmd = f"cd {q_work_dir} && {debug_exports}{diagnostic_header}{game_id_export}{custom_env_exports}export WINEPREFIX={prefix_path} && {trace_prefix}{runner_cmd}"
+                cmd = f"cd {q_work_dir} && {debug_exports}{diagnostic_header}{proton_export}{game_id_export}{custom_env_exports}export WINEPREFIX={prefix_path} && {trace_prefix}{runner_cmd}"
         elif mode == "linux":
             linux_cmd = f"./{q_exe}"
             if gamemode_wrapper:
@@ -331,7 +341,7 @@ class FirejailSandboxRunner(ISandboxRunner):
             if has_firejail:
                 cmd = f"cd {q_work_dir} && {diagnostic_header}{trace_prefix}{firejail_prefix}firejail {sandbox_name_flag}--noprofile --net=none {security_flags} --whitelist={q_path} {gpu_whitelist_flags}{custom_env_flags}{linux_cmd}"
             else:
-                cmd = f"cd {q_work_dir} && {diagnostic_header}{custom_env_exports}{linux_cmd}"
+                cmd = f"cd {q_work_dir} && {diagnostic_header}{custom_env_exports}{trace_prefix}{linux_cmd}"
         else:  # "wine"
             runner_cmd = f"wine {q_exe}"
             if gamemode_wrapper:
@@ -381,7 +391,7 @@ class FirejailSandboxRunner(ISandboxRunner):
             log_handle = None
             process.safelauncher_log_path = process_log_path
             process.safelauncher_sandbox_name = sandbox_id if has_firejail else None
-            if steam_id and str(steam_id).isdigit() and int(steam_id) > 0:
+            if proton_log_dir_path and steam_id and str(steam_id).isdigit() and int(steam_id) > 0:
                 process.safelauncher_extra_log_paths = [
                     os.path.join(proton_log_dir_path, f"steam-{int(steam_id)}.log")
                 ]

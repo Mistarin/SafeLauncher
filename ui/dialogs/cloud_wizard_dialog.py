@@ -344,7 +344,7 @@ class CloudWizardDialog(PopupDialog):
             "<b>1.</b> Choose one deployment method below.<br>"
             "<b>2.</b> Sign in to Convex when asked and create your project.<br>"
             "<b>3.</b> Wait until deployment finishes, then return here.<br>"
-            "<b>4.</b> Click <b>Done — continue</b>. SafeLauncher will test the connection next."
+            "<b>4.</b> Click <b>Done, continue</b>. SafeLauncher will test the connection next."
         )
         self.deploy_guide_steps.setWordWrap(True)
         self.deploy_guide_steps.setStyleSheet("color: #F4F4F5; font-size: 12px;")
@@ -352,7 +352,7 @@ class CloudWizardDialog(PopupDialog):
         self.deploy_status_lbl = QLabel("Not deployed yet")
         self.deploy_status_lbl.setStyleSheet("color: #E5A93D; font-size: 12px;")
         guide_layout.addWidget(self.deploy_status_lbl)
-        self.btn_deploy_done = QPushButton("Done — continue")
+        self.btn_deploy_done = QPushButton("Done, continue")
         self.btn_deploy_done.setObjectName("primaryBtn")
         self.btn_deploy_done.setEnabled(False)
         self.btn_deploy_done.clicked.connect(self._confirm_deployment)
@@ -509,7 +509,7 @@ class CloudWizardDialog(PopupDialog):
                 "SafeLauncherCloud project.<br>"
                 "<b>2.</b> Run <b>npm install</b>, then <b>npx convex deploy --yes</b> for the same Convex project.<br>"
                 "<b>3.</b> Wait until deployment finishes, then return here.<br>"
-                "<b>4.</b> Click <b>Done — continue</b>; SafeLauncher will verify the new version."
+                "<b>4.</b> Click <b>Done, continue</b>; SafeLauncher will verify the new version."
             )
             self.deploy_hint.setText("Keep the same Convex project and Site URL so existing saves remain available.")
         else:
@@ -518,7 +518,7 @@ class CloudWizardDialog(PopupDialog):
                 "<b>1.</b> Choose one deployment method below.<br>"
                 "<b>2.</b> Sign in to Convex when asked and create your project.<br>"
                 "<b>3.</b> Wait until deployment finishes, then return here.<br>"
-                "<b>4.</b> Click <b>Done — continue</b>. SafeLauncher will test the connection next."
+                "<b>4.</b> Click <b>Done, continue</b>. SafeLauncher will test the connection next."
             )
             self.deploy_hint.setText("After deploying, click 'Next' to enter your Convex Site URL.")
 
@@ -565,7 +565,7 @@ class CloudWizardDialog(PopupDialog):
     def _deployment_started(self):
         """Enable the explicit completion step after opening deployment help."""
         self.deploy_status_lbl.setText(
-            "Deployment instructions opened. Finish them, then click Done — continue."
+            "Deployment instructions opened. Finish them, then click Done, continue."
         )
         self.deploy_status_lbl.setStyleSheet("color: #55ACED; font-size: 12px;")
         self.btn_deploy_done.setEnabled(True)
@@ -720,7 +720,7 @@ class CloudWizardDialog(PopupDialog):
                 self.btn_next.setText("Test & Connect")
         elif cur == 1:
             if not self._deployment_confirmed:
-                self.deploy_status_lbl.setText("Finish deployment, then click Done — continue.")
+                self.deploy_status_lbl.setText("Finish deployment, then click Done, continue.")
                 self.deploy_status_lbl.setStyleSheet("color: #E5A93D; font-size: 12px;")
                 return
             self.pages.setCurrentIndex(2)
@@ -773,8 +773,9 @@ class CloudWizardDialog(PopupDialog):
                 # diagnostics. Secondary devices without a checkout continue
                 # through the manual Secret Access Key field below.
                 if not test_key:
-                    discovered = discover_local_cloud_backend()
-                    backend_path = Path(discovered.get("path")) if discovered and discovered.get("path") else None
+                    from core.cloud_detector import detect_local_cloud_installation
+                    discovered = detect_local_cloud_installation()
+                    backend_path = Path(discovered.get("path")) if isinstance(discovered, dict) and discovered.get("path") else None
                     if backend_path and backend_path.is_dir():
                         from core.cloud_cli_wizard import ensure_cloud_secret
                         secret_result = ensure_cloud_secret(backend_path, site_url=url)

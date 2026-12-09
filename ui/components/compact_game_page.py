@@ -18,7 +18,7 @@ from html import escape
 from typing import Optional, List, Dict, Any, Tuple
 
 from PyQt6.QtCore import (
-    Qt, QSize, pyqtSignal, QSettings, QEvent, QPropertyAnimation,
+    Qt, QSize, QTimer, pyqtSignal, QSettings, QEvent, QPropertyAnimation,
     QSequentialAnimationGroup, QEasingCurve,
 )
 from PyQt6.QtWidgets import (
@@ -487,6 +487,7 @@ class CompactActionBar(QFrame):
         self.btn_save.setMenu(cloud_menu)
 
         self.btn_fav = QPushButton()
+        self.btn_fav.setCheckable(True)
         self.btn_fav.setAccessibleName("Toggle favorite game")
         self.btn_fav.setIcon(get_icon("ph.heart-bold", color="#A1A1AA"))
         self.btn_fav.setIconSize(QSize(16, 16))
@@ -1448,6 +1449,18 @@ class CompactNotesWidget(QFrame):
             return
         content = self.text_edit.toPlainText()
         self.settings.setValue(f"game_notes/{self.current_game_id}", content)
+        if not hasattr(self, "_save_timer"):
+            self._save_timer = QTimer(self)
+            self._save_timer.setSingleShot(True)
+            self._save_timer.setInterval(400)
+            self._save_timer.timeout.connect(self._flush_notes)
+        self.lbl_status.setText("Saving...")
+        self._save_timer.start()
+
+    def _flush_notes(self):
+        if not self.current_game_id:
+            return
+        self.settings.sync()
         self.lbl_status.setText("Auto-saved")
 
 
@@ -1804,9 +1817,16 @@ class CompactGamePageWidget(QWidget):
         # 2. Action Bar
         self.action_bar.set_play_state("running" if is_running else "play")
         self.action_bar.btn_play.setEnabled(not is_missing)
-        self.action_bar.btn_play.setToolTip(
-            "Installation or executable is missing" if is_missing else "Launch game"
-        )
+        if is_missing:
+            self.action_bar.btn_play.setToolTip("Installation or executable is missing")
+        elif not is_running:
+            self.action_bar.btn_play.setToolTip("Launch game")
+        if hasattr(self, "sub_nav") and hasattr(self.sub_nav, "btn_steam"):
+            has_steam = bool(s_id and str(s_id).isdigit() and int(s_id) > 0)
+            self.sub_nav.btn_steam.setEnabled(has_steam)
+            self.sub_nav.btn_steam.setToolTip(
+                "Open Steam Store page" if has_steam else "No Steam AppID linked"
+            )
 
         self.action_bar.update_cloud_status(
             cloud_status,
@@ -1845,8 +1865,11 @@ class CompactGamePageWidget(QWidget):
 
         current_build_text = escape(str(current_build_id or "Not recorded"))
         if current_build_found or has_resolved_build_reference(current_build_id, current_build_date):
-            current_build_text += " <font color='#35C98A'>(found)</font>"
-        self.lbl_current_build.setText(current_build_text)
+            self.lbl_current_build.setTextFormat(Qt.TextFormat.RichText)
+            self.lbl_current_build.setText(current_build_text + " <font color='#35C98A'>(found)</font>")
+        else:
+            self.lbl_current_build.setTextFormat(Qt.TextFormat.PlainText)
+            self.lbl_current_build.setText(str(current_build_id or "Not recorded"))
         self.lbl_current_build_date.setText(format_timestamp(current_build_date, fallback="Not recorded"))
         self.lbl_latest_build.setText(str(latest_build_id or "Not checked"))
         self.lbl_latest_build_date.setText(format_timestamp(latest_build_date, fallback="Not checked"))

@@ -130,7 +130,6 @@ class GameSessionController(QObject):
             self.logger.exception(
                 "Could not update stopping presentation for game %s", game_id
             )
-        self.session_manager.mark_stopping(game_id)
         trackers = tuple(
             tracker
             for tracker in self.launch_session_coordinator.trackers()
@@ -146,6 +145,8 @@ class GameSessionController(QObject):
                     "Could not restore game presentation for game %s", game_id
                 )
             return
+
+        self.session_manager.mark_stopping(game_id)
 
         self.termination_in_flight.add(game_id)
         if not self.is_closing():

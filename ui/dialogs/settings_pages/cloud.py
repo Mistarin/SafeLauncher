@@ -110,9 +110,9 @@ class CloudSettingsPage(QScrollArea):
         self.lbl_offline_mode_help = offline_hint.findChild(QLabel, "propertyHintText")
         self.chk_offline_mode.toggled.connect(
             lambda enabled: self.lbl_offline_mode_help.setText(
-                "Offline mode enabled — automatic internet access is disabled."
+                "Offline mode enabled: automatic internet access is disabled."
                 if enabled else
-                "Online mode — automatic internet access is enabled."
+                "Online mode: automatic internet access is enabled."
             )
         )
         form_mode.addRow("", offline_hint)
@@ -132,7 +132,7 @@ class CloudSettingsPage(QScrollArea):
         key_row.addWidget(self.edit_cloud_secret_key, 1)
 
         btn_toggle_key = QPushButton("Show")
-        btn_toggle_key.setFixedWidth(50)
+        btn_toggle_key.setMinimumWidth(68)
         btn_toggle_key.setToolTip("Show / Hide Secret Key")
 
         def _toggle_key():
@@ -154,14 +154,14 @@ class CloudSettingsPage(QScrollArea):
         deploy_key_row = QHBoxLayout()
         self.edit_convex_deploy_key = QLineEdit(saved_deploy_key)
         self.edit_convex_deploy_key.setEchoMode(QLineEdit.EchoMode.Password)
-        self.edit_convex_deploy_key.setPlaceholderText("Optional — enables source-free backend updates")
+        self.edit_convex_deploy_key.setPlaceholderText("Optional: enables source-free backend updates")
         self.edit_convex_deploy_key.setToolTip(
             "Optional Convex deployment key. It lets SafeLauncher update this backend "
             "without keeping a server repository on this computer."
         )
         deploy_key_row.addWidget(self.edit_convex_deploy_key, 1)
         btn_toggle_deploy_key = QPushButton("Show")
-        btn_toggle_deploy_key.setFixedWidth(50)
+        btn_toggle_deploy_key.setMinimumWidth(68)
 
         def _toggle_deploy_key():
             hidden = self.edit_convex_deploy_key.echoMode() == QLineEdit.EchoMode.Password
@@ -248,11 +248,12 @@ class CloudSettingsPage(QScrollArea):
         self.btn_open_cloud_center.setAccessibleName("Open Cloud Center")
         self.btn_open_cloud_center.clicked.connect(inputs.open_cloud_center_from_settings)
         acct_btns.addWidget(self.btn_open_cloud_center)
-        self.btn_review_conflicts = QPushButton("Review conflicts")
+        self.btn_review_conflicts = QPushButton("Review conflicts", page)
         self.btn_review_conflicts.setIcon(get_icon("ph.warning-bold", color="#A1A1AA"))
         self.btn_review_conflicts.setEnabled(False)
         self.btn_review_conflicts.setToolTip("Available when this account has cloud-save conflicts")
         self.btn_review_conflicts.clicked.connect(inputs.open_conflict_review)
+        self.btn_review_conflicts.hide()
         # Conflict review belongs to Cloud Center. Keep the object for
         # compatibility with older embedders, but do not duplicate that
         # account-wide action inside connection settings.

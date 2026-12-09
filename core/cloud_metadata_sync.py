@@ -621,10 +621,9 @@ class CloudMetadataSync:
                 int(x.get("duration_seconds", 0) or 0) for x in sessions if isinstance(x, dict)
             )
             db.merge_profile_game(item)
-            for game in db.get_all_games():
-                if db.profile_identity(game.name, game.steam_id) == item["identity_key"]:
-                    db.merge_playtime_sessions(game.id, sessions)
-                    db.project_profile_game(game.id, item)
+            if local_game:
+                db.merge_playtime_sessions(local_game.id, sessions)
+                db.project_profile_game(local_game.id, item)
         for app_id, unlocks in (profile.get("achievements", {}) or {}).items():
             if not isinstance(unlocks, dict):
                 continue

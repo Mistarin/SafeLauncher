@@ -49,7 +49,7 @@ def save_sandbox_config(game_dir: str, executable: str):
         with open(config_path, "w") as f:
             f.write(f'EXECUTABLE="{executable}"\n')
     except Exception as e:
-        print(f"Error saving {CONFIG_FILE}: {e}")
+        logger.warning("Error saving %s: %s", CONFIG_FILE, e)
 
 def load_sandbox_config(game_dir: str) -> Optional[str]:
     """Read EXECUTABLE from .sandbox-config if present."""
@@ -62,7 +62,7 @@ def load_sandbox_config(game_dir: str) -> Optional[str]:
                         val = line.split("=", 1)[1].strip().strip('"').strip("'")
                         return val
         except Exception as e:
-            print(f"Error reading {CONFIG_FILE}: {e}")
+            logger.warning("Error reading %s: %s", CONFIG_FILE, e)
     return None
 
 def extract_archive_sandboxed(archive_path: str, dest_dir: str, cancel_callback=None, progress_callback=None) -> bool:
@@ -110,24 +110,63 @@ def extract_archive_sandboxed(archive_path: str, dest_dir: str, cancel_callback=
         return False
 
     staging_dir = tempfile.mkdtemp(prefix=".safelauncher-extract-", dir=dest_parent)
+    dest_real = os.path.realpath(dest_abs)
+
+    def _safe_dest_path(rel_path: str) -> str:
+        """Resolve rel_path under dest_abs and reject symlink or traversal escapes."""
+        parts = [p for p in rel_path.split(os.sep) if p and p != "."]
+        if any(p == ".." for p in parts):
+            raise ValueError(f"Archive entry escapes destination: {rel_path}")
+        cursor = dest_abs
+        for part in parts[:-1]:
+            cursor = os.path.join(cursor, part)
+            if os.path.islink(cursor):
+                raise ValueError(f"Refusing to traverse symlink in destination: {cursor}")
+        final_path = os.path.join(dest_abs, *parts) if parts else dest_abs
+        parent_real = os.path.realpath(os.path.dirname(final_path))
+        if os.path.commonpath([dest_real, parent_real]) != dest_real:
+            raise ValueError(f"Destination parent escapes root: {final_path}")
+        return final_path
 
     def _transfer_staged() -> None:
-        """Move every staged entry onto the destination, overwriting in place."""
-        for root, _, files in os.walk(staging_dir):
+        """Move staged regular files and directories into destination without following symlinks."""
+        for root, dirs, files in os.walk(staging_dir, followlinks=False):
+            safe_dirs = []
+            for d in dirs:
+                full_d = os.path.join(root, d)
+                if os.path.islink(full_d):
+                    logger.warning("Skipping symlink directory from archive: %s", full_d)
+                    continue
+                safe_dirs.append(d)
+                rel_d = os.path.relpath(full_d, start=staging_dir)
+                final_d = _safe_dest_path(rel_d)
+                if os.path.islink(final_d):
+                    os.unlink(final_d)
+                os.makedirs(final_d, exist_ok=True)
+            dirs[:] = safe_dirs
+
             for file in files:
                 staged_file = os.path.join(root, file)
+                if os.path.islink(staged_file) or not os.path.isfile(staged_file):
+                    logger.warning("Skipping non-regular/symlink entry from archive: %s", staged_file)
+                    continue
                 rel = os.path.relpath(staged_file, start=staging_dir)
-                final_path = os.path.join(dest_abs, rel)
+                final_path = _safe_dest_path(rel)
                 os.makedirs(os.path.dirname(final_path), exist_ok=True)
+                if os.path.islink(final_path):
+                    os.unlink(final_path)
+                elif os.path.isdir(final_path):
+                    shutil.rmtree(final_path)
                 shutil.move(staged_file, final_path)
-            for directory in os.listdir(root):
-                full_dir = os.path.join(root, directory)
-                if os.path.isdir(full_dir) and not os.listdir(full_dir):
-                    rel = os.path.relpath(full_dir, start=staging_dir)
-                    os.makedirs(os.path.join(dest_abs, rel), exist_ok=True)
 
     def _discard_staged() -> None:
         shutil.rmtree(staging_dir, ignore_errors=True)
+
+    extractor_bin = "unzip" if archive_type == "zip" else ("7z" if archive_type in ("7z", "rar") else "tar")
+    if not shutil.which("firejail") or not shutil.which(extractor_bin):
+        logger.error("Required extraction tool missing (firejail or %s).", extractor_bin)
+        _discard_staged()
+        return False
 
     firejail_base = [
         "firejail", "--noprofile", "--net=none",
@@ -205,19 +244,16 @@ def extract_archive_sandboxed(archive_path: str, dest_dir: str, cancel_callback=
                 # reach EOF. Joining without a timeout makes the ownership
                 # guarantee explicit and avoids leaking a non-daemon thread.
                 drainer.join()
-        # Treat only a zero exit status as success. Exit code 1 means the
-        # extractor reported an error or warning and must not be silently
-        # accepted as a complete installation.
         if process.returncode == 0:
             _transfer_staged()
             return True
-        print(f"Sandboxed extraction failed (exit {process.returncode}): {''.join(stderr_lines)}")
-        _discard_staged()
+        logger.error("Sandboxed extraction failed (exit %s): %s", process.returncode, "".join(stderr_lines))
         return False
     except Exception as e:
-        print(f"Error during sandboxed extraction: {e}")
-        _discard_staged()
+        logger.error("Error during sandboxed extraction: %s", e)
         return False
+    finally:
+        _discard_staged()
 
 def find_executables(game_dir: str) -> List[str]:
     """Scan directory recursively for executable files (.exe, .bat, .sh)."""
@@ -225,12 +261,9 @@ def find_executables(game_dir: str) -> List[str]:
     if not os.path.isdir(game_dir):
         return exes
 
-    for root, _, files in os.walk(game_dir):
-        # A Wine prefix contains hundreds of helper .exe files.  They are
-        # never valid game launch candidates and can otherwise outrank the
-        # real binary during auto-detection.
-        if "prefix" in root.split(os.sep):
-            continue
+    for root, dirs, files in os.walk(game_dir):
+        # Wine prefixes hold helper .exe files that must not outrank real game binaries.
+        dirs[:] = [d for d in dirs if d != "prefix"]
         for f in files:
             ext = os.path.splitext(f)[1].lower()
             if ext in [".exe", ".bat", ".sh"]:
@@ -274,6 +307,6 @@ def scan_sandbox_games(sandbox_dir: str = DEFAULT_SANDBOX_DIR) -> List[Dict]:
                         'mode': mode
                     })
     except Exception as e:
-        print(f"Error scanning sandbox games: {e}")
+        logger.warning("Error scanning sandbox games: %s", e)
 
     return found_games

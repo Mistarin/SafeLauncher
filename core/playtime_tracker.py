@@ -89,11 +89,9 @@ class PlaytimeTrackerThread(SafeQThread):
         self.sandbox_name = getattr(process, "safelauncher_sandbox_name", None)
         self.session_id = session_id
 
-    def stop(self):
+    def stop(self, timeout_ms: int = 3000) -> bool:
         """Interrupt monitoring without terminating the game process."""
-        self.requestInterruption()
-        if self.isRunning():
-            self.wait(3000)
+        return super().stop(timeout_ms)
 
     def safe_run(self):
         """Block until the game process exits, then emit elapsed time and clean up sandbox."""

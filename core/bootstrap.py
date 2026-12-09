@@ -162,13 +162,7 @@ def create_single_instance_server(on_activate_callback) -> QLocalServer:
                     logger.info("Received activation request from secondary launcher process; raising window.")
                     on_activate_callback()
             client.disconnectFromServer()
+            client.deleteLater()
 
     server.newConnection.connect(_on_new_connection)
     return server
-
-
-def setup_single_instance_ipc(on_activate_callback) -> QLocalServer:
-    """Backwards-compatible wrapper."""
-    if check_already_running():
-        sys.exit(0)
-    return create_single_instance_server(on_activate_callback)

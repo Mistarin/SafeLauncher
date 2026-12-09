@@ -304,16 +304,8 @@ class CentralAuthSession:
         with self._lock:
             if not force_refresh and self._access_token and self._access_expires_at - time.time() > _ACCESS_TOKEN_SKEW:
                 return self._access_token
-            # A 401 can cause several background requests to ask for a forced
-            # refresh at once. With Auth0 refresh-token rotation only one of
-            # those requests may consume the rotating refresh token. Reuse a
-            # token refreshed moments ago instead of rotating it twice.
+            # Reuse a token refreshed moments ago so concurrent 401s never rotate the same refresh token twice.
             if force_refresh and self._access_token and time.monotonic() - self._last_token_refresh_at < 5:
-                return self._access_token
-        with self._lock:
-            # Serialize refreshes so concurrent profile workers never reuse a
-            # rotated refresh token at the same time.
-            if not force_refresh and self._access_token and self._access_expires_at - time.time() > _ACCESS_TOKEN_SKEW:
                 return self._access_token
             try:
                 return self._refresh()

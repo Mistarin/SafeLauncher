@@ -3,9 +3,13 @@ Icon helper module for SafeLauncher providing crisp Phosphor & FontAwesome vecto
 via QtAwesome with automatic fallback handling.
 """
 
+import sys
 from typing import Optional
 from PyQt6.QtGui import QIcon, QPixmap, QGuiApplication, QPainter, QPainterPath, QPen, QColor
 from PyQt6.QtCore import QSize, Qt
+from core.logger import get_logger
+
+logger = get_logger("Icons")
 
 try:
     import qtawesome as qta
@@ -31,7 +35,7 @@ def get_icon(name: str, color: str = "#ffffff", active_color: Optional[str] = No
             kwargs["color_selected"] = active_color
         return qta.icon(name, **kwargs)
     except Exception as e:
-        print(f"Icon load warning for '{name}': {e}")
+        logger.debug("Icon load warning for '%s': %s", name, e)
         return QIcon()
 
 
@@ -143,10 +147,14 @@ LOGO_PATH = os.path.join(BASE_DIR, "assets", "logo.png")
 
 def asset_path(filename: str) -> str:
     """Return an asset path that works from source and PyInstaller builds."""
-    candidates = [
+    candidates = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.append(os.path.join(meipass, "assets", filename))
+    candidates.extend([
         os.path.join(BASE_DIR, "assets", filename),
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", filename),
-    ]
+    ])
     for candidate in candidates:
         if os.path.exists(candidate):
             return os.path.abspath(candidate)

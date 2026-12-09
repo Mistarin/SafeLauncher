@@ -32,7 +32,7 @@ class SettingsAccountController(QObject):
             self._binding.close()
             self._binding = None
         if not self.allowed():
-            self.show_status('Offline mode — cloud account checks are disabled.')
+            self.show_status('Offline mode: cloud account checks are disabled.')
             return
         if self.manager is not None and self.service.request_manager is not None:
             try:

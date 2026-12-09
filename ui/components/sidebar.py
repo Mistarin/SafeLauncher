@@ -865,14 +865,17 @@ class HeaderBar(QFrame):
             Qt.AspectRatioMode.KeepAspectRatioByExpanding,
             Qt.TransformationMode.SmoothTransformation,
         )
+        crop_x = max(0, (source.width() - size) // 2)
+        crop_y = max(0, (source.height() - size) // 2)
         rounded = QPixmap(size, size)
         rounded.fill(Qt.GlobalColor.transparent)
         painter = QPainter(rounded)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
         path = QPainterPath()
         path.addEllipse(0, 0, size, size)
         painter.setClipPath(path)
-        painter.drawPixmap(0, 0, source)
+        painter.drawPixmap(0, 0, source, crop_x, crop_y, size, size)
         painter.end()
         self.btn_profile.setIcon(QIcon(rounded))
         self.btn_profile.setIconSize(QSize(size, size))

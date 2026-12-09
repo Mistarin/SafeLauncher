@@ -630,11 +630,17 @@ class CloudSaveSyncEngine:
                     local_stats.exists
                     and cloud_stats.exists
                     and active_version is not None
-                    and cloud_stats.cloud_version == active_version
                     and active_mtime is not None
-                    and abs(local_stats.last_modified - active_mtime) <= 2.0
                 ):
-                    return SyncStatus.IN_SYNC, local_stats, cloud_stats
+                    local_changed = abs(local_stats.last_modified - active_mtime) > 2.0
+                    cloud_changed = (
+                        cloud_stats.cloud_version is not None
+                        and cloud_stats.cloud_version != active_version
+                    )
+                    if not local_changed and not cloud_changed:
+                        return SyncStatus.IN_SYNC, local_stats, cloud_stats
+                    if local_changed and cloud_changed:
+                        return SyncStatus.CONFLICT, local_stats, cloud_stats
                 return cls._decide(local_stats, cloud_stats)
             # Cloud unreachable: say so instead of guessing a sync state from
             # the local-folder engine's disk cache.
@@ -997,7 +1003,8 @@ class CloudSaveSyncEngine:
                         category="stale_selection", retry_safe=False,
                     )
                 versions = cloud_ref.listing_metadata.get("versions") or []
-                latest_version = versions[0].get("version") if versions else None
+                newest = newest_cloud_version(versions)
+                latest_version = newest.get("version") if newest else None
                 selected_version = target_version if target_version is not None else latest_version
                 selected_metadata = next(
                     (item for item in versions if item.get("version") == selected_version),

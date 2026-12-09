@@ -142,13 +142,15 @@ class DeployKeyWizardDialog(PopupDialog):
     def _manual_page(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.addWidget(self._body_label(
+        steps_lbl = self._body_label(
             "<b>Dashboard steps</b><br>"
             "1. Open <a href='https://dashboard.convex.dev'>dashboard.convex.dev</a> and select the deployment.<br>"
             "2. Open Deployment Settings → Deploy keys → Generate a deploy key.<br>"
             "3. Name it, select production, enable <b>deployment:deploy</b>, and generate it.<br>"
             "4. Copy the key once and paste it below. Convex may not show it again."
-        ))
+        )
+        steps_lbl.setOpenExternalLinks(True)
+        layout.addWidget(steps_lbl)
         self.manual_key_edit = QLineEdit()
         self.manual_key_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.manual_key_edit.setPlaceholderText("Paste the Convex deploy key")

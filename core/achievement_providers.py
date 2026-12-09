@@ -82,8 +82,6 @@ class SteamSchemaProvider(AchievementProvider):
     name = "sentinel-steam-schema"
 
     def get_schema(self, app_id: str, game_path: str, proton_path: str, download_icons: bool = False, request_manager=None, schema_cache=None) -> List[dict]:
-        if not automatic_network_allowed():
-            return []
         from core.achievement_schema import fetch_steam_achievements_schema
         return fetch_steam_achievements_schema(
             app_id, game_path=game_path, proton_path=proton_path,
@@ -260,7 +258,7 @@ class AchievementProviderRegistry:
             state_available=state_available,
             state_ambiguous=state_ambiguous,
             candidate_paths=[str(p) for p in existing_candidates[:32]],
-            pending_state=state,
+            pending_state={},
             provenance_by_name={name: provenance_by_name.get(name, state_provenance) for name in state},
             verified_by_name={name: verified_by_name.get(name, state_verified) for name in state},
         )

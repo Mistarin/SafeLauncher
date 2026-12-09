@@ -207,10 +207,15 @@ class CloudSyncCoordinator:
                     stats, _snapshot = CloudSaveSyncEngine._remote_stats(
                         resolve_name_key(name), game_name=name
                     )
-                    if stats is None or not stats.exists:
-                        continue
                     cached = cached_statuses.get(gid)
-                    cached_mtime = cached[2].last_modified if cached and cached[2] else None
+                    cached_cloud = cached[2] if cached and len(cached) > 2 else None
+                    if stats is None:
+                        continue
+                    if not stats.exists:
+                        if cached_cloud is not None and getattr(cached_cloud, "exists", False):
+                            changed.append((gid, name, path, steam_id))
+                        continue
+                    cached_mtime = cached_cloud.last_modified if cached_cloud else None
                     if cached_mtime is None or abs(stats.last_modified - cached_mtime) > 2.0:
                         changed.append((gid, name, path, steam_id))
                 except Exception:

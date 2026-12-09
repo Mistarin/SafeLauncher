@@ -36,16 +36,18 @@ class GameRecord:
     build_date: int = 0
     build_reference_source: str = "auto"
 
-    def __getitem__(self, idx):
-        fields = (
+    def _as_tuple(self):
+        return (
             self.id, self.name, self.path, self.executable, self.mode,
             self.banner_url or "", self.steam_id or "", self.playtime_seconds,
             self.is_favorite, self.last_played, self.tags, self.build_id,
             self.proton_path, self.collection, self.install_date,
             self.version_override, self.patch_notes_url,
-            self.is_archived, self.icon_url, self.env_vars or "{}", self.build_date
+            self.is_archived, self.icon_url, self.env_vars or "{}", self.build_date,
         )
-        return fields[idx]
+
+    def __getitem__(self, idx):
+        return self._as_tuple()[idx]
 
     def __len__(self):
         return 21
@@ -54,14 +56,7 @@ class GameRecord:
         return hash(self.id)
 
     def __iter__(self):
-        return iter((
-            self.id, self.name, self.path, self.executable, self.mode,
-            self.banner_url or "", self.steam_id or "", self.playtime_seconds,
-            self.is_favorite, self.last_played, self.tags, self.build_id,
-            self.proton_path, self.collection, self.install_date,
-            self.version_override, self.patch_notes_url,
-            self.is_archived, self.icon_url, self.env_vars or "{}", self.build_date
-        ))
+        return iter(self._as_tuple())
 
 
 def profile_identity(name: str, app_id: str = "") -> str:

@@ -11,12 +11,15 @@ import traceback
 import weakref
 from typing import Callable, Any
 
+from PyQt6 import sip
 from PyQt6.QtCore import QCoreApplication, QObject, QThread, pyqtSignal
 from core.logger import get_logger
 
 logger = get_logger("SafeQThread")
 
+import threading
 _LIVE_THREADS: weakref.WeakSet[Any] = weakref.WeakSet()
+_LIVE_THREADS_LOCK = threading.Lock()
 _SHUTDOWN_HOOK_APP = None
 _ATEXIT_HOOK_REGISTERED = False
 _SHUTDOWN_IN_PROGRESS = False
@@ -25,7 +28,8 @@ _SHUTDOWN_IN_PROGRESS = False
 def _discard_live_thread(worker_ref) -> None:
     worker = worker_ref()
     if worker is not None:
-        _LIVE_THREADS.discard(worker)
+        with _LIVE_THREADS_LOCK:
+            _LIVE_THREADS.discard(worker)
 
 
 def _discard_live_thread_signal(worker_ref, *_args) -> None:
@@ -35,7 +39,11 @@ def _discard_live_thread_signal(worker_ref, *_args) -> None:
 
 def _is_running(worker: QThread) -> bool:
     """Read a QThread state without letting a late Qt deletion escape."""
+    if worker is None:
+        return False
     try:
+        if sip.isdeleted(worker):
+            return False
         return bool(worker.isRunning())
     except RuntimeError:
         return False
@@ -74,7 +82,9 @@ def _shutdown_live_threads() -> None:
     deadline_reported = False
     try:
         while True:
-            running = [worker for worker in list(_LIVE_THREADS) if _is_running(worker)]
+            with _LIVE_THREADS_LOCK:
+                snapshot = list(_LIVE_THREADS)
+            running = [worker for worker in snapshot if _is_running(worker)]
             if not running:
                 break
 
@@ -105,7 +115,8 @@ def _shutdown_live_threads() -> None:
 def _register_live_thread(worker: QThread) -> None:
     """Retain a process-wide view of workers for the final Qt shutdown hook."""
     global _SHUTDOWN_HOOK_APP, _ATEXIT_HOOK_REGISTERED
-    _LIVE_THREADS.add(worker)
+    with _LIVE_THREADS_LOCK:
+        _LIVE_THREADS.add(worker)
     if not _ATEXIT_HOOK_REGISTERED:
         # Test runners and embedding applications sometimes destroy the Qt
         # application without calling QApplication.quit(). The atexit guard
@@ -163,6 +174,9 @@ class SafeQThread(QThread):
                 "cancelled" if self._cancel_requested or self.isInterruptionRequested() else "completed"
             )
         except Exception as e:
+            if self._cancel_requested or self.isInterruptionRequested():
+                self._set_lifecycle_state("cancelled")
+                return
             tb_str = traceback.format_exc()
             logger.error(f"Uncaught exception in background worker {self.__class__.__name__}: {e}\n{tb_str}")
             try:
@@ -250,13 +264,26 @@ class TaskSupervisor(QObject):
 
     def __init__(self, owner, task_logger=None, worker_registry=None):
         super().__init__(owner)
+        self._owner_ref = weakref.ref(owner) if owner is not None else None
         self._workers: list[FunctionWorker] = []
+        self._cancel_flags: list[list[bool]] = []
         self._task_logger = task_logger or logger
         self._shutdown_started = False
         # Optional application-wide registry. Feature widgets can retain the
         # convenience API while the owning window still sees every worker
         # during its cooperative shutdown sequence.
         self._worker_registry = worker_registry
+
+    def _owner_alive(self) -> bool:
+        if self._owner_ref is None:
+            return True
+        owner = self._owner_ref()
+        if owner is None:
+            return False
+        try:
+            return not sip.isdeleted(owner)
+        except TypeError:
+            return True
 
     def start(self, name: str, work: Callable[[], Any], on_complete=None) -> FunctionWorker:
         if self._shutdown_started:
@@ -269,28 +296,61 @@ class TaskSupervisor(QObject):
         # request cancellation and wait before releasing the worker.
         worker = FunctionWorker(work)
         worker.setObjectName(name)
-        if on_complete is not None:
-            worker.completed.connect(on_complete)
-        worker.error_occurred.connect(
-            lambda error, task=name: self._task_logger.warning(
-                "Background task %s failed: %s", task, error
-            )
-        )
+        cancelled = [False]
+        owner_ref = self._owner_ref
+        task_logger = self._task_logger
 
-        # Keep the worker strongly owned until the supervisor is closed.  A
-        # QThread emits finished() before queued QObject cleanup is delivered;
-        # releasing an unparented wrapper from that signal can destroy the
-        # native object while the remaining signal callbacks are dispatching.
-        # Finished workers are cheap and are cleared synchronously by
-        # shutdown(), after every native thread has been reaped.
+        def _guarded_complete(result, _cb=on_complete, _flag=cancelled, _ref=owner_ref):
+            if _flag[0]:
+                return
+            if _ref is not None:
+                owner = _ref()
+                if owner is None:
+                    return
+                try:
+                    if sip.isdeleted(owner):
+                        return
+                except TypeError:
+                    pass
+            _cb(result)
+
+        def _guarded_error(error, _task=name, _flag=cancelled, _log=task_logger):
+            if _flag[0]:
+                return
+            _log.warning("Background task %s failed: %s", _task, error)
+
+        if on_complete is not None:
+            worker.completed.connect(_guarded_complete)
+        worker.error_occurred.connect(_guarded_error)
+
+        # Keep finished workers alive through their signal-delivery turn,
+        # pruning older finished entries only once the list grows large.
+        if len(self._workers) > 32:
+            self._workers = [w for w in self._workers if _is_running(w)]
+            self._cancel_flags = [f for f in self._cancel_flags if not f[0]]
         self._workers.append(worker)
+        self._cancel_flags.append(cancelled)
         if self._worker_registry is not None:
             self._worker_registry.register(worker, name)
         worker.start()
         return worker
 
     def cancel_all(self, wait_ms: int = 100) -> None:
+        for flag in list(self._cancel_flags):
+            flag[0] = True
         for worker in list(self._workers):
+            try:
+                if not sip.isdeleted(worker):
+                    try:
+                        worker.completed.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+                    try:
+                        worker.error_occurred.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+            except RuntimeError:
+                pass
             if _is_running(worker):
                 _request_cancel(worker)
                 try:
@@ -310,8 +370,22 @@ class TaskSupervisor(QObject):
         if self._shutdown_started:
             return
         self._shutdown_started = True
+        for flag in list(self._cancel_flags):
+            flag[0] = True
         deadline = time.monotonic() + max(0.0, wait_ms / 1000.0)
         for worker in list(self._workers):
+            try:
+                if not sip.isdeleted(worker):
+                    try:
+                        worker.completed.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+                    try:
+                        worker.error_occurred.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+            except RuntimeError:
+                pass
             if _is_running(worker):
                 _request_cancel(worker)
 
@@ -320,6 +394,7 @@ class TaskSupervisor(QObject):
             running = [worker for worker in list(self._workers) if _is_running(worker)]
             if not running:
                 self._workers.clear()
+                self._cancel_flags.clear()
                 return
             now = time.monotonic()
             if now >= deadline and not deadline_reported:
@@ -377,6 +452,10 @@ class WorkerSupervisor(QObject):
         except RuntimeError:
             return False
         worker_name = name or worker.objectName() or worker.__class__.__name__
+        if len(self._workers) > 64:
+            finished_old = [w for w in self._workers[:-16] if not _is_running(w)]
+            for stale in finished_old:
+                self._prune_worker(stale)
         self._workers.append(worker)
         self._names[worker] = worker_name
         # Bind the worker explicitly because QThread.finished carries no
@@ -388,6 +467,14 @@ class WorkerSupervisor(QObject):
 
     def _on_finished(self, worker: QThread, *_args) -> None:
         self.worker_finished.emit(worker)
+
+    def _prune_worker(self, worker: QThread) -> None:
+        if not _is_running(worker):
+            try:
+                self._workers.remove(worker)
+            except ValueError:
+                pass
+            self._names.pop(worker, None)
 
     def workers(self, running_only: bool = False) -> list[QThread]:
         workers = list(self._workers)

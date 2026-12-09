@@ -67,20 +67,30 @@ class GpuRecorderService:
         already captured its command line when it started."""
         self.config = config
 
-    @staticmethod
-    def _flatpak_available() -> bool:
+    _flatpak_cache: Optional[tuple[float, bool]] = None
+
+    @classmethod
+    def _flatpak_available(cls) -> bool:
         """True when gpu-screen-recorder is installed as a Flathub flatpak."""
+        now = time.monotonic()
+        if cls._flatpak_cache is not None and (now - cls._flatpak_cache[0]) < 60.0:
+            return cls._flatpak_cache[1]
         if not shutil.which("flatpak"):
+            cls._flatpak_cache = (now, False)
             return False
         try:
+            env = host_process_env()
+            env["FLATPAK_SKIP_UPDATE_CHECK"] = "1"
             probe = subprocess.run(
                 ["flatpak", "info", "com.dec05eba.gpu_screen_recorder"],
                 capture_output=True, timeout=8,
-                env={**os.environ, "FLATPAK_SKIP_UPDATE_CHECK": "1"},
+                env=env,
             )
-            return probe.returncode == 0
+            available = probe.returncode == 0
         except Exception:
-            return False
+            available = False
+        cls._flatpak_cache = (now, available)
+        return available
 
     @staticmethod
     def get_backend_type() -> str:
@@ -139,16 +149,20 @@ class GpuRecorderService:
             ("flatpak (Flathub)", "flatpak install flathub com.dec05eba.gpu_screen_recorder"),
         ]
 
-    @staticmethod
-    def get_available_monitors() -> List[tuple[str, str]]:
+    @classmethod
+    def get_available_monitors(cls) -> List[tuple[str, str]]:
         """List monitors recognized by gpu-screen-recorder or system."""
         monitors = [
             ("screen", "Current / Active Screen (Default)"),
             ("focused", "Focused Game Window"),
         ]
-        if shutil.which("gpu-screen-recorder"):
+        prefix = cls.get_command_prefix()
+        if prefix or shutil.which("gpu-screen-recorder"):
+            cmd = (prefix if prefix else ["gpu-screen-recorder"]) + ["--list-monitors"]
             try:
-                out = subprocess.check_output(["gpu-screen-recorder", "--list-monitors"], text=True, stderr=subprocess.DEVNULL, timeout=4)
+                out = subprocess.check_output(
+                    cmd, text=True, stderr=subprocess.DEVNULL, timeout=4, env=host_process_env()
+                )
                 for line in out.strip().splitlines():
                     if "|" in line:
                         m_name, m_res = line.split("|", 1)
@@ -163,7 +177,10 @@ class GpuRecorderService:
         devices = [("default_output", "Default Desktop / Game Audio")]
         if shutil.which("pactl"):
             try:
-                out = subprocess.check_output(["pactl", "list", "sources"], text=True, stderr=subprocess.DEVNULL, timeout=4)
+                out = subprocess.check_output(
+                    ["pactl", "list", "sources"],
+                    text=True, stderr=subprocess.DEVNULL, timeout=4, env=host_process_env(),
+                )
                 current_name = ""
                 current_desc = ""
                 for line in out.splitlines():
@@ -188,7 +205,10 @@ class GpuRecorderService:
         ]
         if shutil.which("pactl"):
             try:
-                out = subprocess.check_output(["pactl", "list", "sources"], text=True, stderr=subprocess.DEVNULL, timeout=4)
+                out = subprocess.check_output(
+                    ["pactl", "list", "sources"],
+                    text=True, stderr=subprocess.DEVNULL, timeout=4, env=host_process_env(),
+                )
                 current_name = ""
                 current_desc = ""
                 for line in out.splitlines():
@@ -208,16 +228,18 @@ class GpuRecorderService:
     get_audio_devices = get_audio_output_devices
 
     @staticmethod
-    def launch_terminal_installer(parent=None) -> bool:
-        """Launches an interactive terminal to install gpu-screen-recorder (paru/yay/flatpak)."""
-        if shutil.which("paru"):
-            cmd_str = "paru -S gpu-screen-recorder"
-        elif shutil.which("yay"):
-            cmd_str = "yay -S gpu-screen-recorder"
-        elif shutil.which("flatpak"):
-            cmd_str = "flatpak install flathub com.dec05eba.gpu_screen_recorder"
-        else:
-            cmd_str = "sudo pacman -S gpu-screen-recorder"
+    def launch_terminal_installer(parent=None, install_command: Optional[str] = None) -> bool:
+        """Launches an interactive terminal to install gpu-screen-recorder."""
+        cmd_str = (install_command or "").strip()
+        if not cmd_str:
+            if shutil.which("paru"):
+                cmd_str = "paru -S gpu-screen-recorder"
+            elif shutil.which("yay"):
+                cmd_str = "yay -S gpu-screen-recorder"
+            elif shutil.which("flatpak"):
+                cmd_str = "flatpak install flathub com.dec05eba.gpu_screen_recorder"
+            else:
+                cmd_str = "sudo pacman -S gpu-screen-recorder"
         terminal_candidates = [
             ["konsole", "-e", "bash", "-c", f"{cmd_str}; echo; read -p 'Press Enter to close...'"],
             ["alacritty", "-e", "bash", "-c", f"{cmd_str}; echo; read -p 'Press Enter to close...'"],
@@ -235,13 +257,32 @@ class GpuRecorderService:
     def is_running(self) -> bool:
         return self.process is not None and self.process.poll() is None
 
+    @staticmethod
+    def _pick_ffmpeg_video_codec(codec_pref: str) -> str:
+        """Select a working ffmpeg encoder, preferring NVENC when NVIDIA device is present and falling back to software."""
+        has_nvidia = os.path.exists("/dev/nvidia0")
+        pref = (codec_pref or "auto").lower()
+        if has_nvidia:
+            if pref == "hevc":
+                return "hevc_nvenc"
+            if pref == "av1":
+                return "av1_nvenc"
+            return "h264_nvenc"
+        if pref == "hevc":
+            return "libx265"
+        if pref == "av1":
+            return "libsvtav1"
+        return "libx264"
+
     def build_command(self, output_path: str, is_replay: bool = False, backend: Optional[str] = None) -> List[str]:
         """Build execution arguments for active recorder engine with output/input audio mixing."""
         active_backend = backend or self.get_backend_type()
 
         if active_backend == "gpu-screen-recorder":
             target_w = self.config.target_screen or "screen"
-            cmd = self.get_command_prefix() + ["gpu-screen-recorder", "-w", target_w, "-f", "60", "-c", "mp4"]
+            prefix = self.get_command_prefix()
+            base_cmd = prefix if prefix else ["gpu-screen-recorder"]
+            cmd = base_cmd + ["-w", target_w, "-f", "60", "-c", "mp4"]
 
             # Codec
             if self.config.codec and self.config.codec != "auto":
@@ -286,19 +327,13 @@ class GpuRecorderService:
                 cmd.extend(["--history", str(self.config.history_seconds)])
             return cmd
 
-        else:  # ffmpeg universal fallback with hardware NVENC auto-detection & multi-audio mixing
-            vcodec = "h264_nvenc"
-            if self.config.codec == "hevc":
-                vcodec = "hevc_nvenc"
-            elif self.config.codec == "av1":
-                vcodec = "av1_nvenc"
-            elif self.config.codec == "avc":
-                vcodec = "h264_nvenc"
-
+        else:  # ffmpeg universal fallback with encoder auto-detection & multi-audio mixing
+            vcodec = self._pick_ffmpeg_video_codec(self.config.codec)
             bitrate_val = self.config.bitrate or "12M"
+            display = os.environ.get("DISPLAY") or ":0.0"
             cmd = [
                 "ffmpeg", "-y", "-f", "x11grab", "-framerate", "60",
-                "-i", ":0.0"
+                "-i", display
             ]
 
             out_audio = self.config.audio_device if (self.config.audio and self.config.audio_device) else ""

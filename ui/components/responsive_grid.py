@@ -91,7 +91,8 @@ class ResponsiveGridContainer(QWidget):
                 self._last_columns = None
                 return
 
-            available_width = max(1, self.width() - 20)
+            margins = self.grid_layout.contentsMargins()
+            available_width = max(1, self.width() - (margins.left() + margins.right()))
             cols = max(1, available_width // (self.card_width + self.spacing))
 
             # Apply column changes immediately. A long reflow animation fights

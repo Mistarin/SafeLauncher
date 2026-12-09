@@ -198,7 +198,10 @@ def download_and_apply_appimage_update(
         response = resp
         resp.raise_for_status()
 
-        total_bytes = int(resp.headers.get("content-length", 0))
+        try:
+            total_bytes = int(resp.headers.get("content-length") or 0)
+        except (TypeError, ValueError):
+            total_bytes = 0
         downloaded = 0
 
         with open(temp_path, "wb") as f:
@@ -260,15 +263,20 @@ def download_and_apply_appimage_update(
 
 
 def restart_application() -> None:
-    """Flush stdio and re-execute SafeLauncher process cleanly."""
+    """Flush stdio and re-execute SafeLauncher process cleanly with sanitized host env."""
+    from core.host_process import host_process_env
+
     sys.stdout.flush()
     sys.stderr.flush()
+    env = host_process_env()
 
     if is_appimage():
         appimage_path = os.environ["APPIMAGE"]
-        os.execl(appimage_path, appimage_path, *sys.argv[1:])
+        env.pop("APPDIR", None)
+        env.pop("APPIMAGE", None)
+        os.execve(appimage_path, [appimage_path, *sys.argv[1:]], env)
     else:
-        os.execl(sys.executable, sys.executable, *sys.argv)
+        os.execve(sys.executable, [sys.executable, *sys.argv], env)
 
 
 class UpdateCheckWorker(SafeQThread):
@@ -289,9 +297,9 @@ class UpdateCheckWorker(SafeQThread):
 class UpdateDownloadWorker(SafeQThread):
     """Background worker thread to download AppImage with progress reports."""
 
-    progress = pyqtSignal(int, int)  # (downloaded_bytes, total_bytes)
-    finished = pyqtSignal(str)       # target_path
-    failed = pyqtSignal(str)         # error message
+    progress = pyqtSignal(int, int)       # (downloaded_bytes, total_bytes)
+    download_finished = pyqtSignal(str)   # target_path (does not shadow QThread.finished)
+    failed = pyqtSignal(str)              # error message
 
     def __init__(self, asset_url: str, target_path: Optional[str] = None, parent=None):
         super().__init__(parent)
@@ -307,7 +315,7 @@ class UpdateDownloadWorker(SafeQThread):
                 cancel_callback=self.isInterruptionRequested,
             )
             if not self.isInterruptionRequested():
-                self.finished.emit(target)
+                self.download_finished.emit(target)
         except Exception as e:
             logger.error(f"AppImage update download failed: {e}")
             if not self.isInterruptionRequested():

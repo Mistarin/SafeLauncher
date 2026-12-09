@@ -59,7 +59,7 @@ class StorageSettingsPage(QScrollArea):
         form_disk.addRow("Drive Available Space:", QLabel(f"{format_size(free_drive)} free out of {format_size(total_drive)}"))
 
         # Asynchronously calculate sandbox directory size without blocking dialog opening.
-        # A queued signal marshals the result onto the GUI thread — QTimer must never
+        # A queued signal marshals the result onto the GUI thread; QTimer must never
         # be started from a foreign thread.
         inputs.sandbox_size_ready.connect(inputs.on_sandbox_size_ready)
         size_worker = [None]

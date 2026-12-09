@@ -97,7 +97,11 @@ class SecuritySettingsPage(QScrollArea):
 
         for i, cache in enumerate(report.gpu_caches):
             gpu_grid.addWidget(QLabel(f"{cache['name']} ({cache['path']}):"), i, 0)
-            status_str = f"Available ({cache['size_formatted']})" if cache['exists'] else "Not created yet"
+            size_fmt = str(cache.get("size_formatted") or "").strip()
+            if cache["exists"]:
+                status_str = size_fmt if size_fmt.lower() == "available" else f"Available ({size_fmt})"
+            else:
+                status_str = "Not created yet"
             gpu_grid.addWidget(QLabel(status_str), i, 1)
 
         layout.addLayout(gpu_grid)

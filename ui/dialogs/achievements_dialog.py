@@ -193,7 +193,7 @@ class AppleAchievementCard(QFrame):
         self.title_lbl.setWordWrap(True)
         self.title_lbl.setMinimumWidth(0)
         self.title_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        self.title_lbl.setToolTip(str(display_name))
+        self.title_lbl.setToolTip("Secret Achievement" if (hidden and not self.revealed) else str(display_name))
         header_row.addWidget(self.title_lbl)
         text_layout.addLayout(header_row)
 
@@ -235,7 +235,7 @@ class AppleAchievementCard(QFrame):
         self.desc_lbl.setWordWrap(True)
         self.desc_lbl.setMinimumWidth(0)
         self.desc_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        self.desc_lbl.setToolTip(str(description))
+        self.desc_lbl.setToolTip(desc_text)
         text_layout.addWidget(self.desc_lbl)
 
         layout.addLayout(text_layout, 1)
@@ -318,11 +318,15 @@ class AppleAchievementCard(QFrame):
         else:
             time_line = "<p style='color: #A1A1AA; font-weight: bold; margin-top: 6px;'>Locked</p>"
 
+        masked = bool(hidden and not self.revealed)
+        tip_title = "Secret Achievement" if masked else display_name
+        tip_desc = "Details for this achievement are hidden until unlocked in gameplay." if masked else description
+        api_row = "" if masked else f"<p style='color: #94949E; font-size: 9px; margin: 4px 0 0 0;'>API Name: <code>{html.escape(api_name)}</code></p>"
         tip_html = f"""
         <div style='background-color: #1C1C1E; color: #FFFFFF; font-family: sans-serif; padding: 4px;'>
-            <b style='font-size: 13px; color: #F5F5F7;'>{html.escape(display_name)}</b>
-            <p style='color: #A1A1AA; font-size: 11px; margin: 4px 0 0 0;'>{html.escape(description)}</p>
-            <p style='color: #71717A; font-size: 9px; margin: 4px 0 0 0;'>API Name: <code>{html.escape(api_name)}</code></p>
+            <b style='font-size: 13px; color: #F5F5F7;'>{html.escape(tip_title)}</b>
+            <p style='color: #A1A1AA; font-size: 11px; margin: 4px 0 0 0;'>{html.escape(tip_desc)}</p>
+            {api_row}
             {time_line}
         </div>
         """
@@ -356,10 +360,11 @@ class AppleAchievementCard(QFrame):
                     }
                 """)
         else:
+            hidden_desc = "Details for this achievement are hidden until unlocked in gameplay."
             self.title_lbl.setText("Secret Achievement")
-            self.desc_lbl.setText("Details for this achievement are hidden until unlocked in gameplay.")
-            self.title_lbl.setToolTip(str(display_name))
-            self.desc_lbl.setToolTip(str(desc_text))
+            self.desc_lbl.setText(hidden_desc)
+            self.title_lbl.setToolTip("Secret Achievement")
+            self.desc_lbl.setToolTip(hidden_desc)
             if hasattr(self, "btn_reveal"):
                 self.btn_reveal.setText("Reveal")
                 self.btn_reveal.setStyleSheet("""
@@ -377,6 +382,7 @@ class AppleAchievementCard(QFrame):
                         color: #FFFFFF;
                     }
                 """)
+        self._update_rich_tooltip()
 
 
 # Backward compatibility alias
@@ -803,6 +809,9 @@ class AchievementsDialog(PopupDialog):
         self.combo_sort.addItem("Default Order", "default")
         self.combo_sort.addItem("Unlocked First", "unlocked_first")
         self.combo_sort.addItem("Name (A-Z)", "name_asc")
+        initial_sort_idx = self.combo_sort.findData(self.sort_mode)
+        if initial_sort_idx >= 0:
+            self.combo_sort.setCurrentIndex(initial_sort_idx)
         self.combo_sort.currentIndexChanged.connect(self._on_sort_changed)
         controls_layout.addWidget(self.combo_sort)
 

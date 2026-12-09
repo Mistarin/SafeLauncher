@@ -140,6 +140,7 @@ class ActivityDrawer(QFrame):
             )
 
         if operation.state == "stopping":
+            widget.action_button.setVisible(True)
             widget.action_button.setText("Stopping…")
             widget.action_button.setEnabled(False)
             try:
@@ -147,6 +148,7 @@ class ActivityDrawer(QFrame):
             except (TypeError, RuntimeError):
                 pass
         elif operation.active and operation.cancel is not None:
+            widget.action_button.setVisible(True)
             widget.action_button.setText("Cancel")
             widget.action_button.setEnabled(True)
             try:
@@ -155,6 +157,7 @@ class ActivityDrawer(QFrame):
                 pass
             widget.action_button.clicked.connect(lambda _checked=False, oid=operation.operation_id: self.registry.cancel(oid))
         elif operation.state == "failed" and operation.retry is not None:
+            widget.action_button.setVisible(True)
             widget.action_button.setText("Retry")
             widget.action_button.setEnabled(True)
             try:
@@ -165,6 +168,7 @@ class ActivityDrawer(QFrame):
         else:
             widget.action_button.setText("")
             widget.action_button.setEnabled(False)
+            widget.action_button.setVisible(False)
 
         # QListWidget does not infer an item row's height from an embedded
         # widget. Without an explicit size hint, wrapped activity messages

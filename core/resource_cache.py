@@ -15,7 +15,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from core.logger import get_logger
 from core.request_contracts import RequestKey
+
+logger = get_logger("ResourceCache")
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,12 +113,12 @@ class ResourceCache:
                     try:
                         self._write_atomic(self._path_for(key), document)
                         self._trim_disk()
-                    except (OSError, TypeError, ValueError):
-                        # A cache write must never turn a successful network
-                        # result into a failed resource. Keep the bounded
-                        # memory entry and degrade this cache instance to
-                        # memory-only if its disk has become unavailable.
+                    except OSError as exc:
+                        # Degrade to memory-only when the cache directory is unwritable.
+                        logger.debug("Disabling disk cache after write error for %s: %s", key.cache_key(), exc)
                         self.directory = None
+                    except (TypeError, ValueError) as exc:
+                        logger.debug("Skipping unserializable disk cache entry %s: %s", key.cache_key(), exc)
             return entry
 
     def remove(self, key: RequestKey) -> None:

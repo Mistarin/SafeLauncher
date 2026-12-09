@@ -89,7 +89,8 @@ class PopupPropertyConsistencyTests(unittest.TestCase):
         hint.deleteLater()
 
     def test_settings_uses_shared_section_surfaces_and_contrasting_fields(self):
-        dialog = UserSettingsDialog("Player", parent=None)
+        with patch("ui.dialogs.settings_dialog.is_desktop_entry_installed", return_value=False):
+            dialog = UserSettingsDialog("Player", parent=None)
         try:
             dialog.show()
             self.app.processEvents()

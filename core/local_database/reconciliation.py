@@ -323,7 +323,14 @@ class IdentityReconciler:
                                     unlock_time = min(current_time, incoming_time)
                                 else:
                                     unlock_time = max(current_time, incoming_time)
-                                provenance = _first_text(current[9], achievement[9]) or "unknown"
+                                from core.achievement_models import provenance_priority
+                                cur_prov = str(current[9] or "").strip() or "unknown"
+                                inc_prov = str(achievement[9] or "").strip() or "unknown"
+                                provenance = (
+                                    inc_prov
+                                    if provenance_priority(inc_prov) > provenance_priority(cur_prov)
+                                    else cur_prov
+                                )
                                 self.conn.execute(
                                     """UPDATE achievements SET
                                            app_id = COALESCE(NULLIF(app_id, ''), ?),

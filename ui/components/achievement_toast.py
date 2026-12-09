@@ -178,8 +178,11 @@ class AchievementToast(QWidget):
         self._relayout_toasts()
         self.fade_anim.start()
 
-        # Auto-dismiss timer
-        QTimer.singleShot(self.duration_ms, self._fade_out)
+        # Auto-dismiss timer owned by self so early close/deletion cancels it cleanly.
+        self._dismiss_timer = QTimer(self)
+        self._dismiss_timer.setSingleShot(True)
+        self._dismiss_timer.timeout.connect(self._fade_out)
+        self._dismiss_timer.start(self.duration_ms)
 
     def _watch_anchor_screen(self):
         parent = self._anchor_parent
@@ -212,12 +215,6 @@ class AchievementToast(QWidget):
             except (TypeError, RuntimeError):
                 pass
         self._screen_connections.clear()
-        if self._window_screen_signal is not None:
-            try:
-                self._window_screen_signal.disconnect(self._on_parent_screen_changed)
-            except (TypeError, RuntimeError):
-                pass
-            self._window_screen_signal = None
         self._watched_screen = screen or self._screen_for_anchor()
         if self._watched_screen is not None:
             for signal in (

@@ -164,9 +164,11 @@ class CloudOperationService:
         timeout_seconds: float | None = None,
     ) -> RequestSpec:
         context = self.current_context()
-        request_generation = context.generation if generation is None else int(generation)
+        key = self.key_for(target, operation, context=context)
+        base_gen = context.generation if generation is None else int(generation)
+        request_generation = max(base_gen, int(self.request_manager.state(key).generation))
         return RequestSpec(
-            self.key_for(target, operation, context=context),
+            key,
             loader,
             priority=priority,
             retry_policy=self._retry_policy(),
@@ -220,7 +222,7 @@ class CloudOperationService:
             operation_name = str(operation or "").split(":", 1)[0]
             mutated = operation_name in {"upload", "restore", "restore-with-preflight"}
             if operation_name == "exit-sync":
-                mutated = isinstance(value, dict) and value.get("outcome") == "uploaded"
+                mutated = isinstance(value, dict) and value.get("outcome") in {"uploaded", "restored"}
             if succeeded and mutated:
                 try:
                     from core.cloud_repository import CloudSaveRepository

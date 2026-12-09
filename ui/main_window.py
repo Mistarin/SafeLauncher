@@ -1226,12 +1226,12 @@ class MainWindow(QMainWindow):
 
         footer_layout.addStretch()
 
-        # Kept for test and event compatibility; hidden from footer
-        self.btn_toggle_collections = QPushButton("Collections")
+        # Kept for test and event compatibility; parented to MainWindow so they never become orphan OS windows.
+        self.btn_toggle_collections = QPushButton("Collections", self)
         self.btn_toggle_collections.setVisible(False)
         self.btn_toggle_collections.clicked.connect(self._toggle_collections_panel)
 
-        self.btn_reveal_detail = QPushButton(" Details")
+        self.btn_reveal_detail = QPushButton(" Details", self)
         self.btn_reveal_detail.setIcon(get_icon("ph.caret-double-left-bold", color=TEXT_SECONDARY))
         self.btn_reveal_detail.setIconSize(QSize(13, 13))
         self.btn_reveal_detail.setToolTip("Open game details panel")
@@ -1754,7 +1754,7 @@ class MainWindow(QMainWindow):
                     pass
             self._mark_cloud_offline()
             if now_offline and not was_offline:
-                self._show_toast("Offline mode enabled — using cached and local data only.")
+                self._show_toast("Offline mode enabled: using cached and local data only.")
             return
 
         if was_offline:
@@ -1762,7 +1762,7 @@ class MainWindow(QMainWindow):
             if callable(start_monitor):
                 start_monitor()
             self._set_network_checking()
-            self._show_toast("Online Mode enabled — checking internet connection.")
+            self._show_toast("Online Mode enabled: checking internet connection.")
             self._refresh_library()
             self._start_cloud_poll_timer()
             # Do not let an unavailable account snapshot survive a policy
@@ -2262,7 +2262,7 @@ class MainWindow(QMainWindow):
             if hasattr(self, "compact_container"):
                 self.compact_container.game_page.refresh_media_state()
 
-            # Only announce an actual rename — this handler also runs when the
+            # Only announce an actual rename; this handler also runs when the
             # user only touched recorder/screenshot settings.
             if self.user_name != previous_name:
                 self._show_toast(f"Display name changed to {self.user_name}.")
@@ -2293,7 +2293,7 @@ class MainWindow(QMainWindow):
         Drops the listing cache, the backend singleton (its data key belongs
         to the previous deployment) and every per-game status. Badges go
         neutral and the batch worker re-derives everything against the new
-        configuration — the UI must never keep claiming the old
+        configuration, so the UI must never keep claiming the old
         connected/disconnected state.
         """
         self.cloud_account_service.reset_backend()
@@ -2313,7 +2313,7 @@ class MainWindow(QMainWindow):
                 self.library_view_host.update_cloud_status(game_id, None)
         if self.selected_game:
             self.detail_cloud_status.setText("<font color='#71717A'>Cloud Save: checking…</font>")
-            self.detail_cloud_status.setToolTip("Cloud settings changed — re-checking.")
+            self.detail_cloud_status.setToolTip("Cloud settings changed, re-checking.")
             if hasattr(self, "detail_cloud_metadata"):
                 self.detail_cloud_metadata.clear()
                 self.detail_cloud_metadata.setVisible(False)
@@ -2822,14 +2822,10 @@ class MainWindow(QMainWindow):
         self._refresh_library()
 
     def _setup_library_shortcuts(self) -> None:
-        """Install safe, non-destructive shortcuts for everyday library work."""
+        """Install safe, non-destructive shortcuts without intercepting button or input Return/Space."""
         self._library_shortcuts = []
         bindings = (
             ("Ctrl+K", self._focus_library_search),
-            ("/", self._focus_library_search),
-            ("Return", self._shortcut_launch_selected),
-            ("Space", self._shortcut_toggle_favorite),
-            ("R", self._shortcut_rescan),
             ("Ctrl+R", self._refresh_library),
             ("Ctrl+1", lambda: self._set_library_view_mode("compact")),
             ("Ctrl+2", lambda: self._set_library_view_mode("grid")),
@@ -3396,7 +3392,7 @@ class MainWindow(QMainWindow):
                 break
         self._update_detail_panel()
         self._update_compact_game_page()
-        if self.library_view_mode not in ("compact", "steam") and open_detail:
+        if self.library_view_mode not in ("compact", "steam") and open_detail and not additive:
             self._open_game_detail(game_id)
 
     def _on_escape_pressed(self):
@@ -3450,14 +3446,18 @@ class MainWindow(QMainWindow):
         # Achievements
         try:
             achievement_projection, all_achs = self.achievement_persistence_service.stats_and_schema(game_id)
-            if achievement_projection and achievement_projection.total > 0:
+            if achievement_projection and achievement_projection.total_count > 0:
                 badges = []
                 unlocked_achs = [a for a in all_achs if a.get("unlocked")]
                 for ach in unlocked_achs[:6]:
                     icon_p = ach.get("icon_path")
                     if icon_p and os.path.exists(icon_p):
                         badges.append(QPixmap(icon_p))
-                detail_page.set_achievements(achievement_projection.unlocked, achievement_projection.total, badges)
+                detail_page.set_achievements(
+                    achievement_projection.unlocked_count,
+                    achievement_projection.total_count,
+                    badges,
+                )
             else:
                 detail_page.set_achievements(0, 0)
         except Exception as e:
@@ -3812,7 +3812,7 @@ class MainWindow(QMainWindow):
             self.gpu_recorder_config.capture_hotkey or "F9": "toggle_recording",
         }
         replay_key = self.gpu_recorder_config.replay_hotkey or "F10"
-        # Only register when distinct — the listener binds one action per key.
+        # Only register when distinct; the listener binds one action per key.
         if all(key != replay_key for key in bindings):
             bindings[replay_key] = "save_replay"
         self.global_hotkeys.update_bindings(bindings)
@@ -4050,9 +4050,9 @@ class MainWindow(QMainWindow):
             game_name = self.selected_game[1] if isinstance(self.selected_game, tuple) else getattr(self.selected_game, 'name', 'unknown')
 
         if self.gpu_recorder_config.mode == "replay_buffer":
-            # In replay buffer mode this button always means SAVE CLIP — never stop
+            # In replay buffer mode this button always means save clip, never stop
             if not rec_svc.is_running():
-                # Buffer hasn't started yet — start it silently
+                # Buffer hasn't started yet; start it silently
                 if rec_svc.start_recording(game_name, is_replay=True):
                     self._show_toast("Replay buffer started. It will keep running until the game is closed.")
                     show_ingame_notification(
@@ -4067,7 +4067,7 @@ class MainWindow(QMainWindow):
                     self._show_toast("Failed to start replay buffer.", is_error=True)
                     show_ingame_notification("Replay Buffer Failed", "Could not start recorder", icon_type="warning", enabled=self.gpu_recorder_config.in_game_overlay, target_screen=self.gpu_recorder_config.target_screen)
             else:
-                # Buffer is running — save a clip
+                # Buffer is running; save a clip
                 if rec_svc.save_replay_clip():
                     self._show_toast("Saved replay clip to videos folder.")
                     show_ingame_notification("Replay Clip Saved", "Clip written to Videos", icon_type="replay", enabled=self.gpu_recorder_config.in_game_overlay, play_sound=True, target_screen=self.gpu_recorder_config.target_screen)
@@ -4183,7 +4183,7 @@ class MainWindow(QMainWindow):
             if hasattr(self, "nav_updates") and self.nav_updates is not None:
                 self.nav_updates.setEnabled(True)
                 self.nav_updates.setText(" Check for Updates (offline)")
-            self._show_toast("Offline mode enabled — Steam update checks are disabled.")
+            self._show_toast("Offline mode enabled: Steam update checks are disabled.")
             return
         games = self.library_service.read_games()
         pending = [0]
@@ -4200,7 +4200,7 @@ class MainWindow(QMainWindow):
                     self.nav_updates.setEnabled(True)
                     if getattr(self, "_updates_offline", False):
                         self.nav_updates.setText(" Check for Updates (offline)")
-                        self._show_toast("Update check finished — offline, results unavailable.")
+                        self._show_toast("Update check finished (offline, results unavailable).")
                     else:
                         self.nav_updates.setText(" Check for Updates")
                         self._show_toast("Steam update check complete.")
@@ -4434,7 +4434,7 @@ class MainWindow(QMainWindow):
             else:
                 self.nav_updates.setText(" Check for Updates")
         if getattr(self, "_updates_offline", False):
-            self._show_toast("Update check finished — offline; showing last known results where available.")
+            self._show_toast("Update check finished (offline); showing last known results where available.")
         else:
             self._show_toast("Steam update check complete.")
 
@@ -4571,7 +4571,7 @@ class MainWindow(QMainWindow):
                 "<tr><td></td><td align='center'><font color='#71717A'>LOCAL</font></td>"
                 "<td align='center'><font color='#71717A'>STEAM</font></td></tr>"
                 f"<tr><td><font color='#A1A1AA'>Display version</font></td><td align='center'><b>{escape(str(version_override))}</b></td>"
-                f"<td align='center'><font color='#71717A'>—</font></td></tr>"
+                f"<td align='center'><font color='#94949E'>--</font></td></tr>"
                 f"<tr><td><font color='#A1A1AA'>Steam AppID</font></td><td colspan='2' align='center'><b>{escape(steam_app_id)}</b></td></tr>"
                 f"<tr><td><font color='#A1A1AA'>Build</font></td><td align='center'><b>{escape(str(local_build_id))}</b>{local_build_found_suffix}</td>"
                 f"<td align='center'><b>{escape(str(latest_build_id))}</b></td></tr>"
@@ -4839,10 +4839,10 @@ class MainWindow(QMainWindow):
             return
         if not getattr(self, "_updates_offline", False):
             self._updates_offline = True
-            self._show_toast("No internet connection — update checks are unavailable.")
+            self._show_toast("No internet connection: update checks are unavailable.")
             if hasattr(self, "nav_updates") and self.nav_updates is not None:
                 self.nav_updates.setText(" Check for Updates (offline)")
-        reason = "Offline — update check not performed"
+        reason = "Offline: update check not performed"
         self._set_network_status(
             True,
             "No internet connection. Showing the last known game-version result when available.",
@@ -4875,7 +4875,7 @@ class MainWindow(QMainWindow):
         if self.selected_game and self.selected_game[0] == game_id:
             if hasattr(self, "detail_update_spinner"):
                 self.detail_update_spinner.stop()
-            self.lbl_detail_update.setText("<font color='#71717A'>Offline — update check not performed</font>")
+            self.lbl_detail_update.setText("<font color='#94949E'>Offline: update check not performed</font>")
             self._render_update_date_detail(0, 0, False)
             self.lbl_detail_update.setStyleSheet("background: #202024; color: #A1A1AA; border: 1px solid #2A2A2E; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 500;")
             steam_app_id = str(self.selected_game[6]).strip() if len(self.selected_game) > 6 and self.selected_game[6] else "Not linked"
@@ -5435,46 +5435,14 @@ class MainWindow(QMainWindow):
 
         self.detail_panel.setVisible(False)
         self.btn_reveal_detail.setVisible(False)
-        return
 
-        # Update Inspector Cover Art Preview (2:3 Portrait Cover)
-        if banner_url and os.path.exists(banner_url):
-            pix = QPixmap(banner_url)
-            if not pix.isNull():
-                scaled_cover = pix.scaled(QSize(180, 270), Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
-                rounded_cover = create_rounded_pixmap(scaled_cover, QSize(180, 270), radius=12)
-                self.detail_cover.setPixmap(rounded_cover)
-            else:
-                self.detail_cover.setPixmap(QPixmap())
-                self.detail_cover.setText(name)
-        else:
-            self.detail_cover.setPixmap(QPixmap())
-            self.detail_cover.setText(name)
-
-        self.detail_title.setText(name)
-        self.detail_playtime.setText(GameBannerWidget._format_playtime(playtime_seconds))
-        self.detail_last_played.setText(self._format_last_played(last_played_ts))
-
-        # Disk Size: check in-memory LRU cache first to avoid re-scanning multi-GB folders
-        cached_size = peek_dir_size(path) if (path and os.path.exists(path)) else None
-        if cached_size is not None:
-            self.detail_disk_size.setText(f"Size: {format_size(cached_size)}")
-        elif path and os.path.exists(path):
-            self.detail_disk_size.setText("Size: Calculating...")
-            disk_thread = DiskSizeFetcherThread(game_id, path, parent=self)
-            disk_thread.disk_size_calculated.connect(self._on_disk_size_calculated)
-            self._track_metadata_fetcher(disk_thread)
-        else:
-            self.detail_disk_size.setText("Size: --")
-
-        # Cloud Save status: instant render from cache if available, background refresh only if stale (> 30 min)
+        # Keep on-selection data refreshes active for both Compact and Grid detail views.
         import time
+        now = time.time()
         cloud_context = self.cloud_status_service.current_context()
         cached_save = self.cloud_save_status_cache.get(game_id)
-        now = time.time()
         last_checked = self.save_state_store.checked_at(game_id)
         is_stale = (now - last_checked) > 1800  # 30 mins
-
         network_allowed = cloud_context.network_allowed
         cloud_auth_required = (
             network_allowed
@@ -5490,54 +5458,17 @@ class MainWindow(QMainWindow):
             cached_save = self.cloud_save_status_cache.get(game_id)
             is_stale = False
 
-        if MainWindow._cloud_auto_sync_in_flight(self, game_id):
-            cached_local = cached_save[1] if cached_save else None
-            cached_cloud = cached_save[2] if cached_save else None
-            self._render_cloud_status(
-                game_id,
-                SyncStatus.SYNCING,
-                cached_local,
-                cached_cloud,
-                stale=False,
-            )
-        elif cached_save is not None:
-            c_status, c_local, c_cloud = cached_save
-            self._render_cloud_status(
-                game_id,
-                c_status,
-                c_local,
-                c_cloud,
-                stale=is_stale or c_status in {
-                    SyncStatus.CLOUD_OFFLINE,
-                    SyncStatus.CLOUD_UNAVAILABLE,
-                },
-            )
-        else:
-            if not network_allowed:
-                if hasattr(self, "detail_cloud_spinner"):
-                    self.detail_cloud_spinner.stop()
-                self.detail_cloud_status.setText("Cloud Save: Offline mode")
-                self.detail_cloud_status.setToolTip("Offline mode is enabled; using local/cached data only.")
-            else:
-                if hasattr(self, "detail_cloud_spinner"):
-                    self.detail_cloud_spinner.start()
-                self.detail_cloud_status.setText("Cloud Save: Checking...")
-                self.detail_cloud_status.setToolTip("Checking save sync status...")
-            if hasattr(self, "detail_cloud_metadata"):
-                self.detail_cloud_metadata.clear()
-                self.detail_cloud_metadata.setVisible(False)
-            if hasattr(self, "btn_detail_cloud_restore"):
-                self.btn_detail_cloud_restore.hide()
-
         cached_cloud_status = cached_save[0] if cached_save else None
         cloud_status_needs_refresh = cached_cloud_status in {
             SyncStatus.CLOUD_OFFLINE,
             SyncStatus.CLOUD_UNAVAILABLE,
         }
-        if network_allowed and not cloud_auth_required and not MainWindow._cloud_auto_sync_in_flight(self, game_id) and (
-            cached_save is None or is_stale or cloud_status_needs_refresh
+        if (
+            network_allowed
+            and not cloud_auth_required
+            and not MainWindow._cloud_auto_sync_in_flight(self, game_id)
+            and (cached_save is None or is_stale or cloud_status_needs_refresh)
         ):
-            self._set_detail_cloud_checking()
             self._spawn_status_fetchers(
                 [(game_id, name, path or "", str(steam_id or ""))],
                 lambda gid, status, local, cloud: self._on_cloud_save_status_calculated(
@@ -5559,40 +5490,26 @@ class MainWindow(QMainWindow):
             steam_id=str(steam_id or ""),
             latest_build_id=known_latest,
         )
-        self.lbl_detail_update.setText("Checking Steam…" if network_allowed else "Offline mode")
-        if hasattr(self, "detail_update_spinner"):
-            if network_allowed:
-                self.detail_update_spinner.start()
-            else:
-                self.detail_update_spinner.stop()
-        self._render_update_date_detail(0, 0, False)
-        self.lbl_detail_update.setStyleSheet("background: #202024; color: #F4F4F5; border: 1px solid #2A2A2E; border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: bold;")
-        self.lbl_detail_versions.setText(
-            "Checking current and Steam versions…"
-            if network_allowed else "Offline mode — cached data only"
-        )
-        self.lbl_detail_versions.setToolTip("")
-        self.btn_retry_steam.setVisible(False)
-        self.latest_checked_build_id = ""
-        self.latest_checked_build_date = 0
         steam_last_checked = self.library_metadata_state.steam_build_checked_at.get(game_id, 0)
         steam_is_stale = (now - steam_last_checked) > 7200  # 2 hours
-
-        steam_id = normalize_steam_app_id(steam_id)
-        if (network_allowed and steam_id
-                and (game_id not in self.metadata_attempted_builds or steam_is_stale)
-                and (
-                    self.request_manager is not None
-                    or not any(
-                        isinstance(fetcher, SteamBuildFetcher) and fetcher.game_id == game_id
-                        for fetcher in self.metadata_fetchers
-                    )
-                )):
+        norm_steam_id = normalize_steam_app_id(steam_id)
+        if (
+            network_allowed
+            and norm_steam_id
+            and (game_id not in self.metadata_attempted_builds or steam_is_stale)
+            and (
+                self.request_manager is not None
+                or not any(
+                    isinstance(fetcher, SteamBuildFetcher) and fetcher.game_id == game_id
+                    for fetcher in self.metadata_fetchers
+                )
+            )
+        ):
             self.metadata_attempted_builds.add(game_id)
             if self.request_manager is not None:
                 self._request_managed_steam_build(
                     game_id,
-                    str(steam_id),
+                    str(norm_steam_id),
                     local_build_id,
                     local_build_date,
                     priority=RequestPriority.CRITICAL,
@@ -5600,51 +5517,25 @@ class MainWindow(QMainWindow):
             else:
                 fetcher = SteamBuildFetcher(
                     game_id,
-                    steam_id,
+                    norm_steam_id,
                     local_build_id,
                     local_build_date,
                     parent=self,
                 )
                 fetcher.update_checked.connect(
-                    lambda gid, bid, bdate, available, app_id=steam_id:
+                    lambda gid, bid, bdate, available, app_id=norm_steam_id:
                         self._on_steam_build_checked(
                             gid, bid, bdate, available, request_app_id=app_id
                         )
                 )
                 fetcher.check_failed.connect(
-                    lambda gid, reason, app_id=steam_id:
+                    lambda gid, reason, app_id=norm_steam_id:
                         self._on_steam_check_failed(gid, reason, request_app_id=app_id)
                 )
                 self._track_metadata_fetcher(fetcher)
-        else:
-            cached_result = self.steam_check_results.get(game_id)
-            if cached_result:
-                cached_build, cached_date, cached_update, cached_error = cached_result
-                if cached_build:
-                    self._on_steam_build_checked(
-                        game_id,
-                        cached_build,
-                        cached_date,
-                        cached_update,
-                        source="cached",
-                        checked_at=self.library_metadata_state.steam_build_checked_at.get(game_id, 0.0),
-                    )
-                else:
-                    self._on_steam_check_failed(game_id, cached_error or "Steam check unavailable")
-            else:
-                self.detail_update_widget.setVisible(False)
-                self._render_update_date_detail(0, 0, False)
-                self.lbl_detail_versions.setText(
-                    "Offline mode — cached data only" if not network_allowed else ""
-                )
 
-        # Steam Tags Display & Auto Fetcher
-        if tags_str:
-            tags_list = [t.strip() for t in tags_str.split(",") if t.strip()]
-            self._update_tags_pills(tags_list)
-        # Existing cached tags must not prevent resolving the Steam AppID:
-        # UMU needs GAMEID=umu-<appid> for Steamworks/protonfixes games.
-        if network_allowed and not steam_id:
+        # Resolve missing Steam AppID/tags on selection so UMU GAMEID=umu-<appid> is populated.
+        if network_allowed and not norm_steam_id:
             if game_id not in self.metadata_attempted_tags and (
                 self.request_manager is not None
                 or not any(
@@ -5663,53 +5554,12 @@ class MainWindow(QMainWindow):
                     fetcher = SteamTagsFetcher(game_id, name, parent=self)
                     fetcher.tags_found.connect(self._on_steam_tags_found)
                     self._track_metadata_fetcher(fetcher)
-        elif not tags_str:
-            self._update_tags_pills([])
 
-        # Update Screenshot button badge count
-        shots_dir = os.path.join(_APP_DATA_DIR, "screenshots", str(game_id))
-        image_extensions = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
-        try:
-            count = sum(
-                1 for filename in os.listdir(shots_dir)
-                if os.path.isfile(os.path.join(shots_dir, filename))
-                and os.path.splitext(filename)[1].lower() in image_extensions
-            ) if os.path.isdir(shots_dir) else 0
-        except OSError:
-            count = 0
-        self.btn_detail_screenshots.setText(f"Screenshots ({count})")
-
-        video_dir = os.path.abspath(os.path.expanduser(self.gpu_recorder_config.output_dir))
-        video_prefix = re.sub(r"[^a-z0-9]+", "_", name.strip().lower()).strip("_") or "gameplay"
-        video_extensions = (".mp4", ".mkv", ".webm", ".mov", ".avi")
-        try:
-            video_count = sum(
-                1 for filename in os.listdir(video_dir)
-                if os.path.isfile(os.path.join(video_dir, filename))
-                and filename.lower().endswith(video_extensions)
-                and filename.lower().startswith(video_prefix + "_")
-            ) if os.path.isdir(video_dir) else 0
-        except OSError:
-            video_count = 0
-        self.btn_detail_videos.setText(f"Videos ({video_count})")
-
-        # Achievements card & badges update
-        self._update_achievement_inspector(game_id, steam_id)
-        if steam_id and str(steam_id).strip() not in ("", "0"):
-            now = time.time()
-            last_checked = self.achievement_state.checked_at.get(game_id, 0)
-            if game_id not in self.achievement_state.status or (now - last_checked) > 900:
+        if norm_steam_id:
+            ach_last_checked = self.achievement_state.checked_at.get(game_id, 0)
+            if game_id not in self.achievement_state.status or (now - ach_last_checked) > 900:
                 self.request_achievement_recheck([game_id], tag="selection")
-
-        self._update_detail_launch_button(game_id)
-        self.btn_detail_launch.setVisible(True)
-        self.btn_detail_launch.raise_()
-        self.btn_detail_edit.setEnabled(True)
-        self.btn_detail_screenshots.setEnabled(True)
-        self.btn_detail_videos.setEnabled(True)
-        self.btn_detail_properties.setEnabled(True)
-        self.btn_detail_remove.setEnabled(True)
-        self._animate_left_panel(True)
+        return
 
     def _update_detail_launch_button(self, game_id: int):
         """Show a red actionable Stop Game button while running, green Launch Game, or blue Restore button if archived."""
@@ -6265,20 +6115,10 @@ class MainWindow(QMainWindow):
                 self._launch_mode(game_id, path, exe, dialog.selected_mode)
 
     def keyPressEvent(self, event):
-        """Global keyboard shortcuts for library navigation and recorder fallbacks."""
+        """Global keyboard shortcuts for library navigation when focus is not inside interactive controls."""
         key = event.key()
         modifiers = event.modifiers()
-        if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
-            if self.selected_game:
-                self._on_launch()
-                event.accept()
-                return
-        elif key == Qt.Key.Key_Delete:
-            if self.selected_game:
-                self._on_remove()
-                event.accept()
-                return
-        elif key == Qt.Key.Key_F and (modifiers & Qt.KeyboardModifier.ControlModifier):
+        if key == Qt.Key.Key_F and (modifiers & Qt.KeyboardModifier.ControlModifier):
             if self.library_view_mode in ("compact", "steam") and hasattr(self, "compact_container"):
                 self.compact_container.sidebar_list.search_edit.setFocus()
                 self.compact_container.sidebar_list.search_edit.selectAll()
@@ -6288,6 +6128,35 @@ class MainWindow(QMainWindow):
                 self.grid_search_input.setFocus()
                 self.grid_search_input.selectAll()
                 event.accept()
+                return
+        if getattr(self, "library_navigation", None) is not None and self.library_navigation.profile_active:
+            super().keyPressEvent(event)
+            return
+        if not self._shortcut_allowed():
+            super().keyPressEvent(event)
+            return
+        if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            if self.selected_game:
+                self._on_launch()
+                event.accept()
+                return
+        elif key == Qt.Key.Key_Space and not modifiers:
+            self._shortcut_toggle_favorite()
+            event.accept()
+            return
+        elif key == Qt.Key.Key_Slash and not modifiers:
+            self._focus_library_search()
+            event.accept()
+            return
+        elif key == Qt.Key.Key_R and not modifiers:
+            self._shortcut_rescan()
+            event.accept()
+            return
+        elif key == Qt.Key.Key_Delete:
+            if self.selected_game:
+                self._on_remove()
+                event.accept()
+                return
                 return
             elif hasattr(self, "title_bar") and hasattr(self.title_bar, "search_input"):
                 self.title_bar.search_input.setFocus()
@@ -6353,7 +6222,7 @@ class MainWindow(QMainWindow):
                 self._update_detail_panel()
             gid = payload.get("game_id")
             if gid is not None:
-                # The upload just changed the cloud verdict — refresh the
+                # The upload just changed the cloud verdict; refresh the
                 # badge instead of leaving the pre-upload state cached.
                 self.refresh_cloud_status_for_game(gid)
         elif outcome == "restored":
@@ -6382,7 +6251,7 @@ class MainWindow(QMainWindow):
                 # was running. The local fork stays safe on disk and is kept
                 # as a backup generation next time the cloud side is accepted.
                 self._show_toast(
-                    f"Cloud save for '{name}' changed on another device — your session "
+                    f"Cloud save for '{name}' changed on another device; your session "
                     f"wasn't uploaded. SafeLauncher will ask which to keep next launch."
                 )
 

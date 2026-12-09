@@ -63,9 +63,10 @@ class SessionFeatureController(QObject):
         recorder = self.recorder_provider()
         if not recorder.is_running():
             replay = config.mode == "replay_buffer"
-            recorder.start_recording(game_name, is_replay=replay)
-            if replay:
-                self.notify("Replay Buffer Active", f"{config.capture_hotkey} → save clip",
+            started = recorder.start_recording(game_name, is_replay=replay)
+            if replay and started:
+                hotkey = config.replay_hotkey or config.capture_hotkey
+                self.notify("Replay Buffer Active", f"{hotkey} to save clip",
                             icon_type="replay", enabled=config.in_game_overlay, target_screen=config.target_screen)
 
     def finished(self, game_id):

@@ -48,7 +48,6 @@ class GameSessionManager(QObject):
         self._observer = QTimer(self)
         self._observer.setInterval(200)
         self._observer.timeout.connect(self.observe)
-        self._observer.start()
 
     def start(self, game_id: int, game_name: str, process, session_id: str = "") -> GameSession:
         existing = self._sessions.get(game_id)
@@ -62,6 +61,8 @@ class GameSessionManager(QObject):
             sandbox_name=getattr(process, "safelauncher_sandbox_name", "") or "",
         )
         self._sessions[game_id] = session
+        if not self._observer.isActive():
+            self._observer.start()
         self.session_started.emit(session)
         return session
 
@@ -117,7 +118,7 @@ class GameSessionManager(QObject):
 
     def start_observing(self) -> None:
         """Resume observations when a user cancels application shutdown."""
-        if not self._observer.isActive():
+        if self.active() and not self._observer.isActive():
             self._observer.start()
 
     def finalize_diagnostics(self, game_id: int, diagnostics) -> str:
@@ -146,10 +147,20 @@ class GameSessionManager(QObject):
         session = self._sessions.get(game_id)
         if session is None or session.state in {"exited", "failed"}:
             return session
-        session.exit_code = exit_code if exit_code is not None else session.process.poll()
+        if exit_code is not None:
+            session.exit_code = exit_code
+        elif session.process is not None:
+            try:
+                session.exit_code = session.process.poll()
+            except Exception:
+                session.exit_code = None
+        else:
+            session.exit_code = None
         session.finished_at = time.time()
         session.failure_reason = reason
         session.state = "failed" if reason else "exited"
+        if not self.active() and self._observer.isActive():
+            self._observer.stop()
         self.session_state_changed.emit(session)
         if reason:
             self.session_failed.emit(session)
@@ -158,7 +169,10 @@ class GameSessionManager(QObject):
         return session
 
     def remove(self, game_id: int) -> Optional[GameSession]:
-        return self._sessions.pop(game_id, None)
+        removed = self._sessions.pop(game_id, None)
+        if not self.active() and self._observer.isActive():
+            self._observer.stop()
+        return removed
 
     def release(self, game_id: int) -> Optional[GameSession]:
         """Release a terminal session after its consumers finish cleanup."""

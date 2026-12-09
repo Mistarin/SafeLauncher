@@ -86,19 +86,30 @@ class ManagedTaskController(QObject):
             return
         try:
             result = future.result()
-            if result.status == ResourceStatus.CANCELLED:
-                self._registry.finish(task.operation.operation_id, state="cancelled")
-            elif result.status == ResourceStatus.READY:
-                self._registry.finish_result(task.operation.operation_id, result.value)
-                if task.callback is not None:
-                    task.callback(result.value)
-            else:
-                self._registry.fail(task.operation.operation_id, str(result.error or result.status.value))
-                if task.on_error is not None:
-                    task.on_error(str(result.error or result.status.value))
         except Exception as error:
             logger.exception("Background task %s failed", task.name)
             self._registry.fail(task.operation.operation_id, str(error))
+            if task.on_error is not None:
+                task.on_error(str(error))
+            return
+
+        if result.status == ResourceStatus.CANCELLED:
+            self._registry.finish(task.operation.operation_id, state="cancelled")
+        elif result.status == ResourceStatus.READY:
+            self._registry.finish_result(task.operation.operation_id, result.value)
+            if task.callback is not None:
+                try:
+                    task.callback(result.value)
+                except Exception:
+                    logger.exception("Background task %s callback failed", task.name)
+        else:
+            err_msg = str(result.error or result.status.value)
+            self._registry.fail(task.operation.operation_id, err_msg)
+            if task.on_error is not None:
+                try:
+                    task.on_error(err_msg)
+                except Exception:
+                    logger.exception("Background task %s error callback failed", task.name)
 
     def dispose(self):
         if self._closed:

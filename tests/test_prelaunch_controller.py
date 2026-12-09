@@ -103,7 +103,7 @@ class PrelaunchControllerTests(unittest.TestCase):
         self.assertEqual(cloud.request_count, 0)
         continue_launch.assert_called_once_with(ctx)
         toast.assert_called_once_with(
-            "Offline mode — launching 'Example' with local saves."
+            "Offline mode: launching 'Example' with local saves."
         )
         self.assertFalse(controller.is_pending(7))
 
@@ -150,7 +150,7 @@ class PrelaunchControllerTests(unittest.TestCase):
         self.assertFalse(controller.is_pending(7))
         continue_launch.assert_not_called()
         toast.assert_called_once_with(
-            "Launch cancelled — cloud sync for 'Example' was stopped."
+            "Launch cancelled: cloud sync for 'Example' was stopped."
         )
         button.assert_called_with(7)
 
@@ -189,7 +189,7 @@ class PrelaunchControllerTests(unittest.TestCase):
         self.assertFalse(controller.is_pending(7))
         continue_launch.assert_not_called()
         toast.assert_called_once_with(
-            "Launch cancelled — cloud sync for 'Example' was stopped."
+            "Launch cancelled: cloud sync for 'Example' was stopped."
         )
 
     def test_ready_local_preflight_hands_off_once_and_clears_progress(self):

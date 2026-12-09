@@ -308,17 +308,16 @@ class ConvexSaveBackend:
         headers["X-SafeLauncher-Platform"] = dev_plat
 
         timeout = kwargs.pop("timeout", 20)
-        with self._lock:
-            resp = self.session.request(
-                method,
-                f"{site}{path}",
-                headers=headers,
-                timeout=timeout,
-                json=json_body,
-                # Never follow redirects: the key headers must not reach another host.
-                allow_redirects=False,
-                **kwargs,
-            )
+        resp = self.session.request(
+            method,
+            f"{site}{path}",
+            headers=headers,
+            timeout=timeout,
+            json=json_body,
+            # Never follow redirects: the key headers must not reach another host.
+            allow_redirects=False,
+            **kwargs,
+        )
         return resp
 
     @staticmethod
@@ -694,6 +693,7 @@ class ConvexSaveBackend:
             raise
 
         plain_path = None
+        succeeded = False
         try:
             fd2, plain_path = tempfile.mkstemp(prefix=".sl-save-", suffix=".zip", dir=dest_dir)
             os.close(fd2)
@@ -704,6 +704,7 @@ class ConvexSaveBackend:
                 max_plaintext_bytes=max_save_bytes,
                 cancel_check=cancel_check,
             )
+            succeeded = True
             return plain_path, {
                 "version": ref.get("version"),
                 "sizeBytes": ref.get("sizeBytes"),
@@ -716,7 +717,7 @@ class ConvexSaveBackend:
                 os.unlink(enc_path)
             except OSError:
                 pass
-            if plain_path and not os.path.isfile(plain_path):
+            if plain_path and not succeeded and os.path.exists(plain_path):
                 try:
                     os.unlink(plain_path)
                 except OSError:
@@ -830,7 +831,12 @@ def check_backend_health(
             ver = str(data.get("version") or "").strip()
             if not ver:
                 try:
-                    vresp = requests.get(f"{endpoint}/api/version", headers=headers, timeout=2.0)
+                    vresp = requests.get(
+                        f"{endpoint}/api/version",
+                        headers=headers,
+                        timeout=2.0,
+                        allow_redirects=False,
+                    )
                     version_response = vresp
                     if vresp.status_code == 200:
                         ver = str(vresp.json().get("version") or "").strip()

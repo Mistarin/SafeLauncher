@@ -1306,6 +1306,8 @@ class SaveManagerDialog(PopupDialog):
         self._bind_cloud_operation(handle, _deliver)
 
     def _on_restore_done(self, success: bool, title: str):
+        if getattr(self, "_closing", False):
+            return
         if title.startswith("__restore_error__"):
             error = title[len("__restore_error__"):].strip()
             category, guidance = classify_cloud_error(error)
@@ -1316,12 +1318,11 @@ class SaveManagerDialog(PopupDialog):
                 show_rescan=True,
             )
             self.btn_restore_history.setEnabled(True)
-            self.btn_export.setEnabled(True)
+            self._update_export_state()
             return
 
-        # --- Normal restore completion path (success/failure from _worker above) ---
         self.btn_restore_history.setEnabled(True)
-        self.btn_export.setEnabled(True)
+        self._update_export_state()
         if success:
             QMessageBox.information(
                 self, "Restore Successful",

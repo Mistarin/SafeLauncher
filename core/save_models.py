@@ -167,9 +167,16 @@ class GameSaveSnapshot:
             return False, f"file changed during packaging: {changed[0]}"
         return False, "save files changed during packaging"
 
+    def _files_by_path(self) -> dict[str, SaveFileState]:
+        index = getattr(self, "_cached_files_by_path", None)
+        if index is None:
+            index = {state.path: state for state in self.files}
+            object.__setattr__(self, "_cached_files_by_path", index)
+        return index
+
     def verify_file(self, path: str) -> tuple[bool, str]:
         """Check one file immediately before and after it is archived."""
-        expected = {state.path: state for state in self.files}.get(os.path.abspath(path))
+        expected = self._files_by_path().get(os.path.abspath(path))
         if expected is None:
             return False, f"new file appeared during packaging: {path}"
         try:

@@ -158,11 +158,12 @@ class ResourceBinding(QObject):
                     self.request_manager.cancel(self.key, self.generation)
 
     def __del__(self) -> None:
-        # QObject destruction is not guaranteed to happen on the GUI thread;
-        # only detach the plain Python callback here. Request cancellation is
-        # deliberately left to explicit owner lifecycle methods.
+        # Only detach the plain Python callback here; request cancellation belongs in explicit owner lifecycle methods.
         try:
-            self.close()
+            unsubscribe = getattr(self, "_unsubscribe", None)
+            if callable(unsubscribe):
+                self._unsubscribe = None
+                unsubscribe()
         except Exception:
             logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
 
@@ -196,9 +197,18 @@ def bind_resource(
                 return
         try:
             callback(result)
-        except RuntimeError:
-            # Native C++ object deleted during callback execution
-            return
+        except RuntimeError as exc:
+            # Ignore only Qt C++ object-deleted errors; surface real Python/service RuntimeErrors.
+            deleted = False
+            if parent is not None:
+                try:
+                    deleted = sip.isdeleted(parent)
+                except RuntimeError:
+                    deleted = True
+            if deleted or "has been deleted" in str(exc):
+                return
+            logger.exception("Resource callback failed for %s", key)
+            raise
 
     binding.state_changed.connect(_safe_callback, Qt.ConnectionType.QueuedConnection)
     return binding

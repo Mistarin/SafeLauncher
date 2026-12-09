@@ -411,10 +411,16 @@ class GamePropertiesDialog(PopupDialog):
 
         fsr_slider_row = QHBoxLayout()
         fsr_slider_row.setContentsMargins(24, 0, 0, 4)
-        fsr_slider_row.addWidget(QLabel("<font color='#71717A'>FSR Sharpness:</font>"))
+        fsr_slider_row.addWidget(QLabel("<font color='#94949E'>FSR Sharpness:</font>"))
         self.slider_fsr = QSlider(Qt.Orientation.Horizontal)
         self.slider_fsr.setRange(0, 5)
-        self.slider_fsr.setValue(int(self.env_vars.get("WINE_FULLSCREEN_FSR_STRENGTH", "2")))
+        try:
+            fsr_strength = max(0, min(5, int(self.env_vars.get("WINE_FULLSCREEN_FSR_STRENGTH", "2"))))
+        except (ValueError, TypeError):
+            fsr_strength = 2
+        self.slider_fsr.setValue(fsr_strength)
+        self.slider_fsr.setEnabled(self.cb_fsr.isChecked())
+        self.cb_fsr.toggled.connect(self.slider_fsr.setEnabled)
         self.lbl_fsr_val = QLabel(str(self.slider_fsr.value()))
         self.lbl_fsr_val.setStyleSheet("color: #3B9FE8; font-weight: bold; min-width: 20px;")
         self.slider_fsr.valueChanged.connect(lambda v: self.lbl_fsr_val.setText(str(v)))
@@ -471,9 +477,9 @@ class GamePropertiesDialog(PopupDialog):
         tc_layout.addLayout(gamemode_mode_row)
         gamemode_available = bool(gamemode_library() or gamemode_wrapper())
         gamemode_note = QLabel(
-            "GameMode support detected — the selected method will be used when this game starts."
+            "GameMode support detected: the selected method will be used when this game starts."
             if gamemode_available
-            else "GameMode support not detected — the game will start normally if this option is enabled."
+            else "GameMode support not detected: the game will start normally if this option is enabled."
         )
         gamemode_note.setWordWrap(True)
         gamemode_note.setStyleSheet(
@@ -507,7 +513,7 @@ class GamePropertiesDialog(PopupDialog):
         tc_layout.addLayout(vram_row)
 
         vram_note = QLabel(
-            "Reported VRAM only — this does not add physical memory or change BIOS/kernel limits. "
+            "Reported VRAM only: this does not add physical memory or change BIOS/kernel limits. "
             "Values that are too high can cause allocation failures."
         )
         vram_note.setWordWrap(True)
@@ -1189,8 +1195,10 @@ class GamePropertiesDialog(PopupDialog):
             self._backup_version = None
 
         count_str = f"{len(normalized)} cloud version(s) and local safety backup(s) available in Save Manager."
-        self.lbl_generations.setText(f"<font color='#71717A'>Available:</font> {count_str}")
+        self.lbl_generations.setText(f"<font color='#94949E'>Available:</font> {count_str}")
         self.lbl_generations.show()
+        self.history_timeline.show()
+        self.btn_restore_selected.show()
         self.btn_restore_selected.setEnabled(self.history_timeline.selected_entry() is not None)
         self.ver_selector_widget.show()
 
@@ -1201,10 +1209,35 @@ class GamePropertiesDialog(PopupDialog):
         selected = self.history_timeline.selected_entry()
         if selected is None:
             return
+        if self._is_game_running():
+            QMessageBox.warning(
+                self, "Game Is Running",
+                f"'{self.game_name}' appears to be running. Its in-memory state overwrites the "
+                "save directory on exit, so restoring while it runs would lose the restored save.\n\n"
+                "Close the game first, then retry the restore.",
+            )
+            return
         entry = selected.raw
         version = entry.get("version")
         source_label = "cloud save version" if selected.source == "cloud" else "local safety backup"
         title = selected.title
+
+        if selected.source != "cloud":
+            fork_path = str(entry.get("path") or "")
+            if not fork_path or not os.path.isfile(fork_path):
+                QMessageBox.warning(
+                    self,
+                    "Backup Missing",
+                    "The selected local safety backup file could not be found on disk.",
+                )
+                return
+        elif version is None:
+            QMessageBox.warning(
+                self,
+                "Invalid Version",
+                "The selected cloud save entry does not have a valid version number.",
+            )
+            return
 
         answer = confirm_restore(
             self,
@@ -1326,7 +1359,7 @@ class GamePropertiesDialog(PopupDialog):
         self._load_save_stats_async()
 
     def _notify_parent_cloud_changed(self):
-        """Sync actions change the cloud verdict — make the library badge
+        """Sync actions change the cloud verdict; make the library badge
         follow immediately instead of waiting for the dialog to close."""
         p = self.parent_window
         if p is not None:

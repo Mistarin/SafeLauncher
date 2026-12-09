@@ -136,7 +136,7 @@ class CloudCenterDialog(PopupDialog):
             card_layout.setSpacing(3)
             label = QLabel(title.upper())
             label.setStyleSheet("color: #71717A; font-size: 9px; font-weight: 700; letter-spacing: 0.6px;")
-            value = QLabel("—")
+            value = QLabel("--")
             value.setStyleSheet("color: #F4F4F5; font-size: 16px; font-weight: 700;")
             card_layout.addWidget(label)
             card_layout.addWidget(value)
@@ -198,10 +198,10 @@ class CloudCenterDialog(PopupDialog):
         advanced_layout = QVBoxLayout(self.advanced_frame)
         advanced_layout.setContentsMargins(12, 10, 12, 10)
         advanced_layout.setSpacing(6)
-        self.lbl_endpoint = QLabel("Endpoint: —")
+        self.lbl_endpoint = QLabel("Endpoint: --")
         self.lbl_endpoint.setStyleSheet("color: #A1A1AA; font-size: 11px;")
         advanced_layout.addWidget(self.lbl_endpoint)
-        self.lbl_account = QLabel("Account: —")
+        self.lbl_account = QLabel("Account: --")
         self.lbl_account.setStyleSheet("color: #A1A1AA; font-size: 11px;")
         advanced_layout.addWidget(self.lbl_account)
         advanced_buttons = QHBoxLayout()
@@ -474,7 +474,7 @@ class CloudCenterDialog(PopupDialog):
                 action_text="Sync now",
             )
         self.overview_changed.emit(overview)
-        self.btn_sync.setText("Sync now" if overview.connection in ("ready", "offline") else "Fix connection")
+        self.btn_sync.setText("Sync now" if overview.connection in ("ready", "offline", "local") else "Fix connection")
         self.btn_sync.setEnabled(not self._syncing)
 
         self.summary_values["pending"].setText(str(overview.pending_changes))
@@ -511,10 +511,10 @@ class CloudCenterDialog(PopupDialog):
 
     def _sync_now(self) -> None:
         context = self.cloud_center_service.current_context()
-        # Do not create a network operation when credentials are missing. A
-        # local-folder sync and an offline private-cloud sync are still valid
-        # managed operations and may queue work for later.
-        if context.backend_active and not context.authentication_configured:
+        if (
+            self.btn_sync.text().strip().lower() == "fix connection"
+            or (context.backend_active and not context.authentication_configured)
+        ):
             self.setup_requested.emit()
             QTimer.singleShot(0, lambda: self._request_overview(force=True))
             return

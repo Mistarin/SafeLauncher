@@ -72,7 +72,13 @@ def is_startup_enabled() -> bool:
 
 
 def _desktop_quote(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    escaped = (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("$", "\\$")
+        .replace("`", "\\`")
+        .replace("%", "%%")
+    )
     return f'"{escaped}"'
 
 
@@ -104,7 +110,7 @@ def _entry_content(*, startup: bool) -> str:
     lines = [
         "[Desktop Entry]", "Version=1.0", "Type=Application", "Name=SafeLauncher",
         "GenericName=Game Sandbox Launcher", "Comment=Secure isolated game launcher and library manager",
-        f"Exec={exec_command}{args}", f"Path={_desktop_quote(work_dir)}", f"Icon={icon}",
+        f"Exec={exec_command}{args}", f"Path={work_dir}", f"Icon={icon}",
         "Terminal=false", "Categories=Game;Utility;", "Keywords=game;launcher;sandbox;firejail;steam;proton;wine;",
         _MANAGED_MARKER,
     ]

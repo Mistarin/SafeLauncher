@@ -142,6 +142,12 @@ class ApplicationRuntime(QObject):
         sessions = getattr(self, "game_sessions", None)
         if sessions is not None:
             sessions.stop_observing()
+        supervisor = getattr(self, "worker_supervisor", None)
+        if supervisor is not None:
+            try:
+                supervisor.shutdown()
+            except Exception:
+                logger.exception("Could not shut down worker supervisor")
         manager = getattr(self, "request_manager", None)
         if manager is not None:
             manager.shutdown(wait=True)

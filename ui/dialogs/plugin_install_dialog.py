@@ -45,12 +45,13 @@ class PluginInstallNoticeDialog(PopupDialog):
         msg.setStyleSheet("color: #a1a1aa;")
         layout.addWidget(msg)
 
+        options = WlScreenrecService.get_install_options()
         self.notice_option_combo = SortComboBox()
-        for label, cmd in WlScreenrecService.get_install_options():
+        for label, cmd in options:
             self.notice_option_combo.addItem(label, cmd)
         layout.addWidget(self.notice_option_combo)
 
-        cmd_box = QLineEdit(WlScreenrecService.get_install_options()[0][1])
+        cmd_box = QLineEdit(options[0][1] if options else WlScreenrecService.get_install_command())
         cmd_box.setReadOnly(True)
         self.notice_cmd_box = cmd_box
         self.notice_option_combo.currentIndexChanged.connect(
@@ -63,15 +64,17 @@ class PluginInstallNoticeDialog(PopupDialog):
         btn_box.setSpacing(8)
 
         btn_cancel = QPushButton("Cancel")
+        btn_cancel.setObjectName("popupSecondary")
         btn_cancel.clicked.connect(self.reject)
         btn_box.addWidget(btn_cancel)
 
         btn_copy = QPushButton("Copy Command & Close")
+        btn_copy.setObjectName("popupSecondary")
         btn_copy.clicked.connect(self._copy_and_close)
         btn_box.addWidget(btn_copy)
 
         btn_install = QPushButton("Install via Terminal")
-        btn_install.setStyleSheet("QPushButton { background: #3B9FE8; color: #ffffff; border: none; } QPushButton:hover { background: #2789D0; }")
+        btn_install.setObjectName("popupPrimary")
         btn_install.clicked.connect(self._launch_install)
         btn_box.addWidget(btn_install)
 
@@ -82,5 +85,13 @@ class PluginInstallNoticeDialog(PopupDialog):
         self.accept()
 
     def _launch_install(self):
-        WlScreenrecService.launch_terminal_installer(self)
-        self.accept()
+        cmd = self.notice_cmd_box.text().strip()
+        if WlScreenrecService.launch_terminal_installer(self, install_command=cmd):
+            self.accept()
+            return
+        from PyQt6.QtWidgets import QMessageBox
+        QMessageBox.warning(
+            self,
+            "No Terminal Found",
+            "Could not launch a terminal automatically. Copy the command above and run it in your terminal.",
+        )

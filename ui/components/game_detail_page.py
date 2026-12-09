@@ -600,6 +600,16 @@ class GameDetailPageWidget(QWidget):
         self.current_game_id = game_id
         self.is_favorite = is_fav
 
+        # Reset per-game dynamic sections so switching games never leaks stale cloud/achievement state.
+        self._cloud_status = None
+        self.lbl_cloud_status.setText("Checking...")
+        self.lbl_cloud_status.setStyleSheet("color: #A1A1AA; font-size: 12px; font-weight: 600; background: transparent;")
+        self.lbl_cloud_metadata.clear()
+        self.lbl_cloud_metadata.setVisible(False)
+        self.btn_cloud_action.setVisible(False)
+        self.set_achievements(0, 0)
+        self.set_running(False)
+
         # Update Title & Collection
         self.lbl_title.setText(name)
         if collection:
@@ -755,7 +765,8 @@ class GameDetailPageWidget(QWidget):
 
         self.tags_container.setVisible(True)
         for tag in tags[:6]:
-            badge = QLabel(escape(str(tag).strip()))
+            badge = QLabel(str(tag).strip())
+            badge.setTextFormat(Qt.TextFormat.PlainText)
             badge.setStyleSheet("""
                 QLabel {
                     background: rgba(255, 255, 255, 0.07);
@@ -769,6 +780,17 @@ class GameDetailPageWidget(QWidget):
             """)
             self.tags_layout.addWidget(badge)
         self.tags_layout.addStretch()
+
+    def set_running(self, is_running: bool):
+        """Reflect active launch state on the primary action button."""
+        if not hasattr(self, "btn_launch"):
+            return
+        if is_running:
+            self.btn_launch.setText(" Running")
+            self.btn_launch.setIcon(get_icon("ph.stop-fill", color="#FFFFFF"))
+        else:
+            self.btn_launch.setText(" Launch Game")
+            self.btn_launch.setIcon(get_icon("ph.play-fill", color="#FFFFFF"))
 
     def set_disk_size(self, size_bytes: int):
         self.lbl_disk_size.setText(format_size(size_bytes))
@@ -788,11 +810,10 @@ class GameDetailPageWidget(QWidget):
                 "%H:%M",
                 fallback="Unknown time",
             )
-            device_name = escape(
-                str(getattr(metadata_stats, "device_name", "") or "Unknown device")
-            )
+            device_name = str(getattr(metadata_stats, "device_name", "") or "Unknown device")
+            self.lbl_cloud_metadata.setTextFormat(Qt.TextFormat.PlainText)
             self.lbl_cloud_metadata.setText(
-                f"Saved: {escape(saved_at)} · Device: {device_name}"
+                f"Saved: {saved_at} · Device: {device_name}"
             )
             self.lbl_cloud_metadata.setVisible(True)
         else:

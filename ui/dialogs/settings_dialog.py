@@ -7,57 +7,45 @@ from ui.dialogs.settings_pages.storage import StorageSettingsPage, StoragePageIn
 from ui.dialogs.settings_pages.security import SecuritySettingsPage, SecurityPageInputs
 from ui.dialogs.settings_pages.general import GeneralSettingsPage, GeneralPageInputs
 import os
-import re
-import shutil
 import subprocess
 import html
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from PyQt6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QFormLayout,
-    QFileDialog, QWidget, QScrollArea, QGridLayout, QFrame, QStackedWidget,
-    QProgressBar, QSizeGrip, QSizePolicy, QComboBox, QMessageBox, QSpinBox
+    QFileDialog, QWidget, QGridLayout, QFrame, QStackedWidget,
+    QSizeGrip, QSizePolicy, QComboBox, QMessageBox, QSpinBox, QKeySequenceEdit,
 )
 from PyQt6.QtCore import Qt, pyqtSignal, QSettings, QSize, QTimer
-from PyQt6.QtGui import QFont, QIcon, QPixmap, QKeySequence
-from PyQt6.QtWidgets import QKeySequenceEdit
+from PyQt6.QtGui import QIcon, QKeySequence
 
-from core.disk_utils import get_dir_size, get_disk_usage, format_size
+from core.disk_utils import format_size
 from core.host_process import host_process_env
-from database import _APP_DATA_DIR
 from core.desktop_integration import (
     install_safelauncher_desktop_entry,
     remove_safelauncher_desktop_entry,
     is_desktop_entry_installed,
     is_desktop_shortcut_installed,
-    is_startup_enabled,
     set_startup_enabled,
 )
-from core.security_diagnostics import inspect_security_health, run_live_sandbox_verification
+from core.security_diagnostics import run_live_sandbox_verification
 from core.launch_diagnostics import diagnostics_directory
 from core.runtime_diagnostics import build_runtime_diagnostics, export_runtime_diagnostics
-from core.date_formatting import date_format_choices, format_datetime_timestamp, get_date_format_key
-from core.screenshot_capture import capture_desktop_screenshot, get_available_screens
+from core.date_formatting import get_date_format_key
 from core.plugins.gpu_screen_recorder import (
-    GpuRecorderService, GpuRecorderConfig,
-    WlScreenrecService, WlScreenrecConfig,
-    DEFAULT_RECORDINGS_DIR
+    GpuRecorderConfig,
+    DEFAULT_RECORDINGS_DIR,
 )
-from ui.icons import get_icon, get_app_icon, get_icon_pixmap
-from typing import Any, Optional
-from ui.icons import LOGO_PATH
-from ui.components.sidebar import DialogTitleBar
+from ui.icons import get_icon, LOGO_PATH
+from typing import Optional
 from ui.components.popup_shell import PopupDialog
-from ui.components.check_field import CheckField as QCheckBox
-from ui.components.sort_combo import SortComboBox
 from ui.maintenance_dialogs import RuntimeInventoryDialog
 from ui.dialogs.game_dialogs import ensure_sandbox_dir
-from ui.dialogs.save_conflict_dialog import format_bytes
 
 
 from core.version import APP_VERSION, MIN_CONVEX_BACKEND_VERSION
-from core.updater import check_for_updates, download_and_apply_appimage_update, restart_application, is_appimage
-from core.cloud_account_service import CloudAccountService, CloudAccountSnapshot
+from core.updater import check_for_updates, download_and_apply_appimage_update, restart_application
+from core.cloud_account_service import CloudAccountService
 from core.cloud_center_service import CloudOverview
 from core.cloud_backend import normalize_site_url
 from core.cloud_detector import detect_local_cloud_installation
@@ -67,12 +55,10 @@ from ui.settings_dialog_services import SettingsDialogServices
 from ui.managed_task_controller import ManagedTaskController
 from ui.settings_account_controller import SettingsAccountController
 from core.operation_registry import OperationRegistry
-from core.request_contracts import RequestKey, RequestPriority, ResourceStatus
+from core.request_contracts import ResourceStatus
 from core.secret_store import get_secret, set_secret, delete_secret
 from core.network_policy import (
     automatic_network_allowed,
-    is_offline_mode,
-    offline_status_text,
     set_offline_mode,
 )
 from ui.resource_binding import ResourceBinding, bind_request
@@ -1152,13 +1138,25 @@ class UserSettingsDialog(PopupDialog):
 
             key = self.edit_cloud_secret_key.text().strip()
             if key:
-                set_secret("cloud_secret_key", key)
+                if set_secret("cloud_secret_key", key) is False:
+                    QMessageBox.warning(
+                        self,
+                        "Secret Storage",
+                        "Could not save the Cloud Secret Key to secure storage.",
+                    )
+                    return
             else:
                 delete_secret("cloud_secret_key")
 
             deploy_key = self.edit_convex_deploy_key.text().strip()
             if deploy_key:
-                set_secret("convex_deploy_key", deploy_key)
+                if set_secret("convex_deploy_key", deploy_key) is False:
+                    QMessageBox.warning(
+                        self,
+                        "Secret Storage",
+                        "Could not save the Convex Deploy Key to secure storage.",
+                    )
+                    return
             else:
                 delete_secret("convex_deploy_key")
 
@@ -1381,8 +1379,16 @@ class UserSettingsDialog(PopupDialog):
                 allow_offline=allow_offline,
                 on_error=on_error or (lambda error: on_complete({"error": error})))
         # Only manager-less callers use QThread compatibility tasks.
-        return self._task_supervisor.start(name, work,
-            lambda value: on_complete(value) if not self._closing else None)
+        worker = self._task_supervisor.start(
+            name,
+            work,
+            lambda value: on_complete(value) if not self._closing else None,
+        )
+        error_cb = on_error or (lambda error: on_complete({"error": error}))
+        worker.error_occurred.connect(
+            lambda error: error_cb(error) if not self._closing else None
+        )
+        return worker
 
     def _refresh_account_status(self):
         self._account_controller.refresh()
@@ -1607,7 +1613,7 @@ class UserSettingsDialog(PopupDialog):
         """Manual trigger to check for SafeLauncher application updates."""
         if not self._dialog_network_allowed():
             self.lbl_update_status.setText(
-                "<font color='#A1A1AA'>Offline mode — update checks are disabled.</font>"
+                "<font color='#A1A1AA'>Offline mode: update checks are disabled.</font>"
             )
             return
         self.btn_check_app_updates.setEnabled(False)
@@ -1654,7 +1660,7 @@ class UserSettingsDialog(PopupDialog):
         """Download new AppImage in background thread with progress reporting."""
         if not self._dialog_network_allowed():
             self.lbl_update_status.setText(
-                "<font color='#A1A1AA'>Offline mode — update downloads are disabled.</font>"
+                "<font color='#A1A1AA'>Offline mode: update downloads are disabled.</font>"
             )
             return
         self.lbl_update_status.setText("<font color='#3B9FE8'>Downloading update…</font>")
@@ -1739,10 +1745,8 @@ class UserSettingsDialog(PopupDialog):
 
     @staticmethod
     def _normalise_hotkey(ks: QKeySequence) -> str:
-        """Convert a QKeySequence to a plain string the global hotkey listener can parse.
-        E.g. QKeySequence(Qt.Key.Key_F9) -> 'F9', QKeySequence('Ctrl+F9') -> 'Ctrl+F9'."""
-        txt = ks.toString(QKeySequence.SequenceFormat.PortableText).strip()
-        return txt if txt else "None"
+        """Convert a QKeySequence to a plain string the global hotkey listener can parse."""
+        return ks.toString(QKeySequence.SequenceFormat.PortableText).strip()
 
     def get_screenshot_hotkey(self) -> str:
         return self._normalise_hotkey(self.edit_screenshot_hotkey.keySequence()) or "F12"

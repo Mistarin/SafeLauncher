@@ -97,15 +97,16 @@ class ProfileController(QObject):
         key = RequestKey("public-profile", f"{ProfileResourceService.endpoint_fingerprint(service_url)}:{value}")
         loader = lambda token: (token.raise_if_cancelled(), fetch())[1]
         options = dict(priority=RequestPriority.NORMAL, generation=generation, timeout_seconds=20)
+        # Subscribe before submitting so STALE cache notifications are never missed.
+        self._binding = bind_resource(
+            self.manager, key, lambda result: self.handle_public_result(generation, result),
+            self, cancel_on_close=True,
+        )
         if getattr(self.manager, "cache", None) is not None:
             self.manager.request_cached(key, loader, max_age_seconds=cache_policy("public-profile").max_age_seconds,
                                         content_type="application/json", **options)
         else:
             self.manager.request(key, loader, **options)
-        self._binding = bind_resource(
-            self.manager, key, lambda result: self.handle_public_result(generation, result),
-            self, cancel_on_close=True,
-        )
 
     def _show_document(self, generation, document):
         if self._closed or generation != self._public_generation or not self.accepts_work():
@@ -141,6 +142,11 @@ class ProfileController(QObject):
     def sync_private(self):
         if self._closed or not self.accepts_work():
             return
+        if self._private_handle is not None:
+            try:
+                self._private_handle.cancel()
+            except Exception:
+                pass
         self._private_generation += 1
         generation = self._private_generation
         self._private_handle = self.metadata_service.request_profile(
@@ -187,5 +193,13 @@ class ProfileController(QObject):
         if self._private_handle is not None:
             self._private_handle.cancel()
             self._private_handle = None
+        if self._legacy_tasks is not None:
+            try:
+                self._legacy_tasks.cancel_all(100)
+            except Exception:
+                pass
         if self._friends is not None:
-            self._friends.close()
+            try:
+                self._friends.close()
+            except RuntimeError:
+                pass

@@ -67,31 +67,44 @@ class PlaytimeRepository:
         return sid
 
     def checkpoint_playtime_session(self, session_id: str, duration_seconds: int, finalized: bool = False, ended_at: int = 0) -> None:
-        """Persist progress and keep the aggregate derived from the session ledger."""
+        """Persist progress while keeping pre-ledger/cloud baselines intact and checkpoints idempotent."""
+        clamped_duration = max(0, int(duration_seconds or 0))
         try:
             with self.conn:
+                existing = self.conn.execute(
+                    "SELECT game_id, duration_seconds FROM playtime_sessions WHERE session_id = ?",
+                    (session_id,),
+                ).fetchone()
+                if not existing:
+                    return
+                game_id = int(existing[0])
+                old_duration = max(0, int(existing[1] or 0))
+                new_duration = max(old_duration, clamped_duration)
+                delta = new_duration - old_duration
+
                 self.conn.execute(
-                    """UPDATE playtime_sessions SET duration_seconds = MAX(duration_seconds, ?),
+                    """UPDATE playtime_sessions SET duration_seconds = ?,
                        finalized = MAX(finalized, ?), ended_at = MAX(ended_at, ?), updated_at = ?
                        WHERE session_id = ?""",
-                    (max(0, int(duration_seconds or 0)), int(bool(finalized)), max(0, int(ended_at or 0)), int(time.time()), session_id),
+                    (new_duration, int(bool(finalized)), max(0, int(ended_at or 0)), int(time.time()), session_id),
                 )
-                row = self.conn.execute(
-                    "SELECT game_id FROM playtime_sessions WHERE session_id = ?", (session_id,)
-                ).fetchone()
-                if row:
-                    game_id = int(row[0])
-                    total = self.conn.execute(
+                ledger_total = int(
+                    self.conn.execute(
                         "SELECT COALESCE(SUM(duration_seconds), 0) FROM playtime_sessions WHERE game_id = ?",
                         (game_id,),
                     ).fetchone()[0]
-                    # Existing installations may have a pre-ledger aggregate.
-                    # Preserve that baseline while making all tracked sessions
-                    # idempotent rather than adding the same elapsed time twice.
-                    self.conn.execute(
-                        "UPDATE games SET playtime_seconds = MAX(COALESCE(playtime_seconds, 0), ?) WHERE id = ?",
-                        (int(total or 0), game_id),
-                    )
+                    or 0
+                )
+                current_row = self.conn.execute(
+                    "SELECT COALESCE(playtime_seconds, 0) FROM games WHERE id = ?",
+                    (game_id,),
+                ).fetchone()
+                current_total = int(current_row[0] or 0) if current_row else 0
+                new_total = max(current_total + delta, ledger_total)
+                self.conn.execute(
+                    "UPDATE games SET playtime_seconds = ? WHERE id = ?",
+                    (new_total, game_id),
+                )
         except Exception as e:
             logger.error(f"Failed to checkpoint playtime session {session_id}: {e}")
 

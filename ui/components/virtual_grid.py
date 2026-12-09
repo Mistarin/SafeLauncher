@@ -242,6 +242,9 @@ class GameCardItemDelegate(QStyledItemDelegate):
 
     def _draw_cloud_badge(self, painter: QPainter, cover_rect: QRect, status: Any) -> None:
         """Draw small cloud save status pill at bottom-right of cover."""
+        meta = cloud_indicator(status)
+        if not meta.visible:
+            return
         badge_x = cover_rect.right() - 28
         badge_y = cover_rect.bottom() - 24
         badge_rect = QRect(badge_x, badge_y, 22, 18)
@@ -251,9 +254,6 @@ class GameCardItemDelegate(QStyledItemDelegate):
         painter.fillPath(badge_path, QColor(15, 18, 24, 225))
 
         icon_rect = QRect(badge_x + 3, badge_y + 1, 16, 16)
-        meta = cloud_indicator(status)
-        if not meta.visible:
-            return
         painter.setPen(QColor(meta.color))
         painter.drawPath(badge_path)
         get_icon(meta.icon, color=meta.color).paint(painter, icon_rect)
@@ -589,7 +589,10 @@ class VirtualizedGameGridView(QListView):
             return
 
         item_rect = self.visualRect(idx)
-        rel_x = event.pos().x() - item_rect.x()
+        card_w = self.delegate.card_width
+        card_h = self.delegate.card_height
+        x_offset = max(0, (item_rect.width() - card_w) // 2)
+        rel_x = event.pos().x() - (item_rect.x() + x_offset)
         rel_y = event.pos().y() - item_rect.y()
 
         # Handle right-click context menu
@@ -597,21 +600,26 @@ class VirtualizedGameGridView(QListView):
             self.game_right_clicked.emit(int(game_id), event.globalPosition().toPoint())
             return
 
-        # Check favorite heart hit (top right area)
-        card_w = self.delegate.card_width
-        card_h = self.delegate.card_height
-        if (card_w - 36) <= rel_x <= card_w and (card_h - 32) <= rel_y <= card_h:
+        if event.button() != Qt.MouseButton.LeftButton:
+            super().mousePressEvent(event)
+            return
+
+        # Cloud badge click (bottom right) only when a badge is visible
+        cloud_status = idx.data(CLOUD_STATUS_ROLE)
+        if cloud_indicator(cloud_status).visible and (card_w - 36) <= rel_x <= card_w and (card_h - 32) <= rel_y <= card_h:
             self.game_right_clicked.emit(int(game_id), event.globalPosition().toPoint())
             return
+        # Favorite heart click (top right)
         if (card_w - 36) <= rel_x <= card_w and 0 <= rel_y <= 36:
             self.favorite_clicked.emit(int(game_id))
             return
 
-        # Check play button hit (center area of cover)
+        # Play button click (center area of cover) only when game is not missing
+        is_missing = bool(idx.data(IS_MISSING_ROLE))
         play_btn_size = 44
         play_x = (card_w - play_btn_size) // 2
         play_y = (card_h - play_btn_size) // 2
-        if play_x <= rel_x <= (play_x + play_btn_size) and play_y <= rel_y <= (play_y + play_btn_size):
+        if not is_missing and play_x <= rel_x <= (play_x + play_btn_size) and play_y <= rel_y <= (play_y + play_btn_size):
             self.game_launch_clicked.emit(int(game_id))
             return
 
@@ -691,7 +699,14 @@ class BannerProxy:
     def set_update_available(self, is_available: bool) -> None:
         self.grid_view.update_update_available(self.game_id, is_available)
 
-    def set_update_status(self, state: Any) -> None:
+    def set_update_status(self, state: Any, *, source: str = "live", checked_at: float = 0.0) -> None:
+        if isinstance(state, bool):
+            from core.game_status import GameStatusState
+            state = GameStatusState(
+                update_available=state,
+                update_source=str(source or "live"),
+                update_checked_at=float(checked_at or 0.0),
+            )
         self.grid_view.update_update_state(self.game_id, state)
 
     def set_cloud_status(self, status: Any) -> None:

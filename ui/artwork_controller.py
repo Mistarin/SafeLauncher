@@ -14,7 +14,6 @@ from ui.threads import BannerAutoFetcher
 
 _TERMINAL = {
     ResourceStatus.READY,
-    ResourceStatus.STALE,
     ResourceStatus.ERROR,
     ResourceStatus.OFFLINE,
     ResourceStatus.UNAVAILABLE,
@@ -209,14 +208,14 @@ class ArtworkController:
             self.logger.exception("Could not request %s artwork for game %s", kind, game_id)
 
     def _on_single_state(self, kind, key, result) -> None:
-        if result.status not in {ResourceStatus.READY, ResourceStatus.STALE}:
-            return
-        path = str(result.value or "")
-        if not path or not os.path.exists(path):
-            return
-        callback = self.on_hero_artwork if kind == "hero" else self.on_icon_artwork
-        for game_id in self.coordinator.game_ids(kind, key):
-            callback(game_id, path)
+        if result.status in {ResourceStatus.READY, ResourceStatus.STALE}:
+            path = str(result.value or "")
+            if path and os.path.exists(path):
+                callback = self.on_hero_artwork if kind == "hero" else self.on_icon_artwork
+                for game_id in self.coordinator.game_ids(kind, key):
+                    callback(game_id, path)
+        if result.status in _TERMINAL:
+            self._discard(kind, key)
 
     def _discard(self, kind, key) -> None:
         binding = self.coordinator.discard(kind, key)

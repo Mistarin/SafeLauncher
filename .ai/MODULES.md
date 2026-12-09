@@ -101,7 +101,7 @@ Status values: `active` is a normal production path; `compatibility` is retained
 ## UI entrypoints
 
 - Main shell: [`ui/main_window.py`](../ui/main_window.py)
-- Public profile/friends workflows: [`ui/profile_controller.py`](../ui/profile_controller.py) (`ProfileController`); [`ui/main_window_profile.py`](../ui/main_window_profile.py) is a state-free compatibility adapter.
+- Public profile/friends workflows: [`ui/profile_controller.py`](../ui/profile_controller.py) (`ProfileController`)
 - Achievement request, watcher reconciliation, notification, and binding lifecycle: [`ui/achievement_sync_controller.py`](../ui/achievement_sync_controller.py) (`AchievementSyncController`)
 - Per-game cloud status request, subscription, and result lifecycle: [`ui/cloud_status_controller.py`](../ui/cloud_status_controller.py) (`CloudStatusController`)
 - Connectivity probe and transient request-gate lifecycle: [`ui/network_monitor_controller.py`](../ui/network_monitor_controller.py) (`NetworkMonitorController`)
@@ -116,7 +116,7 @@ Status values: `active` is a normal production path; `compatibility` is retained
 - Profile: [`ui/components/profile_page.py`](../ui/components/profile_page.py)
 - Account/settings: [`ui/dialogs/account_dialog.py`](../ui/dialogs/account_dialog.py), [`ui/dialogs/settings_dialog.py`](../ui/dialogs/settings_dialog.py) (account management and technical cloud settings are reached from Cloud Center; the standalone Settings Cloud tab is hidden)
 - Unified private cloud management: [`ui/dialogs/cloud_center_dialog.py`](../ui/dialogs/cloud_center_dialog.py) (overall cloud surface for account status, devices, storage, setup, connection, conflicts, and history)
-- Achievements: [`ui/dialogs/achievements_dialog.py`](../ui/dialogs/achievements_dialog.py), [`ui/dialogs/achievement_profile_dialog.py`](../ui/dialogs/achievement_profile_dialog.py)
+- Achievements: [`ui/dialogs/achievements_dialog.py`](../ui/dialogs/achievements_dialog.py)
 - Save/cloud UI: [`ui/dialogs/game_properties_dialog.py`](../ui/dialogs/game_properties_dialog.py), [`ui/dialogs/save_manager_dialog.py`](../ui/dialogs/save_manager_dialog.py), [`ui/dialogs/save_conflict_dialog.py`](../ui/dialogs/save_conflict_dialog.py) (Game Properties is the per-game cloud hub; Save Manager is local-save tooling)
 - Compatibility worker definitions: [`ui/threads.py`](../ui/threads.py), [`core/safe_thread.py`](../core/safe_thread.py)
 

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-10-04T11:20:02+00:00",
+  "generated_at": "2026-12-09T19:49:08+00:00",
   "request_keys": [
     {
       "file": "ci/performance_baseline.py",
-      "line": 89,
-      "resource": "baseline"
+      "line": 95,
+      "resource": "baseline-visible-artwork"
     },
     {
       "file": "core/achievement_resource_service.py",
@@ -13,17 +13,17 @@
     },
     {
       "file": "core/achievement_schema.py",
-      "line": 324,
+      "line": 358,
       "resource": "achievement-icons"
     },
     {
       "file": "core/achievement_schema.py",
-      "line": 342,
+      "line": 377,
       "resource": "achievement-icons"
     },
     {
       "file": "core/achievement_schema.py",
-      "line": 593,
+      "line": 636,
       "resource": "achievement-schema"
     },
     {
@@ -38,52 +38,67 @@
     },
     {
       "file": "core/cloud_repository.py",
-      "line": 94,
+      "line": 98,
+      "resource": "cloud-account-snapshot"
+    },
+    {
+      "file": "core/cloud_repository.py",
+      "line": 149,
       "resource": "cloud-account-snapshot"
     },
     {
       "file": "core/cloud_status_service.py",
-      "line": 761,
+      "line": 762,
       "resource": "cloud-status-snapshot"
     },
     {
       "file": "core/steam_resource_service.py",
-      "line": 36,
+      "line": 37,
       "resource": "steam-build"
     },
     {
       "file": "core/steam_resource_service.py",
-      "line": 41,
+      "line": 42,
       "resource": "steam-tags"
     },
     {
       "file": "core/steam_resource_service.py",
-      "line": 45,
+      "line": 46,
       "resource": "steam-app-details"
     },
     {
       "file": "core/steam_resource_service.py",
-      "line": 147,
+      "line": 50,
+      "resource": "steam-news"
+    },
+    {
+      "file": "core/steam_resource_service.py",
+      "line": 184,
       "resource": "steam-description"
     },
     {
       "file": "docs/request_manager.md",
-      "line": 33,
+      "line": 39,
       "resource": "steam-build"
     },
     {
       "file": "docs/request_manager.md",
-      "line": 34,
+      "line": 40,
       "resource": "profile-artwork"
     },
     {
       "file": "docs/request_manager.md",
-      "line": 35,
+      "line": 41,
       "resource": "cloud-save-status"
     },
     {
       "file": "tests/test_achievement_schema_cache.py",
-      "line": 21,
+      "line": 26,
+      "resource": "achievement-schema"
+    },
+    {
+      "file": "tests/test_achievement_schema_cache.py",
+      "line": 87,
       "resource": "achievement-schema"
     },
     {
@@ -123,12 +138,22 @@
     },
     {
       "file": "tests/test_offline_update_status.py",
-      "line": 197,
+      "line": 212,
+      "resource": "cloud-connection-probe"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "line": 291,
+      "resource": "cloud-connection-probe"
+    },
+    {
+      "file": "tests/test_offline_update_status.py",
+      "line": 318,
       "resource": "cloud-save-status"
     },
     {
       "file": "tests/test_offline_update_status.py",
-      "line": 228,
+      "line": 349,
       "resource": "cloud-save-status"
     },
     {
@@ -150,6 +175,11 @@
       "file": "tests/test_phase8_reliability.py",
       "line": 79,
       "resource": "shutdown"
+    },
+    {
+      "file": "tests/test_phase8_reliability.py",
+      "line": 107,
+      "resource": "background-shutdown"
     },
     {
       "file": "tests/test_request_contracts.py",
@@ -203,222 +233,247 @@
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 75,
+      "line": 77,
+      "resource": "background"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "line": 89,
+      "resource": "foreground"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "line": 125,
+      "resource": "steam-build"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "line": 127,
+      "resource": "steam-tags"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "line": 129,
+      "resource": "other-service"
+    },
+    {
+      "file": "tests/test_request_manager.py",
+      "line": 158,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 93,
+      "line": 176,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 103,
+      "line": 186,
       "resource": "remote"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 108,
+      "line": 191,
       "resource": "local"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 132,
+      "line": 217,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 146,
+      "line": 231,
       "resource": "profile"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 161,
+      "line": 246,
       "resource": "profile"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 180,
+      "line": 265,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 196,
+      "line": 281,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 197,
+      "line": 282,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 230,
+      "line": 315,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 230,
+      "line": 315,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 254,
+      "line": 339,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 274,
+      "line": 359,
       "resource": "typed"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 297,
+      "line": 382,
       "resource": "typed"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 312,
+      "line": 397,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 312,
+      "line": 397,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 321,
+      "line": 406,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 337,
+      "line": 422,
       "resource": "source"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 341,
+      "line": 426,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 346,
+      "line": 431,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 362,
+      "line": 447,
       "resource": "source"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 365,
+      "line": 450,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 385,
+      "line": 470,
       "resource": "source"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 389,
+      "line": 474,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 402,
+      "line": 496,
       "resource": "source"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 405,
+      "line": 500,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 425,
+      "line": 522,
       "resource": "source"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 429,
+      "line": 526,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 434,
+      "line": 531,
       "resource": "projection"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 448,
+      "line": 545,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 460,
+      "line": 557,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 488,
+      "line": 585,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 489,
+      "line": 586,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 515,
+      "line": 612,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 550,
+      "line": 647,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 569,
+      "line": 666,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 579,
+      "line": 676,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 604,
+      "line": 701,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 614,
+      "line": 711,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 636,
+      "line": 734,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 644,
+      "line": 742,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 663,
+      "line": 761,
       "resource": "data"
     },
     {
       "file": "tests/test_request_manager.py",
-      "line": 687,
+      "line": 785,
       "resource": "data"
     },
     {
@@ -522,8 +577,13 @@
       "resource": "fixture"
     },
     {
+      "file": "ui/dialogs/achievements_dialog.py",
+      "line": 1057,
+      "resource": "achievement-icons"
+    },
+    {
       "file": "ui/main_window.py",
-      "line": 4327,
+      "line": 5028,
       "resource": "library-metadata-projection"
     },
     {
@@ -533,7 +593,7 @@
     },
     {
       "file": "ui/network_monitor_controller.py",
-      "line": 79,
+      "line": 163,
       "resource": "internet-connectivity"
     },
     {

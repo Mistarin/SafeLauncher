@@ -192,9 +192,8 @@ def get_secret(name: str, default: str = "", *, legacy_name: Optional[str] = Non
                     logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
             _SECRET_CACHE[name] = legacy
             return legacy
-        fallback = str(default or "").strip()
-        _SECRET_CACHE[name] = fallback or None
-        return fallback
+        _SECRET_CACHE[name] = None
+        return str(default or "").strip()
 
 
 def set_secret(name: str, value: str) -> bool:
@@ -254,16 +253,20 @@ def delete_secret(name: str) -> bool:
                 if keyring_failed:
                     logger.warning(f"Could not delete secret '{name}' from the keyring: {exc}")
         values = _load_file()
+        file_failed = False
         if name in values:
             values.pop(name, None)
-            changed = _save_file(values) or changed
+            if _save_file(values):
+                changed = True
+            else:
+                file_failed = True
         try:
             QSettings("SafeLauncher", "SafeLauncher").remove(name)
             changed = True
         except Exception:
             logger.debug("Ignoring non-fatal error in best-effort step", exc_info=True)
         _SECRET_CACHE.pop(name, None)
-        return changed and not keyring_failed
+        return changed and not keyring_failed and not file_failed
 
 
 def secret_suffix(name: str, length: int = 4) -> str:

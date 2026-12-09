@@ -43,6 +43,7 @@ from ui.components.loading_spinner import LoadingSpinner
 
 from ui.components.sidebar import DialogTitleBar
 from ui.theme import (
+    ACCENT_HOVER,
     ACCENT_PRIMARY,
     BG_APP,
     BORDER,
@@ -216,6 +217,9 @@ QDialog#safeLauncherPopup QComboBox::drop-down {{
 }}
 QDialog#safeLauncherPopup QComboBox::down-arrow {{
     image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid {TEXT_SECONDARY};
     width: 0;
     height: 0;
 }}
@@ -245,11 +249,25 @@ QDialog#safeLauncherPopup QCheckBox::indicator {{
     width: 16px;
     height: 16px;
     background: {POPUP_SURFACE};
-    border: none;
-    border-radius: 0;
+    border: 1px solid {BORDER};
+    border-radius: 3px;
+}}
+QDialog#safeLauncherPopup QCheckBox::indicator:hover {{
+    border: 1px solid {TEXT_SECONDARY};
 }}
 QDialog#safeLauncherPopup QCheckBox::indicator:checked {{
     background: {ACCENT_PRIMARY};
+    border: 1px solid {ACCENT_PRIMARY};
+}}
+QDialog#safeLauncherPopup QPushButton:focus,
+QDialog#safeLauncherPopup QCheckBox:focus,
+QDialog#safeLauncherPopup QTabBar::tab:focus {{
+    border: 2px solid {ACCENT_HOVER};
+}}
+QDialog#safeLauncherPopup QPushButton:disabled {{
+    background: {SURFACE};
+    color: {TEXT_MUTED};
+    border: 1px solid {BORDER};
 }}
 QDialog#safeLauncherPopup QTabWidget::pane {{
     background: {POPUP_BACKGROUND};
@@ -778,14 +796,16 @@ class PopupDialog(QDialog):
 
     def add_footer(self, layout: QVBoxLayout, *, accept_text="Save", cancel_text="Cancel",
                    accept: Optional[Callable[[], None]] = None,
-                   reject: Optional[Callable[[], None]] = None) -> QHBoxLayout:
+                   reject: Optional[Callable[[], None]] = None,
+                   show_cancel: bool = True) -> QHBoxLayout:
         footer = QHBoxLayout()
         footer.setSpacing(8)
         footer.addStretch()
-        cancel = QPushButton(cancel_text)
-        cancel.setObjectName("popupSecondary")
-        cancel.clicked.connect(reject or self.reject)
-        footer.addWidget(cancel)
+        if show_cancel:
+            cancel = QPushButton(cancel_text)
+            cancel.setObjectName("popupSecondary")
+            cancel.clicked.connect(reject or self.reject)
+            footer.addWidget(cancel)
         if accept is not None:
             confirm = QPushButton(accept_text)
             confirm.setObjectName("popupPrimary")
@@ -816,7 +836,7 @@ class MessageDialog(PopupDialog):
             detail_label.setWordWrap(True)
             body.addWidget(detail_label)
         body.addStretch()
-        self.add_footer(body, accept_text="Close", accept=self.accept)
+        self.add_footer(body, accept_text="Close", accept=self.accept, show_cancel=False)
 
         color = {
             "success": SEMANTIC_SUCCESS,
@@ -862,7 +882,10 @@ class ConfirmDialog(PopupDialog):
         confirm = QPushButton(confirm_text)
         confirm.setObjectName("popupDestructive" if destructive else "popupPrimary")
         confirm.clicked.connect(self.accept)
-        confirm.setDefault(True)
+        if destructive:
+            cancel.setDefault(True)
+        else:
+            confirm.setDefault(True)
         footer.addWidget(confirm)
         body.addLayout(footer)
 
@@ -935,6 +958,11 @@ class OperationDialog(PopupDialog):
         self.cancel_button.clicked.connect(self.cancel_requested)
         self.cancel_button.clicked.connect(self.reject)
         footer.addWidget(self.cancel_button)
+        self.close_button = QPushButton("Close")
+        self.close_button.setObjectName("popupPrimary")
+        self.close_button.setVisible(False)
+        self.close_button.clicked.connect(self.accept)
+        footer.addWidget(self.close_button)
         body.addLayout(footer)
         self.spinner.start()
 
@@ -952,4 +980,9 @@ class OperationDialog(PopupDialog):
         self.spinner.stop()
         self.progress.setVisible(False)
         self.cancel_button.setVisible(False)
-        self.setWindowTitle("Completed" if success else "Operation failed")
+        self.close_button.setVisible(True)
+        self.close_button.setDefault(True)
+        final_title = "Completed" if success else "Operation failed"
+        self.setWindowTitle(final_title)
+        if hasattr(self, "title_bar") and self.title_bar is not None:
+            self.title_bar.set_title(final_title)

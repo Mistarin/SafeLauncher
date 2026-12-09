@@ -291,7 +291,11 @@ class ZipBackupManager(IBackupManager):
                     return {}
                 if zipf.getinfo(_MANIFEST_NAME).file_size > MAX_MANIFEST_BYTES:
                     return {}
-                manifest = json.loads(zipf.read(_MANIFEST_NAME).decode("utf-8"))
+                with zipf.open(_MANIFEST_NAME) as mf:
+                    raw_bytes = mf.read(MAX_MANIFEST_BYTES + 1)
+                if len(raw_bytes) > MAX_MANIFEST_BYTES:
+                    return {}
+                manifest = json.loads(raw_bytes.decode("utf-8"))
                 raw = manifest.get("launcher_metadata") or {}
                 return {
                     "playtime_seconds": max(0, int(raw.get("playtime_seconds", 0) or 0)),
@@ -299,6 +303,29 @@ class ZipBackupManager(IBackupManager):
                 }
         except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile):
             return {}
+
+    def plan_import_destinations(
+        self,
+        import_zip_path: str,
+        destination_path: str,
+        game_path: str = "",
+    ) -> Optional[list[str]]:
+        """Return final target file paths for an archive without writing to disk."""
+        dest_abs = os.path.abspath(destination_path)
+        game_abs = os.path.abspath(game_path) if game_path else ""
+        home_dir = os.path.expanduser("~")
+        try:
+            with zipfile.ZipFile(import_zip_path, "r") as zipf:
+                namelist = zipf.namelist()
+                members = [m for m in zipf.infolist() if not m.is_dir()]
+                if _MANIFEST_NAME in namelist:
+                    planned = self._plan_manifest_import(zipf, dest_abs, game_abs, home_dir)
+                    if planned is None:
+                        return None
+                    return [final_path for _m, final_path, _mt in planned]
+                return [os.path.normpath(os.path.join(dest_abs, m.filename)) for m in members]
+        except (OSError, zipfile.BadZipFile):
+            return None
 
     def import_save(
         self,
@@ -378,13 +405,22 @@ class ZipBackupManager(IBackupManager):
 
                 staging_root = _make_staging_dir(dest_abs)
                 staged = []
+                actual_expanded = 0
                 for idx, (member, final_path, mtime) in enumerate(planned):
                     if cancel_check and cancel_check():
                         raise SaveOperationCancelled()
                     staged_path = os.path.join(staging_root, f"p{idx}")
                     os.makedirs(os.path.dirname(staged_path), exist_ok=True)
                     with zipf.open(member) as src_file, open(staged_path, "wb") as out_f:
-                        shutil.copyfileobj(src_file, out_f)
+                        while True:
+                            chunk = src_file.read(65536)
+                            if not chunk:
+                                break
+                            actual_expanded += len(chunk)
+                            if actual_expanded > MAX_ARCHIVE_EXPANDED_BYTES:
+                                logger.warning("Refusing oversized expanded save archive stream: %s", import_zip_path)
+                                return False
+                            out_f.write(chunk)
                     if mtime and mtime > 0:
                         try:
                             os.utime(staged_path, (mtime, mtime))

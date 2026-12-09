@@ -149,15 +149,10 @@ def is_network_offline_error(error: BaseException | None) -> bool:
     cur: BaseException | None = error
     while cur is not None:
         tname = type(cur).__name__
-        tmod = type(cur).__module__ or ""
         if tname in {
             "NameResolutionError",
-            "NewConnectionError",
-            "ConnectTimeout",
             "gaierror",
         }:
-            return True
-        if tname == "ConnectionError" and (tmod.startswith("requests") or tmod.startswith("urllib3")):
             return True
         msg = str(cur)
         if any(needle in msg for needle in (

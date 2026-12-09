@@ -77,36 +77,45 @@ def _asset_name_for_platform() -> str:
 
 
 def _extract_binary(archive_path: str, dest_dir: str) -> str:
-    """Extract the ludusavi executable out of a release archive."""
-    exe_out = os.path.join(dest_dir, "ludusavi")
+    """Extract the ludusavi executable into a unique staged temp file inside dest_dir."""
+    suffix = ".exe" if sys.platform == "win32" else ""
+    fd, staged_path = tempfile.mkstemp(prefix=".ludusavi-bin-", suffix=suffix, dir=dest_dir)
+    os.close(fd)
+    try:
+        if archive_path.endswith(".zip"):
+            with zipfile.ZipFile(archive_path) as zf:
+                members = [
+                    m for m in zf.infolist()
+                    if not m.is_dir() and os.path.basename(m.filename).lower() == "ludusavi.exe"
+                ]
+                if not members:
+                    raise ValueError("ludusavi.exe not found in release archive")
+                with zf.open(members[0]) as src, open(staged_path, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+        else:
+            with tarfile.open(archive_path, "r:*") as tf:
+                member = next(
+                    (m for m in tf.getmembers()
+                     if m.isfile() and os.path.basename(m.name) == "ludusavi"),
+                    None,
+                )
+                if member is None:
+                    raise ValueError("ludusavi binary not found in release archive")
+                extracted = tf.extractfile(member)
+                if extracted is None:
+                    raise ValueError("Could not read ludusavi binary from archive")
+                with extracted, open(staged_path, "wb") as dst:
+                    shutil.copyfileobj(extracted, dst)
 
-    if archive_path.endswith(".zip"):
-        with zipfile.ZipFile(archive_path) as zf:
-            members = [m for m in zf.infolist()
-                       if os.path.basename(m.filename).lower() == "ludusavi.exe"]
-            if not members:
-                raise ValueError("ludusavi.exe not found in release archive")
-            extracted = zf.extract(members[0], dest_dir)
-            final = exe_out + ".exe"
-            if os.path.exists(final):
-                os.unlink(final)
-            os.rename(extracted, final)
-            return final
-
-    # tar.gz archives contain a single top-level `ludusavi` binary
-    with tarfile.open(archive_path, "r:*") as tf:
-        member = next(
-            (m for m in tf.getmembers()
-             if m.isfile() and os.path.basename(m.name) == "ludusavi"),
-            None,
-        )
-        if member is None:
-            raise ValueError("ludusavi binary not found in release archive")
-        member.name = "ludusavi"  # flatten any directory prefix
-        tf.extract(member, dest_dir)
-
-    os.chmod(exe_out, os.stat(exe_out).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-    return exe_out
+        os.chmod(staged_path, os.stat(staged_path).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        return staged_path
+    except Exception:
+        if os.path.exists(staged_path):
+            try:
+                os.unlink(staged_path)
+            except OSError:
+                pass
+        raise
 
 
 def ensure_ludusavi() -> Optional[str]:
@@ -173,9 +182,7 @@ def _download_ludusavi(managed_path: str) -> str:
                     out.write(chunk)
             staged_binary = _extract_binary(tmp_archive, dest_dir)
             final = managed_path + (".exe" if sys.platform == "win32" else "")
-            if os.path.exists(final):
-                os.unlink(final)
-            os.rename(staged_binary, final)
+            os.replace(staged_binary, final)
             staged_binary = None
             os.chmod(final, os.stat(final).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
             logger.info(f"Ludusavi {LUDUSAVI_VERSION} installed at {final}")

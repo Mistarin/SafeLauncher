@@ -59,7 +59,12 @@ class GameLifecycleService:
 
         def _handle_readonly(func, subpath, _exc_info):
             try:
-                os.chmod(subpath, 0o700)
+                parent_dir = os.path.dirname(subpath)
+                if parent_dir and os.path.commonpath([target_path, os.path.realpath(parent_dir)]) == target_path:
+                    if not os.path.islink(parent_dir):
+                        os.chmod(parent_dir, 0o700)
+                if not os.path.islink(subpath):
+                    os.chmod(subpath, 0o700)
                 func(subpath)
             except Exception as exc:
                 failures.append(f"{subpath}: {exc}")
